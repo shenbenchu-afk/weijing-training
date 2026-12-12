@@ -27,8 +27,11 @@ function buildRuntime(){
     run('pnpm',['install','--frozen-lockfile'],{shell:windows})
   }
   run(process.execPath,[wrangler,'deploy','--dry-run','--outdir','.local/dist'],{env:{...process.env,WRANGLER_SEND_METRICS:'false'}})
-  if(windows&&!existsSync(join(root,'helper/dist/WJSync.exe')))
-    run('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',join(root,'helper/Build.ps1')])
+  if(windows&&!existsSync(join(root,'helper/dist/WJSync.exe'))){
+    const env={...process.env}
+    for(const key of Object.keys(env))if(key.toLowerCase()==='psmodulepath')delete env[key]
+    run('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',join(root,'helper/Build.ps1')],{env})
+  }
 }
 const encoders={
   br:bytes=>promisify(brotliCompress)(bytes,{params:{[zconstants.BROTLI_PARAM_QUALITY]:5}}),

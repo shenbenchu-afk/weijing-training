@@ -175,13 +175,37 @@ try{
   }
   await go(desk,'settings/backup')
   assert.equal(await desk.locator('[data-archive]').count(),4)
-  await desk.evaluate(()=>{window.showSaveFilePicker=undefined})
-  for(const kind of ['data',...(process.platform==='win32'?['helper']:[]),...(process.env.WJ_RELEASE_DIR&&existsSync(join(process.env.WJ_RELEASE_DIR,'source.json'))?['source','full']:[])]){
+  const releaseDir=process.env.WJ_RELEASE_DIR||join(process.cwd(),'backend','.local','release')
+  const published=existsSync(join(releaseDir,'source.json'))
+  const bundled=published||existsSync(join(process.cwd(),'RELEASE.json'))
+  // Use Chrome's private file system for the picker. No OS dialog or user files.
+  await desk.evaluate(()=>{window.showSaveFilePicker=async({suggestedName})=>{
+    if(!suggestedName.endsWith('.zip'))throw Error('文件名缺少扩展名')
+    return (await navigator.storage.getDirectory()).getFileHandle('业务备份.zip',{create:true})
+  }})
+  await desk.locator('[data-archive=data]').click()
+  const status=desk.locator('.admin-notice')
+  await desk.locator('[data-archive=data]:enabled').waitFor({timeout:60000})
+  assert.match(await status.textContent(),/已保存 业务备份.zip/)
+  const saved=await desk.evaluate(async()=>{
+    const dir=await navigator.storage.getDirectory()
+    const file=await (await dir.getFileHandle('业务备份.zip')).getFile()
+    const result=[await file.slice(0,2).text(),await file.slice(-22,-20).text(),file.size]
+    await dir.removeEntry('业务备份.zip')
+    window.showSaveFilePicker=undefined
+    return result
+  })
+  assert.deepEqual(saved.slice(0,2),['PK','PK'])
+  assert.ok(saved[2]>1024)
+  for(const kind of ['data',...(process.platform==='win32'?['helper']:[]),...(bundled?['source','full']:[])]){
     console.log('检查下载',kind)
-    const [file]=await Promise.all([desk.waitForEvent('download',{timeout:30000}),desk.locator('[data-archive='+kind+']').click()])
+    const [file]=await Promise.all([desk.waitForEvent('download',{timeout:120000}),desk.locator('[data-archive='+kind+']').click()])
     const location=await file.path()
-    if(kind==='helper')assert.equal((await readFile(location)).subarray(0,2).toString(),'MZ')
-    else {
+    if(kind==='helper'){
+      const exe=await readFile(location)
+      assert.equal(exe.subarray(0,2).toString(),'MZ')
+      if(published&&existsSync(join(releaseDir,'WJSync.exe')))assert.ok(exe.equals(await readFile(join(releaseDir,'WJSync.exe'))))
+    }else {
       const content=verifyArchive(location)
       if(kind!=='source')assert.equal(content.tables.matches,105)
       if(kind!=='data')assert.ok(content.source.size>0)

@@ -64,8 +64,8 @@ export function backup(ctx){
       buttons.forEach(b=>b.disabled=true);download.setAttribute('aria-busy','true');
       status.textContent='正在整理「'+title+'」…';
       try{
-        const name=kind==='helper'?await ctx.management.helper():await ctx.management.download(kind);
-        status.textContent='已请求下载 '+name+'，请在浏览器下载列表中查看。';
+        const result=kind==='helper'?{filename:await ctx.management.helper()}:await ctx.management.download(kind);
+        status.textContent=result.saved?'已保存 '+result.filename+'。':'已请求下载 '+result.filename+'，请在浏览器下载列表中查看。';
       }catch(error){status.textContent=error.name==='AbortError'?'已取消保存。':error.message;}
       finally{buttons.forEach(b=>b.disabled=false);download.removeAttribute('aria-busy');}
     },'download');

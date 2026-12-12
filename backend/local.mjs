@@ -73,7 +73,9 @@ export async function startWorker(directory,releaseDir){
     const db=await mf.getD1Database('DB')
     await migrate(db)
     const bucket=await mf.getR2Bucket('BUCKET')
-    const helper=join(base,'../helper/dist/WJSync.exe')
+    const packaged=join(releaseDir,'WJSync.exe')
+    const helper=manifest?.helper&&existsSync(packaged)?packaged:join(base,'../helper/dist/WJSync.exe')
+    if(helper===packaged)await verifyRelease(helper,manifest.helper)
     if(existsSync(helper))await bucket.put('releases/'+RELEASE+'/WJSync.exe',await readFile(helper))
     let pending
     return {

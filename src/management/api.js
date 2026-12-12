@@ -76,7 +76,7 @@ export function managementClient({onExpired=()=>{},transport=fetch}={}) {
           if([401,403].includes(response.status))onExpired();
           return response;
         });
-        return file.name;
+        return {saved:true,filename:file.name};
       }
       const body=await request('admin/exports','POST',{kind});
       const target=new URL(body.url,location.origin);
@@ -87,7 +87,7 @@ export function managementClient({onExpired=()=>{},transport=fetch}={}) {
       const link=document.createElement('a');
       link.href=target.href;link.download=body.filename;link.referrerPolicy='no-referrer';
       document.body.append(link);link.click();link.remove();
-      return body.filename;
+      return {saved:false,filename:body.filename};
     },
     saveStatistics:data=>request('stats/preferences','PUT',data),
     async mcp(){

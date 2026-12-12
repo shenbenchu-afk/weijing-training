@@ -75,4 +75,9 @@ if ($Test) {
     & '.\dist\Check.exe'
     if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
 }
-Get-FileHash -LiteralPath 'dist\WJSync.exe' -Algorithm SHA256
+# Hosts launched from another PowerShell runtime can inherit a different module path.
+$hash = [System.Security.Cryptography.SHA256]::Create()
+try {
+    $program = [IO.File]::ReadAllBytes((Join-Path $out 'WJSync.exe'))
+    'WJSync.exe SHA256 ' + [BitConverter]::ToString($hash.ComputeHash($program)).Replace('-','')
+} finally { $hash.Dispose() }
