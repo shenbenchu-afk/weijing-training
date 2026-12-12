@@ -51,7 +51,7 @@ async function fingerprint(name){
 }
 const meta={release,format:'wj-v1',date:git('log','-1','--format=%cI')}
 const descriptor=files=>writeFileSync(output('RELEASE.json'),JSON.stringify({...meta,files},null,2))
-const parts=['backend','src/shared','src/library/data','src/library/media/catalog','MCP-START.md','helper/README.md']
+const parts=['backend','src/shared','src/library/data','src/library/media/catalog','MCP-START.md','helper/README.md','docs/自动发布.md']
 descriptor(names.filter(p=>parts.some(part=>p===part||p.startsWith(part+'/'))))
 zip('weijing-mcp.zip',parts,['RELEASE.json'])
 // A local archive assembled after extraction uses only this signed-off file set.
