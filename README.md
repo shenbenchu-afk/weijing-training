@@ -1,6 +1,17 @@
 # 未境之事
 
-个人英雄联盟国服单双排训练档案。PC 和手机打开同一网址，使用同一个 Worker、D1、私有 R2 以及同一套 REST 和 MCP 接口。支持未境、绮梦、逐星、极简浅色、极简深色。新站没有预置账号、战绩、攻略或授权密钥。
+[打开正式网站](https://weijing.shenbenchu-afk.workers.dev/) · [公开下载](https://github.com/shenbenchu-afk/weijing-training/releases/latest) · [部署说明](backend/README.md)
+
+| 下载 | 用途 |
+| --- | --- |
+| [source.zip](https://github.com/shenbenchu-afk/weijing-training/releases/latest/download/source.zip) | 完整网站、电脑和手机界面、美术、后端、MCP 和助手源码，包含独立服务包和本机发布清单 |
+| [weijing-mcp.zip](https://github.com/shenbenchu-afk/weijing-training/releases/latest/download/weijing-mcp.zip) | 可单独部署的 MCP Server |
+| [WJSync.exe](https://github.com/shenbenchu-afk/weijing-training/releases/latest/download/WJSync.exe) | Windows 10 / 11 x64 同步助手，未签名 |
+| [SHA256SUMS.txt](https://github.com/shenbenchu-afk/weijing-training/releases/latest/download/SHA256SUMS.txt) | 三个文件的 SHA-256 校验值 |
+
+公开下载不含数据库、管理员密码和任何授权密钥。使用本站的 MCP 连接需要站点管理员签发的专用密钥。自建站点请使用自己的域名和密钥。
+
+个人英雄联盟国服单双排训练档案。PC 和手机打开同一网址，使用同一个网站、D1 数据库、文件存储以及同一套 REST 和 MCP 业务逻辑。支持未境、绮梦、逐星、极简浅色、极简深色。新站没有预置账号、战绩、攻略或授权密钥。
 
 ## 在本机打开
 
@@ -26,7 +37,7 @@
 - **复盘中心** 包含对局复盘和游戏理解，支持关联战绩、图片、表格、流程图和峡谷图。目录每页 12 篇。文章与研究内容可通过已授权的 MCP 或 REST 写入。
 - **英雄研究** 保留八位英雄。按英雄理解、对线博弈、出装与天赋组织内容。实际分路和基石决定可选方案，点击图标看详情。没有记录的栏目保留空状态。
 - **主题与音乐** 支持五种皮肤、减少动态效果和桌面安装。未境、逐星仅从网站总首页进入栏目时展示开场。手机支持上滑，电脑可点画面或双箭头。声音受浏览器自动播放策略约束，必要时先点按页面。
-- **数据备份** 管理员可下载完整源码、数据导出、完整备份和 Windows 助手。恢复前先校验，只向已初始化管理员的空环境写入。业务备份不含密码、会话、授权密钥和服务端密钥，ZIP 本身未加密。
+- **数据备份** 访客可下载公开发行版。管理员另可下载业务数据和完整备份。恢复前先校验，只向已初始化管理员的空环境写入。业务备份不含密码、会话、授权密钥和服务端密钥，ZIP 本身未加密。
 
 ## 部署和连接
 
@@ -39,7 +50,7 @@
 | 分辨率、立绘和场景分配 | [美术清单](docs/美术清单.md) |
 | 资源、首屏、缓存策略及验证数据 | [性能与验收](docs/性能与验收.md) |
 
-完整网站的公开内容由 `scripts/build-site.mjs` 构建。请勿把源码目录直接作为静态文件目录。完整站已经包含 MCP 服务，正常使用只部署一份完整站。GitHub 自动上线默认关闭。
+完整网站的公开内容由 `scripts/build-site.mjs` 构建。请勿把源码目录直接作为静态文件目录。完整站内置 MCP。正式环境另有独立的 [MCP 入口](https://weijing-mcp.shenbenchu-afk.workers.dev/mcp)，仅接受专用授权。正式站使用 D1 和私有 KV，原生 R2 适配保留。自动上线仅在显式配置了发布端的仓库生效。
 
 ## 开发与验证
 

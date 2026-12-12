@@ -16,6 +16,8 @@ jobs:
         working-directory: backend
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -39,6 +41,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -53,24 +57,23 @@ jobs:
           path: helper/dist/WJSync-win-x64.zip
           if-no-files-found: error
           retention-days: 7
-  deploy:
+  package:
     needs: [verify, verify-windows]
     if: github.ref == 'refs/heads/main' && vars.WJ_DEPLOY == 'true'
     runs-on: ubuntu-latest
-    environment: production
     defaults:
       run:
         working-directory: backend
     env:
-      WORKER_NAME: ${{ vars.WORKER_NAME }}
-      D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
-      D1_DATABASE_NAME: ${{ vars.D1_DATABASE_NAME }}
-      R2_BUCKET: ${{ vars.R2_BUCKET }}
-      PUBLIC_HOST: ${{ vars.PUBLIC_HOST }}
-      ZONE_NAME: ${{ vars.ZONE_NAME }}
+      WORKER_NAME: weijing-build
+      D1_DATABASE_ID: 00000000-0000-0000-0000-000000000000
+      D1_DATABASE_NAME: weijing-build
+      FILES_KV_ID: '00000000000000000000000000000000'
       WRANGLER_SEND_METRICS: 'false'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -82,23 +85,73 @@ jobs:
           path: helper/dist
       - run: unzip -o ../helper/dist/WJSync-win-x64.zip WJSync.exe -d ../helper/dist
       - run: node ../scripts/build-site.mjs
-      # This job has a fresh checkout. The verify job's Worker build is not shared.
       - run: pnpm run build
       - run: node configure.mjs
       - run: pnpm run release
-      - name: Verify release contents and restore into an isolated empty site
+      - name: Check both storage adapters, migrate and restore into isolated databases
         run: |
           node publish.mjs --check
           WJ_TEST_RELEASE="$PWD/.local/release" pnpm run smoke
+          WJ_TEST_KV=1 WJ_TEST_RELEASE="$PWD/.local/release" pnpm run smoke
       - run: pnpm exec wrangler deploy --dry-run --config wrangler.generated.json
-      - name: Publish immutable source and migrate before switching traffic
+      - name: Package verified build
+        run: tar -cf ../production.tar -C .local site dist/worker.js release/source.json release/source.zip release/WJSync.exe release/weijing-mcp.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production
+          path: production.tar
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PUBLISH_ORIGIN: ${{ vars.PUBLISH_ORIGIN }}
+      SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
+      MCP_ORIGIN: ${{ vars.MCP_ORIGIN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: production
+      - name: Publish the verified commit with GitHub OIDC
+        run: |
+          mkdir -p backend/.local
+          tar -xf production.tar -C backend/.local
+          node scripts/deploy/publish.mjs
+  downloads:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: production
+      - name: Publish matching installers and checksums
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          node publish.mjs
-          pnpm exec wrangler d1 migrations apply DB --remote --config wrangler.generated.json
-          pnpm exec wrangler deploy --config wrangler.generated.json
+          tar -xf production.tar release/source.zip release/WJSync.exe release/weijing-mcp.zip
+          cd release
+          sha256sum source.zip weijing-mcp.zip WJSync.exe > SHA256SUMS.txt
+          tag="build-${GITHUB_SHA:0:12}"
+          assets=(source.zip weijing-mcp.zip WJSync.exe SHA256SUMS.txt)
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" "${assets[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$tag" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+              --title "未境之事 · ${GITHUB_SHA:0:12}" \
+              --notes "完整项目请下载 source.zip。独立服务包为 weijing-mcp.zip。WJSync.exe 适用于 Windows x64，未签名，运行前请核对 SHA256SUMS.txt。全部产物来自同一份已验证的线上提交。"
+          fi

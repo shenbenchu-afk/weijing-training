@@ -32,7 +32,8 @@
 .archive-section>.admin-hint {border-top:1px solid var(--line);padding-top:19px;margin:0}
 .admin-notice {color:var(--accent)}
 .admin-notice:empty,.manage-error:empty {display:none}
-.archive-choice .quiet-action {min-width:93px}
+.archive-choice .quiet-action {min-width:93px;justify-content:center}
+.global-settings .downloads-links {display:flex;gap:12px 20px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
 .mcp-settings {margin-bottom:24px}
 .mcp-heading {margin-top:26px;display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .mcp-heading .solid-action {margin-left:auto;border-radius:var(--control-radius)}

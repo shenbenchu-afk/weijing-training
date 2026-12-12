@@ -87,7 +87,7 @@ export async function credentialsRoute(req,env,path){
   const base='/api/admin/mcp'
   if(req.method==='GET'&&path===base){
     const keys=await all(env,'SELECT id,name,scope,suffix,created_at AS createdAt FROM credentials ORDER BY created_at DESC')
-    return json({endpoint:new URL(req.url).origin+'/mcp',keys})
+    return json({endpoint:env.MCP_ENDPOINT||new URL(req.url).origin+'/mcp',keys})
   }
   if(req.method==='POST'&&path===base+'/keys'){
     const {name,scope}=await readJSON(req,1024)

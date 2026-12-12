@@ -117,7 +117,7 @@ export async function* archiveChunks(ticket, read, crc = checksum) {
         actual += chunk.length;
         yield chunk;
       }
-      if (actual !== size) throw new Error('R2 返回的字节数与清单不符');
+      if (actual !== size) throw new Error('存储服务返回的字节数与清单不符');
     }
     offset += 30 + name.length + size;
     count++;

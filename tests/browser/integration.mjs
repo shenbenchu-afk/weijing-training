@@ -50,6 +50,10 @@ try{
     await go(guest,path)
     assert.doesNotMatch(await guest.locator('body').innerText(),/听风入峡谷|模拟档案|模拟训练|示例|演示赛后/)
   }
+  await go(guest,'settings/backup')
+  assert.equal(await guest.locator('[data-archive]').count(),0)
+  const downloads=await guest.locator('.archive-choice a').evaluateAll(nodes=>nodes.map(n=>n.href))
+  assert.deepEqual(downloads,['source.zip','weijing-mcp.zip','WJSync.exe'].map(s=>'https://github.com/shenbenchu-afk/weijing-training/releases/latest/download/'+s))
   await go(guest,'settings')
   await guest.locator('.session-controls button').click()
   assert.equal(await guest.locator('input[name=confirm]').count(),1)

@@ -1,3 +1,4 @@
+import {bindStorage} from './storage.mjs'
 import {json,readJSON,asError,fail,safeTree,plain} from './common.mjs'
 import {allow,authenticate,sessionRoute,credentialsRoute} from './auth.mjs'
 import {matchRoute,ingest,snapshot} from './matches.mjs'
@@ -20,6 +21,7 @@ export async function business(env,method,path,input,actor){
 }
 async function handle(req,env){
   const url=new URL(req.url),path=url.pathname,method=req.method
+  if(env.MCP_ONLY==='1'&&path!=='/mcp'&&path!=='/api/health'&&!path.startsWith('/oauth/')&&!path.startsWith('/.well-known/'))fail(404,'not_found','独立服务仅提供 MCP。')
   const origin=req.headers.get('Origin')
   if((path.startsWith('/oauth/')||path.startsWith('/.well-known/')))return (await import('./oauth.mjs')).oauthRoute(req,env)
   if((origin&&origin!==url.origin)||req.headers.get('Sec-Fetch-Site')==='cross-site')fail(403,'bad_origin','不允许跨站操作。')
@@ -67,7 +69,7 @@ async function handle(req,env){
 export default {
   async fetch(req,env){
     let response
-    try{response=await handle(req,env)}
+    try{response=await handle(req,bindStorage(env))}
     catch(error){
       const e=asError(error)
       response=json({code:e.code||'failure',message:e.message},e.status,e.status===401?{'WWW-Authenticate':'Bearer realm="weijing"'}:{})

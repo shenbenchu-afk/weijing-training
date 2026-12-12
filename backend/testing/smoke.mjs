@@ -6,6 +6,7 @@ import {createReadStream,readFileSync,readdirSync,mkdtempSync,rmSync} from 'node
 import {join,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
 import {random} from '../common.mjs'
+import {chunkSize,releasePath} from '../storage.mjs'
 import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import {restoreArchive,verifyArchive,exportArchive} from '../restore.mjs'
@@ -14,8 +15,18 @@ const config=JSON.parse(readFileSync('wrangler.jsonc','utf8'))
 const dir=mkdtempSync(join(tmpdir(),'wj-accept-')),archive=join(dir,'data.zip')
 const archiveSecret=random()
 const releaseDir=process.env.WJ_TEST_RELEASE
+const privateFiles=process.env.WJ_TEST_KV==='1'
 const manifest=releaseDir&&JSON.parse(readFileSync(join(releaseDir,'source.json'),'utf8'))
-async function loadPrivateRelease(bucket) {
+async function loadPrivateRelease({bucket,db}) {
+  if(privateFiles){
+    for(const [name,meta] of [['source.zip',manifest],['WJSync.exe',manifest.helper]]){
+      let i=0
+      for await(const data of createReadStream(join(releaseDir,name),{highWaterMark:chunkSize}))
+        await bucket.put(releasePath(meta.sha256,i++),data)
+    }
+    await db.prepare('INSERT INTO private_releases VALUES(?,?,?)').bind(manifest.release,JSON.stringify(manifest),Date.now()).run()
+    return
+  }
   const prefix='releases/'+manifest.release+'/'
   const upload=await bucket.createMultipartUpload(prefix+'source.zip')
   const parts=[]
@@ -39,7 +50,7 @@ async function site(host){
   assert.ok(entry,'Run pnpm run build first')
   const mf=new Miniflare(convertV4MiniflareOptions({script:readFileSync(resolve('.local/dist',entry),'utf8'),
     modules:true,compatibilityFlags:config.compatibility_flags,compatibilityDate:config.compatibility_date,cf:false,
-    d1Databases:['DB'],r2Buckets:['BUCKET'],bindings:vars}))
+    d1Databases:['DB'],...(privateFiles?{kvNamespaces:['FILES']}:{r2Buckets:['BUCKET']}),bindings:vars}))
   runtimes.push(mf)
   const db=await mf.getD1Database('DB')
   for(const file of readdirSync('migrations').filter(x=>x.endsWith('.sql')).sort()){
@@ -57,7 +68,7 @@ async function site(host){
     return res.json()
   }
   await request('/api/session/setup',{username:'admin',password:random()},'POST',{'X-Bootstrap-Token':vars.BOOTSTRAP_TOKEN})
-  return {request,fetch,db,bucket:await mf.getR2Bucket('BUCKET'),endpoint:new URL('/mcp',await mf.ready)}
+  return {request,fetch,db,bucket:privateFiles?await mf.getKVNamespace('FILES'):await mf.getR2Bucket('BUCKET'),endpoint:new URL('/mcp',await mf.ready)}
 }
 try{
   const a=await site('before.example')
@@ -91,7 +102,12 @@ try{
   assert.equal(verifyArchive(archive).tables.matches,3)
   let restoreFrom=archive
   if(manifest){
-    await loadPrivateRelease(a.bucket)
+    await loadPrivateRelease(a)
+    if(privateFiles){
+      const binary=await a.fetch('/api/admin/helper')
+      assert.equal(binary.status,200)
+      assert.deepEqual(Buffer.from(await binary.arrayBuffer()),readFileSync(join(releaseDir,'WJSync.exe')))
+    }
     for(const kind of ['source','full']){
       const path=join(dir,kind+'.zip')
       const verified=await exportArchive(path,a.fetch,kind)
@@ -101,7 +117,7 @@ try{
       assert.equal(verified.kind,kind)
       if(kind==='full')restoreFrom=path
     }
-    console.log('Local R2 source and full ZIPs verified against',manifest.release,manifest.size,'bytes')
+    console.log('Local',privateFiles?'KV':'R2','source and full ZIPs verified against',manifest.release,manifest.size,'bytes')
   }
   const b=await site('after.example')
   await restoreArchive(restoreFrom,b.fetch)
@@ -117,7 +133,7 @@ try{
   assert.deepEqual(restored.mediaIds,[media.id])
   assert.equal(Buffer.from(await (await b.fetch(media.url)).arrayBuffer()).toString('base64'),image)
   assert.equal((await b.request('/api/admin/mcp')).keys.length,0)
-  console.log('workerd, D1 and R2: synced three games, reviewed one, verified MCP, migrated to separate empty instance, checked relations and PNG.')
+  console.log('workerd, D1 and',privateFiles?'KV':'R2','synced three games, reviewed one, verified MCP, migrated to separate empty instance, checked relations and PNG.')
 }finally{
   for(const runtime of runtimes)await runtime.dispose()
   rmSync(dir,{recursive:true,force:true})

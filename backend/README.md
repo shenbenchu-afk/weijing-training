@@ -1,6 +1,6 @@
 # 未境之事 · Cloudflare 部署
 
-完整站点使用一个 Worker 提供静态页面、REST、授权和 MCP。D1 绑定为 `DB`，私有 R2 绑定为 `BUCKET`。手机和电脑使用同一域名。独立 MCP ZIP 可单独运行后端，不含首页与 Windows 程序。
+完整站点提供静态页面、REST、授权和 MCP。D1 绑定为 `DB`，私有 R2 绑定为 `BUCKET`。未开通 R2 时，可以使用私有 KV 绑定 `FILES` 和 D1 文件索引。手机和电脑使用同一域名。独立 MCP ZIP 可单独运行后端，不含首页与 Windows 程序。
 
 [接口](API.md) · [统计](stats.md) · [MCP](MCP.md) · [备份恢复](archive.md) · [助手](../helper/README.md)
 
@@ -21,15 +21,13 @@ pnpm run smoke
 
 ## 准备生产资源
 
-为这个网站单独创建空 D1、私有 R2 桶与 Worker。禁用 R2 公开访问及匿名自定义域名。不要使用已有站点的数据库做试部署。部署前在私有 GitHub 仓库及 Cloudflare 设置下表内容，所有真实值与源码分开保存。
+为这个网站单独创建空 D1、私有 R2 桶与 Worker。禁用 R2 公开访问及匿名自定义域名。不要使用已有站点的数据库做试部署。部署前在 GitHub 仓库及 Cloudflare 设置下表内容，所有真实值与源码分开保存。
 
 | 配置位置 | 名称 | 用途 |
 | --- | --- | --- |
-| GitHub Actions Variables | `WORKER_NAME`、`D1_DATABASE_ID`、`D1_DATABASE_NAME`、`R2_BUCKET` | Worker 名、D1 UUID、数据库名、桶名 |
-| GitHub Actions Variables | `PUBLIC_HOST`、`ZONE_NAME` | 可选。域名如 training.example.org，区域如 example.org。需要已代理的 Cloudflare DNS。这两项留空则使用 workers.dev |
+| GitHub Actions Variables | `PUBLISH_ORIGIN`、`SITE_ORIGIN`、`MCP_ORIGIN` | 三个公开的 HTTPS 服务根地址，末尾不加斜杠 |
 | GitHub Actions Variables | `WJ_DEPLOY` | 仅值为 `true` 时允许 main 发布。环境名为 production |
-| GitHub Actions Secrets | `CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_API_TOKEN` | 限目标账号的 Worker Scripts、D1、R2 写入和所用区域的路由权限，按需附读取权限。请勿使用全局密钥 |
-| GitHub Actions Secrets | `R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY` | 仅源码包达到 300,000,000 字节时需要，供 AWS CLI v2 分段上传使用，限目标私有桶 |
+| 独立发布 Worker Secret | `PUBLISH_TOKEN` | 仅两个已创建应用 Worker 的 Individual Workers Editor。不能管理发布 Worker，不配置在 GitHub |
 | Worker Secrets | `PASSWORD_PEPPER`、`ARCHIVE_SECRET`、`BOOTSTRAP_TOKEN` | 三个独立的 32 随机字节值，推荐分别编码成 64 位十六进制。依次保护管理员密码、签名备份及首次初始化 |
 | Worker Secrets | `MCP_CLIENT_ID`、`MCP_REDIRECT_URI`、`MCP_CLIENT_SECRET` | 只在启用预注册 OAuth 时配置，详见 MCP.md |
 
@@ -37,16 +35,16 @@ Worker 密钥在 Cloudflare 管理面板或通过 `pnpm exec wrangler secret put
 
 ## 完整站点首次上线
 
-1. 将完整源码解压到私有项目。保留 `.github`、`.gitignore`、`.gitattributes`、锁文件与素材。根目录 `RELEASE.json` 和 `weijing-mcp.zip` 属于发行附加文件，已由 Git 忽略。检查 `git status` 和暂存清单，确认没有私密文件、数据库或历史压缩包，再将源码提交到 main。不要把源码根目录作为静态根目录。
-2. 在 GitHub 配置变量、Secret 和 production 部署环境。默认只验证。设置 `WJ_DEPLOY=true` 后从 main 手动运行工作流，或推送已验证的 main 提交。首次部署前后配置 Worker Secrets，初始化令牌缺失时服务会拒绝创建管理员。
+1. 将完整源码解压到自己的项目。保留 `.github`、`.gitignore`、`.gitattributes`、锁文件与素材。根目录 `RELEASE.json` 和 `weijing-mcp.zip` 属于发行附加文件，已由 Git 忽略。检查 `git status` 和暂存清单，确认没有私密文件、数据库或历史压缩包，再将源码提交到 main。不要把源码根目录作为静态根目录。
+2. 按 [安全发布流程](../docs/自动发布.md) 配置三个 Worker 和 production 部署环境。默认只验证。设置 `WJ_DEPLOY=true` 后从 main 手动运行工作流，或推送已验证的 main 提交。首次部署前后配置 Worker Secrets，初始化令牌缺失时服务会拒绝创建管理员。
 3. 用可信电脑在 `backend` 执行 `node bootstrap.mjs https://你的站点`，按隐藏提示输入初始化令牌和管理员密码。确认完成后从 Worker 移除 `BOOTSTRAP_TOKEN`。生产域名的网页不提供开放注册。
 4. 打开 `/api/health` 核对 release 与 Git 提交 SHA 一致。首次 `/api/accounts` 为空。登录管理页，分别为每个 AI 客户端和同步助手生成专用授权。实际验证域名、触屏、桌面安装、下载与异库恢复。
 
-`.github/workflows/task-c.yml` 使用 Linux 运行单元测试、构建、Worker 冒烟测试和浏览器验收。Windows 构建并检查同步助手，以合成数据验证 HTTP 传输。发布作业在两端通过后，从同一提交生成源码、MCP 和 EXE，校验发布物并在空环境恢复一次，依次上传私有发布物、执行 D1 增量迁移、切换 Worker 和静态资源。发布任务串行，自动部署只使用平台配置的凭据。
+`.github/workflows/task-c.yml` 使用 Linux 运行单元测试、构建、Worker 冒烟测试和浏览器验收。Windows 构建并检查同步助手，以合成数据验证 HTTP 传输。发布作业在两端通过后，从同一提交生成源码、MCP 和 EXE，校验发布物并在空环境恢复一次，先核对 D1 迁移，再上传发布物和静态文件，最后切换独立 MCP 与网页，健康检查通过后更新 GitHub Releases。发布任务串行。GitHub 签发短时 OIDC 身份，发布 Worker 核对仓库及所有者的数字 ID、工作流、主分支、运行环境及提交。长期令牌仅驻留在 Cloudflare。
 
 ## 手工发布与独立服务
 
-手工发布完整站点需要完整 Git 检出和同一提交的 `helper/dist/WJSync.exe`。Windows 在单独的 PowerShell 进程中运行 `./helper/Build.ps1 -Test`。在根目录执行 `node scripts/build-site.mjs` 后进入 `backend`。用环境变量传入上表的部署参数，并以有权限的 Wrangler 登录。前三条仅生成配置和发布文件并校验，第四条仅预演部署。最后三条会实际写入远程资源，先核对目标环境。
+手工发布完整站点需要完整 Git 检出和同一提交的 `helper/dist/WJSync.exe`。Windows 在单独的 PowerShell 进程中运行 `./helper/Build.ps1 -Test`。在根目录执行 `node scripts/build-site.mjs` 后进入 `backend`。用环境变量传入 WORKER_NAME、D1_DATABASE_ID、D1_DATABASE_NAME、R2_BUCKET，可选 PUBLIC_HOST 与 ZONE_NAME，并以有权限的 Wrangler 登录。前三条仅生成配置和发布文件并校验，第四条仅预演部署。最后三条会实际写入远程资源，先核对目标环境。
 
 ```sh
 node configure.mjs

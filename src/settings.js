@@ -100,8 +100,8 @@ export function renderSettings(ctx) {
   if (!Object.hasOwn(tabs,selected) || ctx.params.length > 1) return ctx.missing();
   const nav = el('nav','pref-nav'); nav.setAttribute('aria-label','设置类别');
   for (const [id,[name,symbol]] of Object.entries(tabs)) {
-    if(id==='backup'&&!ctx.can('backup:download'))continue;
-    const a=link('pref-tab',tabLink(id),icon(symbol),name);
+    const downloads=id==='backup'&&!ctx.can('backup:download');
+    const a=link('pref-tab',tabLink(id),icon(downloads?'download':symbol),downloads?'项目下载':name);
     if (id===selected) a.setAttribute('aria-current','page'); nav.append(a);
   }
   const views={appearance,profile,backup,connection};

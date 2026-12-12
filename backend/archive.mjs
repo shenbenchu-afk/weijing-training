@@ -187,7 +187,7 @@ async function partResponse(env, h, part, after = null) {
     const obj = await env.BUCKET.get(key);
     assert(obj && (size == null || obj.size === size) &&
       (part === 'source' || obj.size <= 4 * 1024 * 1024), 409, 'MISSING_ASSET',
-      '归档文件缺失或长度不符，请检查 R2');
+      '归档文件缺失或长度不符，请检查文件存储');
     if (part === 'source') unchanged(obj.etag === h.source.etag);
     return new Response(obj.body, { headers: { ...noCache, 'Content-Type': 'application/octet-stream' } });
   }
@@ -304,7 +304,7 @@ async function stageMedia(request, env, job, part, pageOffset) {
   if (!result) {
     const prior = await env.BUCKET.get(part);
     assert(prior && prior.size === ref.size && await digest(await prior.arrayBuffer()) === meta.sha256,
-      409, 'MEDIA_CONFLICT', '目标 R2 存在同名不同内容的媒体，未覆盖');
+      409, 'MEDIA_CONFLICT', '目标存储存在同名不同内容的媒体，未覆盖');
   }
   await statement(env.DB, 'INSERT OR IGNORE INTO archive_files(job,media_id) VALUES(?,?)', job.id, id).run();
   return json({ staged: true });

@@ -1,4 +1,4 @@
-import {el,btn,icon,tell} from '../ui.js';
+import {el,btn,icon,tell,link} from '../ui.js';
 import {modal,field,textField,copyControl} from './modal.js';
 
 function login(ctx,owner){
@@ -52,9 +52,33 @@ const archives=[
   ['data','数据导出','全部档案、训练安排、战绩、段位快照、复盘、英雄研究及关联图片。','database'],
   ['full','完整备份','将网站源码、MCP Server、业务数据和全部关联资源合并为一个 ZIP。','archive']
 ];
+const project='https://github.com/shenbenchu-afk/weijing-training';
+function publicLink(cls,path,...nodes){
+  const a=link(cls,project+path,...nodes);
+  a.rel='noopener noreferrer';a.target='_blank';
+  return a;
+}
+function publicDownloads(){
+  const section=el('div','archive-section',el('div','pref-title',el('h2','','项目下载'),
+    el('p','','这里提供最新发布版。安装后使用自己的数据库和授权密钥。')));
+  for(const [file,title,detail,symbol] of [
+    ['source.zip','完整网站源码','电脑端、手机端、后端、美术资源和部署说明。','code'],
+    ['weijing-mcp.zip','独立 MCP Server','通过标准 MCP 客户端连接自建训练站。','link'],
+    ['WJSync.exe','Windows 战绩同步助手','适用于 Windows 10 / 11 x64。使用前请核对文件校验值。','download']
+  ]){
+    const download=publicLink('quiet-action','/releases/latest/download/'+file,icon('download',17),'下载');
+    download.setAttribute('aria-label','下载'+title);
+    section.append(el('section','archive-choice',icon(symbol,25),el('div','',el('h3','',title),el('p','',detail)),download));
+  }
+  section.append(el('div','pref-actions downloads-links',
+    publicLink('manage-text','','GitHub 源码',icon('external',15)),
+    publicLink('manage-text','/releases/latest','版本记录',icon('external',15)),
+    publicLink('manage-text','/releases/latest/download/SHA256SUMS.txt','SHA-256 校验值',icon('download',15))));
+  return section;
+}
 export function backup(ctx){
   const section=el('div','archive-section',el('div','pref-title',el('h2','','数据备份')));
-  if(!ctx.can('backup:download'))return el('div','pref-title',el('h2','','需要管理员权限'),el('p','','请从本页右上角登录管理员。'));
+  if(!ctx.can('backup:download'))return publicDownloads();
   const status=el('p','admin-notice');
   status.setAttribute('role','status');
   const buttons=[];
@@ -78,7 +102,8 @@ export function backup(ctx){
     el('code','','node restore.mjs verify "备份文件.zip"'),
     el('p','','恢复需要一个已初始化管理员的空站点，以及原站的备份签名密钥。请先核对目标地址，具体步骤见 backend/archive.md。'),
     el('code','','node restore.mjs restore "备份文件.zip" https://目标站点'));
-  section.append(el('p','admin-hint','备份不包含管理员密码、登录会话或授权密钥。'),status,help);
+  section.append(el('p','admin-hint','备份不包含管理员密码、登录会话或授权密钥。'),status,help,
+    publicLink('manage-text','/releases/latest','公开下载与独立 MCP Server',icon('external',15)));
   return section;
 }
 const scopeName=scope=>scope==='sync'?'同步':scope==='read_write'?'读写':scope==='read'?'只读':'未知';

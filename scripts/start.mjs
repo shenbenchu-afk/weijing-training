@@ -24,7 +24,8 @@ function buildRuntime(){
   if(Number(process.versions.node.split('.')[0])<24) throw Error('请使用 Node.js 24 或更新版本。')
   if(!existsSync(wrangler)||!existsSync(join(backend,'node_modules/esbuild/package.json'))){
     console.log('首次启动，正在按锁定版本安装后端依赖…')
-    run('pnpm',['install','--frozen-lockfile'],{shell:windows})
+    if(windows)run('cmd.exe',['/d','/c','pnpm install --frozen-lockfile'])
+    else run('pnpm',['install','--frozen-lockfile'])
   }
   run(process.execPath,[wrangler,'deploy','--dry-run','--outdir','.local/dist'],{env:{...process.env,WRANGLER_SEND_METRICS:'false'}})
   if(windows&&!existsSync(join(root,'helper/dist/WJSync.exe'))){

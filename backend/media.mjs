@@ -202,7 +202,7 @@ async function existingUpload(env,row,bytes,options) {
     if(!await first(env,'SELECT id FROM media WHERE id=? AND sha256=?',row.id,row.sha256))
       fail(409,'media_changed','图片已被其他请求删除，请重试。')
   }
-  if(!stored||stored.size!==row.size)fail(503,'missing_asset','媒体对象与记录不一致，请检查 R2。')
+  if(!stored||stored.size!==row.size)fail(503,'missing_asset','媒体对象与记录不一致，请检查文件存储。')
   return view(row)
 }
 
@@ -284,7 +284,7 @@ export async function mediaRoute(env,method,path,input,actor) {
   check(input.base64==null||['1',1,true].includes(input.base64),'base64 仅支持 1。')
   const row=exists(await first(env,'SELECT '+columns+' FROM media WHERE id=?',mid))
   const stored=await env.BUCKET.get(objectKey(mid))
-  if(!stored||stored.size!==row.size)fail(503,'missing_asset','存储文件缺失或异常，请检查 R2。')
+  if(!stored||stored.size!==row.size)fail(503,'missing_asset','存储文件缺失或异常，请检查文件存储。')
   if(input.base64)return {...view(row),base64:Buffer.from(await stored.arrayBuffer()).toString('base64')}
   return new Response(stored.body,{headers:{'Content-Type':row.mime,'Content-Length':String(row.size),
     'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"}})

@@ -2,20 +2,15 @@ import {readdir, mkdir, copyFile, readFile, writeFile, rm} from 'node:fs/promise
 import {fileURLToPath, pathToFileURL} from 'node:url'
 import {createRequire} from 'node:module'
 import {createHash} from 'node:crypto'
-import {join, dirname, extname, resolve, relative, sep} from 'node:path'
+import {join, dirname, resolve, relative, sep} from 'node:path'
 import {artwork} from '../src/art/asset-map.js'
 import {walls} from '../src/mobile/walls.js'
 
 export const root=fileURLToPath(new URL('../',import.meta.url))
 const destination=join(root,'backend','.local','site')
 const require=createRequire(new URL('../backend/package.json',import.meta.url))
-const types={
-  '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8',
-  '.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp',
-  '.png':'image/png','.woff2':'font/woff2','.mp3':'audio/mpeg',
-  '.webmanifest':'application/manifest+json'
-}
-export const contentType=file=>types[extname(file)]
+export {contentType} from './content-types.mjs'
+import {contentType} from './content-types.mjs'
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex').slice(0,32)
 const relativeUrl=file=>'/'+relative(root,file).split(sep).join('/')
 const source=path=>readFile(join(root,path),'utf8')
