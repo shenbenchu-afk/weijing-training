@@ -16,7 +16,7 @@ export function managementClient({onExpired=()=>{},transport=fetch}={}) {
         method,credentials:'same-origin',cache:'no-store',redirect:'error',
         headers:{Accept:'application/json',...(method!=='GET'?{'Content-Type':'application/json','X-WJ-Request':'1'}:{})},
         body:data===undefined?undefined:JSON.stringify(data),
-        signal:AbortSignal.timeout(path==='admin/exports'?120000:12000)
+        signal:AbortSignal.timeout(12000)
       });
       if(response.status===204)return;
       if(response.headers.get('Content-Type')?.includes('application/json'))body=await response.json();
@@ -66,28 +66,31 @@ export function managementClient({onExpired=()=>{},transport=fetch}={}) {
       document.body.append(a);a.click();a.remove();
       return a.download;
     },
-    async download(kind){
-      if(kind!=='source' && typeof window.showSaveFilePicker==='function'){
-        const file=await window.showSaveFilePicker({suggestedName:'未境之事-'+kind+'-'+new Date().toISOString().slice(0,10)+'.zip',
-          types:[{description:'ZIP 备份',accept:{'application/zip':['.zip']}}]});
-        const {downloadArchive}=await import('../gateway/archive-browser.mjs');
-        await downloadArchive(kind,await file.createWritable(),async(url,init)=>{
-          const response=await transport(url,init);
-          if([401,403].includes(response.status))onExpired();
-          return response;
-        });
+    async download(kind,progress){
+      // Open the picker during the click, before the lazy import loses user activation.
+      const file=typeof window.showSaveFilePicker==='function' && await window.showSaveFilePicker({
+        suggestedName:'未境之事-'+kind+'-'+new Date().toISOString().slice(0,10)+'.zip',
+        types:[{description:'ZIP 备份',accept:{'application/zip':['.zip']}}]});
+      const {downloadArchive,archiveBlob}=await import('../gateway/archive-browser.mjs');
+      const read=async(url,init)=>{
+        const response=await transport(url,init);
+        if([401,403].includes(response.status))onExpired();
+        return response;
+      };
+      if(file){
+        await downloadArchive(kind,await file.createWritable(),read,progress);
         return {saved:true,filename:file.name};
       }
-      const body=await request('admin/exports','POST',{kind});
-      const target=new URL(body.url,location.origin);
-      if(target.origin!==location.origin||!target.pathname.startsWith('/api/admin/exports/')||!body.filename?.endsWith('.zip')){
-        throw new ManagementError(502,'下载地址无效，请重新生成。');
+      const {filename,blob}=await archiveBlob(kind,read,progress);
+      const link=document.createElement('a'),url=URL.createObjectURL(blob);
+      try{
+        link.href=url;link.download=filename;link.referrerPolicy='no-referrer';
+        document.body.append(link);link.click();
+      }finally{
+        link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
       }
-      // Let the browser stream large ZIPs to disk without buffering them here.
-      const link=document.createElement('a');
-      link.href=target.href;link.download=body.filename;link.referrerPolicy='no-referrer';
-      document.body.append(link);link.click();link.remove();
-      return {saved:false,filename:body.filename};
+      return {saved:false,filename};
     },
     saveStatistics:data=>request('stats/preferences','PUT',data),
     async mcp(){

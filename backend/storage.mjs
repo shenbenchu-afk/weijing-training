@@ -10,19 +10,36 @@ export function releasePath(sha,part){
   return 'bundles/'+sha+'/'+part
 }
 
-// Stream directly between native streams in workerd. Never accumulate a 60 MB ZIP.
-function concatStreams(kv,meta){
+// KV can pipe directly into the ZIP or a standalone download. workerd cannot
+// pipe an intermediate FixedLengthStream into a second TransformStream.
+async function pipeParts(kv,meta,writable){
   const count=Math.ceil(meta.size/chunkSize)
   if(count>40||count<1)unavailable()
-  const {readable,writable}=typeof FixedLengthStream==='function'?new FixedLengthStream(meta.size):new TransformStream()
-  ;(async()=>{
-    for(let i=0;i<count;i++){
-      const stream=await kv.get(releasePath(meta.sha256,i),'stream')
-      if(!stream)unavailable()
-      await stream.pipeTo(writable,{preventClose:i<count-1})
+  for(let i=0;i<count;i++){
+    const {value,metadata}=await kv.getWithMetadata(releasePath(meta.sha256,i),'stream')
+    if(!value||metadata?.size!==Math.min(chunkSize,meta.size-i*chunkSize)){
+      await value?.cancel()
+      unavailable()
     }
-  })().catch(e=>writable.abort(e).catch(()=>{}))
-  return readable
+    await value.pipeTo(writable,{preventClose:true})
+  }
+}
+function releaseFile(kv,meta){
+  let body
+  return {
+    ...file(meta),
+    writeTo:writable=>pipeParts(kv,meta,writable),
+    get body(){
+      if(!body){
+        const stream=typeof FixedLengthStream==='function'?new FixedLengthStream(meta.size):new TransformStream()
+        body=stream.readable
+        this.writeTo(stream.writable).then(()=>stream.writable.close()).catch(e=>stream.writable.abort(e).catch(()=>{}))
+      }
+      return body
+    },
+    arrayBuffer(){return new Response(this.body).arrayBuffer()},
+    text(){return new Response(this.body).text()}
+  }
 }
 function file(meta,body){
   const info={size:meta.size,etag:meta.sha256,httpEtag:'"'+meta.sha256+'"'}
@@ -52,7 +69,7 @@ export function bindStorage(env){
       const release=JSON.parse(row.manifest)
       const meta=kind==='source.zip'?release:release.helper
       if(!meta||version!==release.release)return null
-      return file(meta,body&&concatStreams(kv,meta))
+      return body?releaseFile(kv,meta):file(meta)
     }
     if(!name.startsWith('media/'))return null
     const row=await info(name)

@@ -2,7 +2,8 @@
 // Uses a fresh in-memory D1 and R2 for each site. No remote resources.
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
-import {createReadStream,readFileSync,readdirSync,mkdtempSync,rmSync} from 'node:fs'
+import {createReadStream,createWriteStream,readFileSync,readdirSync,mkdtempSync,rmSync} from 'node:fs'
+import {pipeline} from 'node:stream/promises'
 import {join,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
 import {random} from '../common.mjs'
@@ -22,7 +23,7 @@ async function loadPrivateRelease({bucket,db}) {
     for(const [name,meta] of [['source.zip',manifest],['WJSync.exe',manifest.helper]]){
       let i=0
       for await(const data of createReadStream(join(releaseDir,name),{highWaterMark:chunkSize}))
-        await bucket.put(releasePath(meta.sha256,i++),data)
+        await bucket.put(releasePath(meta.sha256,i++),data,{metadata:{size:data.byteLength}})
     }
     await db.prepare('INSERT INTO private_releases VALUES(?,?,?)').bind(manifest.release,JSON.stringify(manifest),Date.now()).run()
     return
@@ -100,6 +101,18 @@ try{
   }finally{await sdk.close()}
   await exportArchive(archive,a.fetch,'data')
   assert.equal(verifyArchive(archive).tables.matches,3)
+  async function direct(kind) {
+    const {url}=await a.request('/api/admin/exports',{kind})
+    const response=await a.fetch(url)
+    assert.equal(response.status,200)
+    const file=join(dir,'direct-'+kind+'.zip')
+    await pipeline(response.body,createWriteStream(file,{flags:'wx'}))
+    const header=verifyArchive(file)
+    assert.equal(header.kind,kind)
+    if(kind!=='source')assert.equal(header.tables.matches,3)
+    if(kind!=='data')assert.equal(header.source.sha256,manifest.sha256)
+  }
+  await direct('data')
   let restoreFrom=archive
   if(manifest){
     await loadPrivateRelease(a)
@@ -109,6 +122,7 @@ try{
       assert.deepEqual(Buffer.from(await binary.arrayBuffer()),readFileSync(join(releaseDir,'WJSync.exe')))
     }
     for(const kind of ['source','full']){
+      await direct(kind)
       const path=join(dir,kind+'.zip')
       const verified=await exportArchive(path,a.fetch,kind)
       assert.equal(verified.release,manifest.release)

@@ -188,7 +188,10 @@ async function partResponse(env, h, part, after = null) {
     assert(obj && (size == null || obj.size === size) &&
       (part === 'source' || obj.size <= 4 * 1024 * 1024), 409, 'MISSING_ASSET',
       '归档文件缺失或长度不符，请检查文件存储');
-    if (part === 'source') unchanged(obj.etag === h.source.etag);
+    if (part === 'source') {
+      unchanged(obj.etag === h.source.etag);
+      if (h.delivery === 'direct') return obj;
+    }
     return new Response(obj.body, { headers: { ...noCache, 'Content-Type': 'application/octet-stream' } });
   }
   assert(part.startsWith('rows/'));
@@ -244,19 +247,27 @@ async function partResponse(env, h, part, after = null) {
 function download(env, ticket) {
   const h = ticket.header;
   let pages = 0, media = 0;
+  // Keep the large, immutable release out of the Worker's JS heap and CPU
+  // budget. partResponse checks size and ETag. KV also checks each part's
+  // length against its upload metadata before appending it to this stream.
+  const native = typeof IdentityTransformStream === 'function';
+  const { readable, writable } = native ? new IdentityTransformStream() : new TransformStream();
+  const pipeSource = native ? file => file.writeTo ? file.writeTo(writable) :
+    file.body.pipeTo(writable, { preventClose: true }) : undefined;
   const generator = archiveChunks(ticket, async part => {
     if ((part.startsWith('rows/') && ++pages > 36) || (part.startsWith('media/') && ++media > 30)) large();
     return partResponse(env, h, part);
-  }, crc32);
-  const stream = new ReadableStream({
-    async pull(controller) {
-      const { value, done } = await generator.next();
-      if (done) controller.close();
-      else controller.enqueue(value);
-    },
-    async cancel() { await generator.return(); }
-  });
-  return new Response(stream, { headers: { ...noCache, 'Content-Type': 'application/zip',
+  }, crc32, pipeSource);
+  async function writeZip() {
+    for await (const chunk of generator) {
+      const writer = writable.getWriter();
+      try { await writer.write(chunk); }
+      finally { writer.releaseLock(); }
+    }
+    await writable.close();
+  }
+  writeZip().catch(error => writable.abort(error).catch(() => {}));
+  return new Response(readable, { headers: { ...noCache, 'Content-Type': 'application/zip',
     'Content-Disposition': 'attachment; filename="' + filename(h) + '"' } });
 }
 

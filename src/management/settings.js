@@ -88,7 +88,8 @@ export function backup(ctx){
       buttons.forEach(b=>b.disabled=true);download.setAttribute('aria-busy','true');
       status.textContent='正在整理「'+title+'」…';
       try{
-        const result=kind==='helper'?{filename:await ctx.management.helper()}:await ctx.management.download(kind);
+        const progress=bytes=>{status.textContent='正在整理「'+title+'」… 已接收 '+(bytes/1048576).toFixed(1)+' MB';};
+        const result=kind==='helper'?{filename:await ctx.management.helper()}:await ctx.management.download(kind,progress);
         status.textContent=result.saved?'已保存 '+result.filename+'。':'已请求下载 '+result.filename+'，请在浏览器下载列表中查看。';
       }catch(error){status.textContent=error.name==='AbortError'?'已取消保存。':error.message;}
       finally{buttons.forEach(b=>b.disabled=false);download.removeAttribute('aria-busy');}

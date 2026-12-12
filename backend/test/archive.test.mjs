@@ -7,6 +7,7 @@ import { crc32 } from 'node:zlib';
 import { admin, client, makeEnv } from '../testing/env.mjs';
 import { digest } from '../common.mjs';
 import { exportArchive, restoreArchive, verifyArchive } from '../restore.mjs';
+import { archiveBlob, downloadArchive } from '../archive-browser.mjs';
 
 const api = '/api/admin/exports';
 const account = 'archive-me';
@@ -51,6 +52,43 @@ async function match(request, i) {
     time: new Date(Date.UTC(2026, 0, 1, i)).toISOString(), duration: 1234,
     champion: 'Sylas', role: '中路', win: true, raw: { verified: i } }));
 }
+
+test('browser export checks every source chunk and never offers a truncated or corrupt backup', async t => {
+  const path = workspace(t);
+  const env = await makeEnv(), request = await admin(env);
+  t.after(() => env._db.close());
+  const prefix = 'releases/' + env.RELEASE + '/source.';
+  const meta = { size: fixture.length, sha256: await digest(fixture), crc32: crc32(fixture) };
+  await env.BUCKET.put(prefix + 'zip', fixture);
+  await env.BUCKET.put(prefix + 'json', JSON.stringify({ ...meta, release: env.RELEASE }));
+  await match(request, 1);
+  const send = transport(request);
+  const simulate = mode => async (url, init) => {
+    const response = await send(url, init);
+    if (!url.endsWith('/source')) return response;
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (mode === 'corrupt') bytes[bytes.length - 1] ^= 1;
+    return new Response(new ReadableStream({start(controller) {
+      controller.enqueue(bytes.subarray(0, 19));
+      if (mode !== 'truncated') controller.enqueue(bytes.subarray(19));
+      if (mode === 'extra') controller.enqueue(new Uint8Array([0]));
+      controller.close();
+    }}));
+  };
+  const {filename, blob} = await archiveBlob('full', simulate('ok'));
+  assert.match(filename, /^wj-full-\d{14}\.zip$/);
+  assert.equal(blob.type, 'application/zip');
+  writeFileSync(path('browser'), new Uint8Array(await blob.arrayBuffer()));
+  assert.equal(verifyArchive(path('browser')).tables.matches, 1);
+  for (const mode of ['truncated', 'corrupt', 'extra']) {
+    await assert.rejects(archiveBlob('full', simulate(mode)), /源码包长度/);
+    let closed = false, aborted = false;
+    await assert.rejects(downloadArchive('source', {
+      async write() {}, async close() { closed = true; }, async abort() { aborted = true; }
+    }, simulate(mode)), /源码包长度/);
+    assert.ok(aborted && !closed);
+  }
+});
 
 test('three real ZIP routes, empty restore, relations, credentials excluded, corrupted file rejection', async t => {
   const path = workspace(t);

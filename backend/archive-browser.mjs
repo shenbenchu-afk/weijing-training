@@ -24,12 +24,13 @@ function header(size, fields) {
   return new Uint8Array(a.buffer);
 }
 
-function checksum(a) {
-  let x = 0xffffffff;
-  for (const b of a) {
-    x ^= b;
-    for (let i = 0; i < 8; i++) x = x & 1 ? (x >>> 1) ^ 0xedb88320 : x >>> 1;
-  }
+const crcTable = Uint32Array.from({length: 256}, (_, x) => {
+  for (let i = 0; i < 8; i++) x = x & 1 ? (x >>> 1) ^ 0xedb88320 : x >>> 1;
+  return x >>> 0;
+});
+function checksum(a, previous = 0) {
+  let x = previous ^ 0xffffffff;
+  for (let i = 0; i < a.length; i++) x = crcTable[(x ^ a[i]) & 255] ^ (x >>> 8);
   return (x ^ 0xffffffff) >>> 0;
 }
 async function sha256Hex(bytes) {
@@ -53,12 +54,12 @@ async function* members(ticket, read, crc) {
   const { header: h, signature } = ticket;
   const entries = [];
   async function* add(f) {
-    const { bytes, body, ...info } = checkFile(f);
+    const { bytes, ...info } = checkFile(f);
     entries.push(info);
     yield f;
   }
   yield* add(await smallFile('RESTORE.md', note, crc));
-  if (h.source) yield* add({ ...h.source, path: 'project/source.zip', body: (await read('source')).body });
+  if (h.source) yield* add({ ...h.source, path: 'project/source.zip' });
   for (const [table, total] of Object.entries(h.tables)) {
     let offset = 0, cursor = null;
     while (offset < total) {
@@ -94,13 +95,13 @@ async function* members(ticket, read, crc) {
   yield await smallFile('manifest.json', text(JSON.stringify({ header: h, signature, entries })), crc);
 }
 
-export async function* archiveChunks(ticket, read, crc = checksum) {
+export async function* archiveChunks(ticket, read, crc = checksum, pipeSource) {
   const d = new Date(ticket.header.exportedAt);
   const time = (d.getUTCHours() << 11) | (d.getUTCMinutes() << 5) | (d.getUTCSeconds() >> 1);
   const date = ((d.getUTCFullYear() - 1980) << 9) | ((d.getUTCMonth() + 1) << 5) | d.getUTCDate();
   const directory = [];
   let offset = 0, count = 0;
-  for await (const { path, size, crc32, bytes, body } of members(ticket, read, crc)) {
+  for await (const { path, size, crc32, bytes } of members(ticket, read, crc)) {
     const name = text(path);
     const big = offset >= MAX32;
     const common = [[4, big ? 45 : 20, 2], [6, 0x800, 2], [10, time, 2], [12, date, 2],
@@ -111,13 +112,25 @@ export async function* archiveChunks(ticket, read, crc = checksum) {
     yield header(30, [[0, 0x04034b50], ...common]);
     yield name;
     if (bytes) yield bytes;
+    else if (pipeSource) await pipeSource(await read('source'));
     else {
-      let actual = 0;
-      for await (const chunk of body) {
-        actual += chunk.length;
-        yield chunk;
+      // Safari versions without ReadableStream async iteration still support getReader().
+      const reader = (await read('source')).body.getReader();
+      let actual = 0, actualCrc = 0;
+      try {
+        for (;;) {
+          const { value: chunk, done } = await reader.read();
+          if (done) break;
+          actual += chunk.length;
+          if (actual > size) throw new Error('源码包长度超出清单，请重新下载');
+          actualCrc = crc(chunk, actualCrc);
+          yield chunk;
+        }
+      } finally {
+        await reader.cancel().catch(() => {});
+        reader.releaseLock();
       }
-      if (actual !== size) throw new Error('存储服务返回的字节数与清单不符');
+      if (actual !== size || actualCrc !== crc32) throw new Error('源码包长度或校验值不符，请重新下载');
     }
     offset += 30 + name.length + size;
     count++;
@@ -135,7 +148,7 @@ export async function* archiveChunks(ticket, read, crc = checksum) {
     [12, Math.min(length, MAX32)], [16, Math.min(start, MAX32)]]);
 }
 
-export async function downloadArchive(kind, writable, request = fetch) {
+export async function downloadArchive(kind, writable, request = fetch, progress) {
   try {
     const r = await request('/api/admin/exports', {
       method: 'POST', credentials: 'same-origin', redirect: 'error', cache: 'no-store',
@@ -144,18 +157,38 @@ export async function downloadArchive(kind, writable, request = fetch) {
     });
     if (!r.ok) throw new Error((await r.json()).message);
     const ticket = await r.json();
-    if (!/^\/api\/admin\/exports\/[a-f0-9-]+$/.test(ticket.url)) throw new Error('下载地址无效');
+    if (!/^\/api\/admin\/exports\/[a-f0-9-]+$/.test(ticket.url) || ticket.header?.kind !== kind ||
+        !/^wj-(source|data|full)-\d{14}\.zip$/.test(ticket.filename)) throw new Error('下载凭证无效');
     const read = async part => {
       const response = await request(ticket.url + '/' + part,
         { credentials: 'same-origin', redirect: 'error', cache: 'no-store' });
       if (!response.ok) throw new Error((await response.json()).message);
       return response;
     };
-    for await (const chunk of archiveChunks(ticket, read)) await writable.write(chunk);
+    let received = 0, reported = 0;
+    for await (const chunk of archiveChunks(ticket, read)) {
+      await writable.write(chunk);
+      received += chunk.byteLength;
+      if (progress && received - reported >= 1024 * 1024) {
+        progress(received);
+        reported = received;
+      }
+    }
     await writable.close();
     return ticket.filename;
   } catch (e) {
-    await writable.abort().catch(() => {});
+    await writable.abort(e).catch(() => {});
     throw e;
   }
+}
+
+// Browsers without a local file picker consume the same verified pages.
+// Let the browser manage Blob storage. Do not publish a partial download.
+export async function archiveBlob(kind, request = fetch, progress) {
+  const { readable, writable } = new TransformStream();
+  const [filename, blob] = await Promise.all([
+    downloadArchive(kind, writable.getWriter(), request, progress),
+    new Response(readable, { headers: { 'Content-Type': 'application/zip' } }).blob()
+  ]);
+  return { filename, blob };
 }
