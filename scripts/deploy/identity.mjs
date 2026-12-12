@@ -9,7 +9,9 @@ const json=s=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(decode(s))
 let ring
 async function githubKey(kid){
   if(!ring||Date.now()>=ring.expires){
-    const response=await fetch(issuer+'/.well-known/jwks',{redirect:'error',signal:AbortSignal.timeout(8000)})
+    // The pinned Workers runtime accepts manual redirects. Reject all 3xx
+    // responses instead of following them to another signing-key endpoint.
+    const response=await fetch(issuer+'/.well-known/jwks',{redirect:'manual',signal:AbortSignal.timeout(8000)})
     if(!response.ok)throw Error('Signing keys temporarily unavailable')
     const {keys}=await response.json()
     ring={expires:Date.now()+5*60*1000,keys}

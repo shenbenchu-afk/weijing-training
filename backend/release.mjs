@@ -17,6 +17,8 @@ const tree=new Map(git('ls-tree','-r','-z',release).split('\0').filter(Boolean).
 }))
 const names=[...tree.keys()]
 for(const path of names){
+  if(/(?:^|\/)(?:\.weijing-training\/|private\.json$|[^/]+\.(?:dpapi|exe)$)/i.test(path))
+    throw Error('发布包不得包含本机凭据、运行数据或预编译程序，请检查 '+path)
   if(/(?:^|\/)(?:\.dev\.vars|\.env)(?:\.|$)/i.test(path)&&/\.example$/.test(path))continue
   if(/(?:^|\/)(?:\.env(?:\.|$)|\.dev\.vars|\.local\/|\.wrangler\/|node_modules\/|\.aws\/|\.codex[^/]*\/|\.git-credentials|id_rsa|id_ed25519|\.npmrc|\.netrc|secrets?\.|credentials\.|wrangler\.generated\.|.*\.(?:p12|pfx|pem|key|sqlite3?|db|log|zip)$)/i.test(path))
     throw Error('疑似私有文件，发布已停止。请审查 Git 中的 '+path)

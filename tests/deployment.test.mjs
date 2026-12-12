@@ -2,6 +2,8 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {generateKeyPairSync,sign} from 'node:crypto'
 import {DatabaseSync} from 'node:sqlite'
+import {createRequire} from 'node:module'
+import {fileURLToPath} from 'node:url'
 import {authorize} from '../scripts/deploy/identity.mjs'
 import publish,{migrate} from '../scripts/deploy/gateway.mjs'
 import worker from '../backend/worker.mjs'
@@ -37,6 +39,45 @@ test('only the configured main workflow on a hosted GitHub runner can publish',a
   changed.headers.set('Authorization',changed.headers.get('Authorization').slice(0,-8)+'AAAAAAAA')
   await assert.rejects(authorize(changed,env,keyFor))
   assert.equal((await publish.fetch(new Request(env.PUBLISH_ORIGIN+'/site',{method:'POST'}),env)).status,401)
+})
+test('workerd verifies the signed job and refuses redirects at both network boundaries',async()=>{
+  const require=createRequire(new URL('../backend/package.json',import.meta.url))
+  const {Miniflare,convertV4MiniflareOptions}=createRequire(require.resolve('wrangler'))('miniflare')
+  const bundle=await require('esbuild').build({
+    entryPoints:[fileURLToPath(new URL('../scripts/deploy/gateway.mjs',import.meta.url))],
+    format:'esm',bundle:true,write:false
+  })
+  const keys='https://token.actions.githubusercontent.com/.well-known/jwks'
+  const assets='https://api.cloudflare.com/client/v4/accounts/fixture/workers/scripts/site/assets-upload-session'
+  const redirects=new Set([keys])
+  const calls=[]
+  const mf=new Miniflare(convertV4MiniflareOptions({
+    script:bundle.outputFiles[0].text,modules:true,compatibilityDate:'2026-05-01',cf:false,
+    bindings:{...env,ACCOUNT:'fixture',SITE:'site',PUBLISH_TOKEN:'fixture-only'},
+    outboundService:async req=>{
+      calls.push([req.url,req.headers.has('authorization')])
+      if(redirects.has(req.url))return Response.redirect('https://untrusted.example.com/')
+      if(req.url===keys)return Response.json({keys:[{...jwk,kid:'test-key',use:'sig',alg:'RS256'}]})
+      if(req.url===assets)return Response.json({success:true,result:{jwt:'temporary',buckets:[]}})
+      return new Response('Unexpected outbound request',{status:403})
+    }
+  }))
+  async function send(){
+    const {url,headers}=request()
+    return mf.dispatchFetch(url,{method:'POST',headers,body:'{"manifest":{}}'})
+  }
+  try{
+    assert.equal((await send()).status,401)
+    redirects.delete(keys)
+    redirects.add(assets)
+    assert.equal((await send()).status,502)
+    redirects.clear()
+    const response=await send()
+    assert.equal(response.status,200)
+    const receipt=await response.json()
+    assert.ok(receipt.receipt&&receipt.receipt!=='temporary')
+    assert.deepEqual(calls,[[keys,false],[keys,false],[assets,true],[assets,true]])
+  }finally{await mf.dispose()}
 })
 test('only new additive migrations run and re-deploying cannot clear data',async()=>{
   const db=new DatabaseSync(':memory:')

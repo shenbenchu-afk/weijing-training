@@ -1,6 +1,8 @@
 # 未境之事
 
-[打开正式网站](https://weijing.shenbenchu-afk.workers.dev/) · [公开下载](https://github.com/shenbenchu-afk/weijing-training/releases/latest) · [部署说明](backend/README.md)
+[打开正式网站](https://weijing.shenbenchu-afk.workers.dev/) · [站内项目下载](https://weijing.shenbenchu-afk.workers.dev/#/settings/backup) · [GitHub 发行版](https://github.com/shenbenchu-afk/weijing-training/releases/latest) · [部署说明](backend/README.md)
+
+任何人都可以浏览代码、克隆仓库或下载下方三个文件，无需登录。要在本地运行带有完整备份功能的网站，请使用发行版的 **source.zip**。GitHub 自动生成的仓库快照中没有发行清单和独立服务压缩包。
 
 | 下载 | 用途 |
 | --- | --- |
@@ -9,7 +11,7 @@
 | [WJSync.exe](https://github.com/shenbenchu-afk/weijing-training/releases/latest/download/WJSync.exe) | Windows 10 / 11 x64 同步助手，未签名 |
 | [SHA256SUMS.txt](https://github.com/shenbenchu-afk/weijing-training/releases/latest/download/SHA256SUMS.txt) | 三个文件的 SHA-256 校验值 |
 
-公开下载不含数据库、管理员密码和任何授权密钥。使用本站的 MCP 连接需要站点管理员签发的专用密钥。自建站点请使用自己的域名和密钥。
+公开下载不含线上业务数据、管理员密码和授权密钥。使用本站的 MCP 连接需要站点管理员签发的专用密钥。自建站点请使用自己的域名和密钥。校验下载文件时，可在 Windows PowerShell 运行 `Get-FileHash -Algorithm SHA256 .\WJSync.exe`，将结果与对应版本的 SHA256SUMS.txt 对照。
 
 个人英雄联盟国服单双排训练档案。PC 和手机打开同一网址，使用同一个网站、D1 数据库、文件存储以及同一套 REST 和 MCP 业务逻辑。支持未境、绮梦、逐星、极简浅色、极简深色。新站没有预置账号、战绩、攻略或授权密钥。
 
@@ -44,6 +46,7 @@
 | 工作 | 说明 |
 | --- | --- |
 | 首次配置域名、D1、R2、Secrets 与 GitHub Actions | [Cloudflare 部署](backend/README.md) |
+| 从主分支自动发布、保护生产数据与切换文件存储 | [自动发布](docs/自动发布.md) |
 | MCP 地址、密钥、可用操作和 OAuth | [独立服务快速启动](MCP-START.md) · [MCP](backend/MCP.md) |
 | 国服助手安装、连接、判重、异常重试 | [Windows 战绩同步助手](helper/README.md) |
 | REST、统计口径、数据迁移 | [接口](backend/API.md) · [统计](backend/stats.md) · [备份恢复](backend/archive.md) |

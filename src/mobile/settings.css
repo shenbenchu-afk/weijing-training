@@ -27,10 +27,11 @@
 #main .pref-layout { display: block; padding-top: 12px; }
 #main .pref-nav {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.46fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
   position: static;
   padding: 0;
-  gap: 3px;
+  gap: 5px;
   border: 0;
   margin-bottom: 12px;
 }
@@ -176,14 +177,20 @@
 }
 [data-theme=star] #main .settings-mast { border: 0; text-shadow: 0 2px 6px #000; }
 [data-theme=star] #main .settings-mast .crumb-back { color: var(--ink); }
-[data-theme=star] #main .settings-mast h1 { padding-inline: calc(clamp(18px, 7vw, 44px) + 9px); }
+[data-theme=star] #main .settings-mast h1 {
+  --rule: clamp(0px, calc(32vw - 108px), 44px);
+  padding-inline: calc(var(--rule) + 8px);
+}
 [data-theme=star] #main .settings-mast h1::before,
 [data-theme=star] #main .settings-mast h1::after {
-  width: clamp(18px, 7vw, 44px);
+  width: var(--rule);
   background: var(--accent);
 }
 [data-theme=star] #main .settings-mast h1::before { left: 0; right: auto; }
 [data-theme=star] #main .settings-mast h1::after { right: 0; left: auto; }
+@media (max-width: 486px) {
+  [data-theme=star] #main .session-controls .quiet-action svg { display: none; }
+}
 [data-theme=star] #main .music-controls input[type=range]::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -6px; }
 [data-theme=star] #main .pref-nav { background: #111c2cbb; }
 [data-theme=star] #main .pref-tab::before { left: calc(50% - 3px); bottom: -3px; }
@@ -208,12 +215,10 @@
   #main .profile-pick { padding-inline: 7px; gap: 6px; }
 }
 
-/* Management is an account-level operation. Guest navigation has three equal tabs. */
+/* Public downloads and admin backups occupy the same tab. */
 #main .global-settings .session-controls{top:50%;bottom:auto;transform:translateY(-50%);gap:0;max-width:none}
 #main .session-controls .session-label{display:none}
 #main .global-settings .session-controls .quiet-action{min-height:42px;padding:5px 8px;font-size:13px;gap:4px}
-#main .pref-nav{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:5px}
-#main .pref-nav:has(>.pref-tab:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
 #main .pref-layout .pref-nav .pref-tab{width:100%;min-width:0;align-items:center;text-align:center;white-space:nowrap;font-size:clamp(12px,3.45vw,15px);padding-inline:1px;letter-spacing:0}
 #main .pref-title p{max-width:none}
 #main .archive-choice{grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:18px 0}
@@ -231,6 +236,11 @@
 #main .mcp-heading .solid-action,.manage-copy .quiet-action,#main .manage-copy .quiet-action{min-height:44px;padding-inline:11px;font-size:14px;gap:5px}
 #main .mcp-settings .manage-copy{margin-bottom:18px}
 #main .pref-actions{flex-wrap:wrap;gap:12px}
+#main .downloads-links{justify-content:space-between;gap:0 8px;padding-top:8px}
+#main .downloads-links a{min-height:44px;gap:4px;font-size:clamp(12px,3.35vw,14px);white-space:nowrap}
+@media (max-width: 389px) {
+  #main .downloads-links svg{display:none}
+}
 #main .profile-pick b{overflow-wrap:anywhere}
 body .manage-dialog,body .manage-dialog.plan-editor{--dialog-pad:clamp(13px,4vw,24px);width:min(94vw,540px);max-height:calc(100dvh - 24px)}
 body .manage-dialog .manage-form{max-height:calc(100dvh - 26px)}

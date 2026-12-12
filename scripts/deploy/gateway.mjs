@@ -24,7 +24,7 @@ async function seal(env,job,value,open=false){
   return btoa(String.fromCharCode(...iv,...box))
 }
 async function cloud(env,path,method,body,contentType,token=env.PUBLISH_TOKEN){
-  const res=await fetch(apiBase+env.ACCOUNT+path,{method,body,redirect:'error',headers:{
+  const res=await fetch(apiBase+env.ACCOUNT+path,{method,body,redirect:'manual',headers:{
     Authorization:'Bearer '+token,...(contentType?{'Content-Type':contentType}:{})
   }})
   const data=await res.json().catch(()=>({}))

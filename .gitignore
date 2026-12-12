@@ -4,6 +4,12 @@ __pycache__/
 *.pyc
 交付/
 .local/
+.weijing-training/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+private.json
+*.dpapi
 .env
 .env.*
 !.env.example
