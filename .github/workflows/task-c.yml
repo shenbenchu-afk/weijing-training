@@ -82,6 +82,8 @@ jobs:
           path: helper/dist
       - run: unzip -o ../helper/dist/WJSync-win-x64.zip WJSync.exe -d ../helper/dist
       - run: node ../scripts/build-site.mjs
+      # This job has a fresh checkout. The verify job's Worker build is not shared.
+      - run: pnpm run build
       - run: node configure.mjs
       - run: pnpm run release
       - name: Verify release contents and restore into an isolated empty site
