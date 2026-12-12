@@ -1,0 +1,261 @@
+/* The painted rim is the only horizon. The stage frames it in home.js. */
+.home-star {
+  padding-inline:clamp(45px,7vw,168px);padding-bottom:clamp(25px,5.8vh,88px);
+  grid-template-rows:minmax(206px,1.3fr) minmax(200px,.7fr);
+}
+.home-star::before {
+  background:linear-gradient(0deg,#091428cc,transparent 56%),linear-gradient(180deg,#080f272e,transparent 39%);
+}
+.home-star .star-wallpaper {inset:50% auto auto 50%;transform:translate(-50%,-50%)}
+.home-star .star-heading .home-words {text-shadow:0 2px 4px #071132,0 1px 15px #0a1234,0 0 18px #0a1534}
+.home-star .star-heading .home-words::before {background:radial-gradient(ellipse closest-side,#08122cb5 30%,#09173690 66%,transparent);inset:-12px -60px}
+.home-star .star-heading .home-kicker {display:flex;align-items:center;justify-content:center;gap:12px}
+.home-star .home-kicker::before,.home-star .home-kicker::after {
+  content:"";height:1px;width:clamp(16px,2.1vw,42px);
+  background:linear-gradient(90deg,transparent,#e6d1adab);
+}
+.home-star .home-kicker::after {transform:rotate(180deg)}
+.home-star .home-links {
+  gap:clamp(8px,1.4vh,22px) clamp(30px,5vw,110px);border:0;box-shadow:none;background:none;
+}
+.home-star .home-entry {
+  --starlight:#f0d4aa;
+  border:0;padding-inline:clamp(14px,1.5vw,36px);gap:clamp(16px,1.8vw,33px);isolation:isolate;
+  background:linear-gradient(95deg,#0a162bd9,#17203bbd 65%,#17203945);
+  transition:background-color .2s,box-shadow .2s;
+}
+.home-star .entry-matches {--starlight:#e9aed9}
+.home-star .entry-reviews {--starlight:#99e5cf}
+.home-star .entry-heroes {--starlight:#edcba6}
+.home-star .home-entry:nth-child(n){border:0}
+.home-star .home-entry::before,.home-star .home-entry::after {
+  content:"";position:absolute;inset:auto;transform:none;height:1px;pointer-events:none;
+}
+.home-star .home-entry::before {
+  top:0;left:0;width:100%;
+  background:linear-gradient(90deg,var(--starlight),color-mix(in srgb,var(--starlight) 54%,transparent) 24%,#e1dbdf38 79%,transparent);
+}
+.home-star .home-entry::after {
+  bottom:0;left:0;width:85%;background:linear-gradient(90deg,#d5d6e133,transparent);
+}
+.home-star .home-entry:is(:hover,:focus-visible) {
+  background-color:#46608b38;box-shadow:inset 2px 0 var(--starlight);--entry-focus:var(--starlight);
+}
+.home-star .entry-art {
+  position:relative;
+  width:clamp(46px,4.6vw,79px);height:auto;aspect-ratio:1;max-height:none;
+}
+.home-star .emblem-star {
+  width:116%;height:116%;object-fit:contain;place-self:center;
+  filter:drop-shadow(0 3px 3px #040812af);
+  transition:filter .2s ease,transform .2s ease;
+}
+.home-star .home-entry:is(:hover,:focus-visible) .emblem-star {
+  filter:drop-shadow(0 2px 4px #040812bf) brightness(1.15);
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-motion=full] .home-star .home-entry:is(:hover,:focus-visible) .emblem-star {transform:translateY(-2px) rotate(-4deg)}
+}
+.home-star .entry-copy>span {color:#e0e7f1}
+.home-star .entry-arrow {
+  width:26px;height:26px;padding:4px;border:1px solid #c8cde475;border-radius:50%;
+  background-color:#0a15317a;color:color-mix(in srgb,var(--starlight) 80%,white);
+  margin-right:4px;transition:transform .2s,border-color .2s,background-color .2s;
+}
+.home-star .home-entry:is(:hover,:focus-visible) .entry-arrow {
+  border-color:var(--starlight);background-color:#13294abd;transform:translateX(3px);
+}
+/* A second, quiet exposure of the same painting continues across the side
+   occupied by documents. The in-focus exposure frames each original subject. */
+.star-workspace{isolation:isolate;position:relative;--inset:3vw;--sky-accent:#efd8b6;--sky-line:#d8bd964f;--sky-plane:linear-gradient(112deg,#111d30f4,#152238e8 75%,#1d3044d9);--sky-paper:#101d30;--surface:#172438;--muted:#c7d3df;--line:#526173;--accent:var(--sky-accent)}
+.star-workspace>.scene-star{position:fixed;inset:0;z-index:-2;isolation:isolate;background:#0e172b}
+.star-workspace>.scene-star:before{content:"";position:absolute;inset:-8%;z-index:-1;filter:blur(42px) brightness(.62);background:linear-gradient(100deg,#101b3466,#0e152c26),var(--scene-file) center/cover no-repeat}
+.star-workspace .scene-star .star-exposure{
+  position:absolute;inset:0 auto 0 var(--paint-left);width:var(--paint-width);
+  mask-image:linear-gradient(90deg,transparent,black var(--paint-fade,13%),black 96%,transparent)
+}
+.star-workspace .star-exposure .paint{position:absolute;display:block;left:0;top:var(--paint-y,55%);width:100%;height:auto;max-width:none;transform:translateY(-50%);mask-image:linear-gradient(0deg,transparent,black 7%,black 90%,transparent)}
+.star-exposure::before,.star-exposure::after{
+  content:"";position:absolute;z-index:-1;left:0;width:100%;height:100%;background-image:var(--scene-file);background-repeat:no-repeat;background-size:100% auto;filter:blur(clamp(20px,2vw,44px)) brightness(.83);transform:scaleY(-1)
+}
+.star-workspace .star-exposure{container-type:inline-size}
+.star-workspace .star-exposure::before{bottom:calc(100% - var(--paint-y,55%) + var(--half-height,28.125cqw) * .8);background-position:center top;mask-image:linear-gradient(180deg,black 0%,#000a 18%,transparent 47%)}
+.star-workspace .star-exposure::after{top:calc(var(--paint-y,55%) + var(--half-height,28.125cqw) * .86);background-position:center bottom;mask-image:linear-gradient(0deg,black 0%,#000a 18%,transparent 47%)}
+.star-workspace>.scene-star:after{z-index:0;background:linear-gradient(0deg,#0b142f47,transparent 19%,transparent 82%,#0a142e32)}
+.star-workspace .workspace-body{width:min(var(--ledge),calc(100% - 2 * var(--inset)));max-width:1560px;margin-inline:var(--inset) auto}
+.star-workspace.workspace-training .workspace-body{margin-inline:auto var(--inset)}
+/* Both the rock ledge and its guiding star sit to the left of the instruments. */
+.star-workspace.workspace-training{--sky-accent:#f0cfb1;--ledge:max(61%,735px);--paint-left:-17%;--paint-width:90%;--paint-y:54%}
+/* Tall membrane arcs rise past the horizon on either side of the lone figure. */
+.star-workspace.workspace-matches{--sky-accent:#cdd0ff;--sky-line:#afa5f54f;--ledge:max(57%,720px);--paint-left:25%;--paint-width:106%;--paint-y:49%}
+/* The tower is far from the traveller on the lower-left edge of this wide original. */
+.star-workspace:has(>.scene-star[data-art=star-match]){--ledge:max(54%,740px);--paint-left:43%;--paint-width:69%;--paint-y:56%;--half-height:21.208cqw}
+/* The palm opens across nearly the whole original, well beyond the jewel. */
+.star-workspace.workspace-reviews{--sky-accent:#a6e5f1;--sky-line:#84d6ef66;--sky-plane:linear-gradient(105deg,#0b192cf2,#13273be8);--ledge:max(48%,630px);--paint-left:46.5%;--paint-width:59%;--paint-y:55%;--paint-fade:5%}
+.star-workspace.workspace-heroes{--ledge:max(50%,640px);--sky-accent:#f0d8b5;--sky-plane:linear-gradient(105deg,#162235f2,#232b43e8);--paint-left:32%;--paint-width:90%;--paint-y:53%}
+.star-workspace:has(>.scene-star[data-art=star-hero]){--ledge:max(50%,690px);--paint-left:49%;--paint-width:57%;--paint-y:55%;--paint-fade:7%}
+.star-workspace .section-mast{min-height:clamp(174px,22vh,275px);background:transparent;border:0;margin-bottom:clamp(12px,2.1vh,32px)}
+.star-workspace .detail-mast{min-height:clamp(145px,19vh,228px)}
+.star-workspace .section-motto{color:#fff5e5;text-shadow:0 2px 8px #030b23,0 0 24px #060f28,0 0 5px #111c28}
+.star-workspace .section-motto:before,.star-workspace .section-motto:after{content:"";position:absolute;top:40%;height:1px;width:clamp(40px,6vw,110px);pointer-events:none;opacity:.85;background:linear-gradient(90deg,transparent,var(--sky-accent))}
+.star-workspace .section-motto:before{right:calc(100% + 24px)}
+.star-workspace .section-motto:after{left:calc(100% + 24px);transform:rotate(180deg)}
+.star-workspace .page-crumb,.star-workspace .mast-account{left:max(var(--inset),calc((100% - 2350px)/2));color:#e0e8f6;text-shadow:0 1px 5px #070d20}
+.star-workspace .mast-account{background:#101d2db8;padding:3px 12px;border-inline-start:2px solid var(--accent)}
+.star-workspace .pf-filters,.star-workspace .lib-index-bar,.star-workspace .lib-hero-head{border:1px solid var(--sky-line);background:var(--sky-plane);padding:12px clamp(12px,1.5vw,30px)}
+.star-workspace .pf-root{--pf-paper:var(--sky-paper);--pf-gap:clamp(12px,1.05vw,24px);--pf-pad:clamp(14px,1.45vw,34px)}
+.star-workspace .pf-root .pf-panel,.star-workspace .lib-panel{background:var(--sky-plane);border-radius:0;border:1px solid var(--sky-line);box-shadow:0 5px 25px #030a1519}
+.star-workspace .pf-heading,.star-workspace .lib-section-head{padding-bottom:10px;border-bottom:1px solid var(--sky-line)}
+.star-workspace .pf-root h2,.star-workspace .lib-panel h2{color:#fff3dd}
+.star-workspace select option{background:#142238}
+.star-workspace .pf-filters{margin-bottom:var(--pf-gap)}
+.star-workspace .lib-portrait{border:1px solid #edf0f3a3;outline:0}
+.star-workspace .lib-roster{gap:0 20px}
+.star-workspace .lib-index-bar{margin:0}
+.star-workspace .lib-tabs:only-child,.star-workspace .lib-hero-head+.lib-tabs{background:var(--sky-plane)}
+.star-workspace .lib-star .lib-review-index,.star-workspace .lib-star .lib-read-layout,.star-workspace .lib-star .lib-build{grid-template-columns:minmax(0,1fr)}
+.star-workspace .lib-star .lib-index-bar{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 14px}
+.star-workspace .lib-star .lib-index-bar .lib-tabs{display:flex;flex-wrap:wrap;gap:2px}
+.star-workspace .lib-star .lib-index-bar .lib-search{width:min(100%,218px)}
+.star-workspace.workspace-reviews:has(.lib-review-index){--ledge:max(66%,780px)}
+.star-workspace .lib-star .lib-review-index{
+  display:grid;grid-template-columns:clamp(112px,12vw,195px) minmax(0,1fr);align-items:start;
+}
+.star-workspace .lib-star .lib-review-index>.lib-index-bar {padding:8px;display:block}
+.star-workspace .lib-star .lib-index-bar .lib-tabs {display:flex;flex-direction:column;align-items:stretch}
+.star-workspace .lib-star .lib-index-bar .lib-tab {justify-content:flex-start}
+.star-workspace:has(.lib-reading,.lib-hero-detail) .workspace-body{
+  width:min(92%,1100px);margin-inline:auto;
+}
+.star-workspace:has(.lib-read-layout,.lib-single-reading) .workspace-body {width:min(86%,840px)}
+.star-workspace .lib-star .lib-read-layout {display:block}
+.star-workspace .lib-star .lib-hero-head {
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;
+}
+.star-workspace .lib-star .lib-hero-head>.lib-back {grid-column:3;grid-row:1;justify-self:end;align-self:center}
+.star-workspace .lib-star .lib-hero-head>.lib-hero-identity {grid-column:1;grid-row:1}
+.star-workspace .lib-star .lib-hero-head>.lib-hero-tabs {grid-column:2;grid-row:1;justify-self:center}
+.star-workspace .lib-star .lib-roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+.star-workspace .library-page{--page-pad:clamp(17px,1.7vw,34px)}
+.star-workspace .pf-root[data-skin=star] .pf-cycle-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+.star-workspace .pf-root[data-skin=star] .pf-cycle-link{padding:9px;flex-wrap:wrap}
+.star-workspace .pf-root[data-skin=star] .pf-training-layout{grid-template-areas:"radar overview" "radar trend" "detail detail" "snap snap";grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.star-workspace .pf-root .pf-overview .pf-stats{gap:12px}
+.star-workspace .pf-root .pf-overview .pf-stats>div+div{padding-left:12px}
+.star-workspace .lib-article-link{column-gap:clamp(8px,1.3vw,30px)}
+@media(max-width:1220px){.star-workspace{--inset:2vw}.star-workspace .pf-root .pf-stats strong{font-size:26px}}
+
+/* Each reading surface borrows its edge light from the visible painting.
+   The text side stays dense and the edge facing the scene lets colour through. */
+.star-workspace.workspace-training{
+  --sky-paper:#1c1d2a;--sky-line:#b5a3a259;--sky-accent:#f0d1ac;
+  --sky-plane:linear-gradient(100deg,#212233e8,#252536e6 57%,#423648cb)
+}
+.star-workspace.workspace-matches{
+  --sky-paper:#191a2c;--sky-line:#b1a5d457;--sky-accent:#ddd5ff;
+  --sky-plane:radial-gradient(ellipse at 96% -15%,#846ab323,transparent 55%),
+    linear-gradient(112deg,#121627ee,#1b1b33de 62%,#28203aca)
+}
+.star-workspace:has(>.scene-star[data-art=star-match]){
+  --sky-paper:#182525;--sky-line:#bac7ac65;--sky-accent:#e0e6c1;
+  --sky-plane:radial-gradient(ellipse at 95% 2%,#b2ab7420,transparent 53%),
+    linear-gradient(104deg,#142021ef,#182729de 63%,#253632cd)
+}
+.star-workspace.workspace-reviews{
+  --sky-paper:#102331;--sky-line:#8cc7d262;
+  --sky-plane:radial-gradient(ellipse at 86% 0%,#41869b1f,transparent 60%),
+    linear-gradient(106deg,#0c1b2cee,#102536de 55%,#173649cd)
+}
+.star-workspace.workspace-heroes{
+  --sky-paper:#202135;--sky-line:#c3bbd765;
+  --sky-plane:radial-gradient(ellipse at 89% 5%,#ab789d23,transparent 56%),
+    linear-gradient(106deg,#181c31ea,#24243bde 56%,#332b43d6)
+}
+.star-workspace:has(>.scene-star[data-art=star-hero]){
+  --sky-paper:#242138;--sky-line:#cfbed675;--sky-accent:#f7d6c8;
+  --sky-plane:linear-gradient(110deg,#171a2ddc,#232237d9 70%,#302b42d4)
+}
+.star-workspace :is(.lib-panel,.pf-panel,.lib-index-bar){
+  border-block-start-color:color-mix(in srgb,var(--sky-accent) 50%,transparent)
+}
+.star-workspace :is(.lib-section-head,.pf-heading,.lib-list-label){
+  border-image:linear-gradient(90deg,var(--sky-line),color-mix(in srgb,var(--sky-line) 18%,transparent)) 1
+}
+.star-workspace .lib-read-layout,.star-workspace .lib-review-index{gap:clamp(10px,1.1vw,19px)}
+.star-workspace .lib-reading{
+  padding:clamp(18px,2vw,32px) clamp(20px,2.35vw,45px);
+  border-inline-start:2px solid var(--sky-line)
+}
+.star-workspace .lib-reading>:is(.lib-back,.lib-note-bar,.lib-read-title,.lib-metadata,.lib-prose){
+  box-sizing:border-box;width:min(100%,860px);max-width:none;margin-inline:auto!important
+}
+.star-workspace .lib-prose{margin-top:clamp(17px,1.6vw,27px)!important}
+.star-workspace.workspace-reviews .lib-reading,.star-workspace.workspace-reviews .lib-related{border-end-end-radius:16px}
+.star-workspace .pf-panel{color-scheme:dark}
+
+/* Container units follow the visible stage, excluding the header and footer. */
+.sky-motion {
+  container-type:size;
+  position:absolute; inset:0; overflow:hidden; pointer-events:none; user-select:none; z-index:-1;
+}
+.sky-motion .sky-tail {
+  position:absolute;left:0;top:0;transform-origin:100% 0;
+  --tilt:atan2(var(--fall),129cqw);
+  animation:comet-flight 12.6s linear var(--phase) infinite;
+  width:2px; height:2px; color:var(--tint); transform:translate(calc(50cqw - clamp(174px,12vw,285px) + var(--dx)),calc(29cqh + var(--dy))) rotate(var(--angle));
+}
+@keyframes comet-flight {
+  from {transform:translate3d(-2cqw,var(--entry),0) rotate(var(--tilt))}
+  to {transform:translate3d(127cqw,calc(var(--entry) + var(--fall)),0) rotate(var(--tilt))}
+}
+.comet-train {
+  position:absolute; right:0; top:0; display:block;
+  width:clamp(130px,var(--length),560px); height:clamp(12px,1.25vw,25px);
+  translate:0 -50%; transform-origin:right center;
+  mask-image:linear-gradient(90deg,transparent 0%,#0005 13%,#000b 40%,black 73%);
+  filter:drop-shadow(0 0 1px currentColor) drop-shadow(0 0 2.2px currentColor);
+  animation:comet-wake var(--period) ease-in-out var(--delay) infinite alternate;
+}
+.sky-tail::before,.sky-tail::after {
+  content:""; position:absolute; right:-1px; top:0; translate:0 -50%; pointer-events:none;
+}
+.sky-tail::before {
+  width:clamp(12px,1.25vw,26px); height:clamp(4px,.44vw,9px);
+  border-radius:50%; background:radial-gradient(ellipse at 75% 50%,currentColor,transparent 71%);
+  filter:blur(1px); animation:comet-glow var(--period) ease-in-out var(--delay) infinite alternate;
+}
+.sky-tail::after {
+  width:clamp(5px,.56vw,12px); height:clamp(1.6px,.15vw,3px);
+  border-radius:80% 50% 50% 80%;
+  background:linear-gradient(90deg,transparent,currentColor 30%,#fff6ff 83%);
+  filter:drop-shadow(0 0 2px currentColor);
+}
+@keyframes comet-wake {
+  from { opacity:.78; transform:scaleX(.966) scaleY(.93); }
+  to { opacity:1; transform:scaleX(1.018) scaleY(1.07); }
+}
+@keyframes comet-glow { from{opacity:.55} to{opacity:.98} }
+/* Bright crests run down the coloured spine, with a thinner reflection on
+   the lower strand. Both paths stay inside the original wake silhouette. */
+.comet-filament{animation:comet-current calc(var(--period) * .68) linear var(--delay) infinite;stroke-dasharray:14 36}
+.comet-filament-body{stroke:currentColor;stroke-width:2.3;opacity:.93}
+.comet-filament-light{stroke:#fff5ff;stroke-width:1.25;stroke-dasharray:5 45;opacity:.96}
+.comet-filament-rim{stroke:color-mix(in srgb,currentColor 55%,white);stroke-width:1.05;stroke-dasharray:11 39;animation-duration:calc(var(--period) * .87);animation-delay:calc(var(--delay) - 1.7s)}
+@keyframes comet-current{from{stroke-dashoffset:0}to{stroke-dashoffset:100}}
+.sky-point{position:absolute;top:var(--y);left:var(--x);width:2px;height:2px;background:#eee5da;border-radius:50%;animation:star-twinkle 4.2s ease-in-out var(--delay) infinite alternate}
+.sky-streak{
+  position:absolute;top:var(--entry);left:calc(100% + 12px);height:1px;width:64px;transform-origin:left center;
+  --run:calc(100cqw + 96px);--tilt:atan2(calc(-1 * var(--fall)),var(--run));
+  opacity:.84;color:#fff1dd;background:linear-gradient(90deg,#fff 0%,#dedff9 8%,#bbceea78 40%,transparent);animation:small-meteor var(--duration) linear var(--delay) infinite}
+.sky-streak:before{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:currentColor;top:-1px;box-shadow:0 0 5px 1px currentColor}
+.sky-grain{position:absolute;width:2px;height:2px;border-radius:100%;background:#e2d9ff}
+@keyframes star-twinkle{from{opacity:.22}to{opacity:.88}}
+@keyframes small-meteor {
+  from {transform:translate3d(0,0,0) rotate(var(--tilt))}
+  39%, to {transform:translate3d(calc(-1 * var(--run)),var(--fall),0) rotate(var(--tilt))}
+}
+html[data-motion=reduced] .sky-motion *,html[data-hidden=true] .sky-motion *{animation-play-state:paused!important}
+html[data-motion=reduced] .sky-motion *,html[data-motion=reduced] .sky-tail::before{animation:none!important}
+html[data-motion=reduced] .sky-streak{display:none}
+@media(prefers-reduced-motion:reduce){.sky-motion *,.sky-tail::before{animation:none!important}.sky-streak{display:none}}
+

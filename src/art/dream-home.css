@@ -1,0 +1,202 @@
+/* Pink silk, gilt edges and a cherry garden link the heroine's dress to the
+   menu. Text remains DOM text and has a reserved clear area in each choice. */
+.dream-garden-menu.art-home {
+  --rose:#9d3559; --ruby:#772e4b; --gilt:#c28c61;
+  --menu-width:min(65%,1550px); --menu-row-gap:clamp(13px,2.2vh,33px);
+  --card-inset:clamp(16px,2vw,46px); --badge-size:clamp(48px,4vw,92px);
+  --character-width:clamp(242px,min(26.8vw,51svh),704px);
+  --hand-clearance:clamp(12px,.7vw,18px);
+  --hand-inset:calc(.556 * var(--character-width) + var(--hand-clearance));
+  height:calc(100svh - 110px); min-height:548px; display:grid;
+  grid-template-rows:minmax(215px,.94fr) minmax(244px,1.06fr);
+  row-gap:clamp(12px,2.8vh,48px); padding:clamp(16px,3vh,54px) 0 clamp(33px,5.3vh,90px);
+  background:#efbdc8; color:var(--ruby); overflow:hidden; isolation:isolate;
+}
+.dream-garden-backdrop { position:absolute; z-index:-4; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 48%; opacity:0; transition:opacity .32s ease; pointer-events:none; user-select:none; }
+.dream-garden-backdrop.garden-ready { opacity:1; }
+.dream-garden-vignette { pointer-events:none; position:absolute; z-index:-3; inset:0;
+  background:radial-gradient(ellipse at 50% 31%,#fff4eeef 0,#ffedf1b8 12%,#fde5ed12 38%,transparent 65%),linear-gradient(0deg,#c76c8f87,transparent 45%),linear-gradient(90deg,#bc698344,transparent 35%,transparent 78%,#cb7b9b45); }
+.dream-garden-menu::before,.dream-garden-menu::after { content:""; position:absolute; pointer-events:none; z-index:-2; }
+.dream-garden-menu::before { inset:12px; border:1px solid #fff4dfc9; outline:1px solid #b9828d80; outline-offset:3px; }
+.dream-garden-menu::after { inset:7px 0 auto; height:13px; background:radial-gradient(circle at 50% -2px,transparent 8px,#fff4f4a6 8.7px 10px,transparent 10.5px) 0 0 / 20px 13px repeat-x; opacity:.65; }
+.dream-garden-menu .dream-game-title { align-self:stretch; display:grid; place-content:center; }
+.dream-game-title .home-words { min-width:250px; max-width:none; }
+.dream-garden-menu .home-title { font:500 clamp(34px,5.2vw,56px)/1.2 DreamHan,"Microsoft YaHei",sans-serif; color:#863654; letter-spacing:.12em; text-shadow:0 2px #fff8f4,0 0 17px #fff4e9; }
+.dream-garden-menu .home-subtitle { font-size:12px; letter-spacing:.24em; color:#80374f; }
+.dream-title-crown { position:absolute; width:clamp(240px,24vw,440px); height:66px; left:50%; top:calc(50% - 103px); transform:translateX(-50%); color:#ab687a; pointer-events:none; }
+.dream-title-crown svg { height:100%; width:100%; }
+.dream-garden-menu .home-links { position:relative; grid-area:2/1; align-self:stretch; width:var(--menu-width); justify-self:center; padding:0; }
+.dream-garden-menu .home-links { gap:var(--menu-row-gap) clamp(14px,1.5vw,40px); }
+.dream-garden-menu .home-entry {
+  --trim:#bc8a78;--pin:#c06a84;--paper:#fff7f2;
+  --fill:linear-gradient(115deg,#fff9ec 0%,var(--paper) 53%,#f7cfdb 100%);
+  position:relative;top:0;gap:clamp(15px,1.5vw,34px);padding:9px var(--card-inset);
+  border:1px solid #b06d81;border-radius:42px 9px 42px 9px;color:#6e304d;
+  background:var(--fill);
+  box-shadow:inset 0 0 0 3px #fff9ed,0 3px 0 #ab6b7fab,0 9px 20px #732e4633;
+  transition:box-shadow .22s,top .22s;
+}
+.dream-garden-menu .entry-training {
+  --fill:radial-gradient(ellipse at 17% 3%,#d48095,transparent 51%),linear-gradient(118deg,#bc5e7e,#9a395e 58%,#b96382);
+  --trim:#ffe3b9;--pin:#fff0c6;border-color:#974360;
+  box-shadow:inset 0 0 0 3px #edb4b8,0 3px 0 #99556e,0 8px 18px #6d35412b;
+}
+.dream-garden-menu .entry-matches {--fill:linear-gradient(115deg,#fff6ee,#fbeef7 53%,#e8cce4)}
+.dream-garden-menu .entry-reviews {--fill:linear-gradient(115deg,#fff8eb,#ffefde 54%,#fbd5d2)}
+.dream-garden-menu .entry-heroes {--fill:linear-gradient(115deg,#fff5ee,#fbeaf6 60%,#ecc4da)}
+.dream-garden-menu .home-entry::before {
+  content:"";position:absolute;inset:6px;border-radius:36px 5px 36px 5px;
+  border:1px solid color-mix(in srgb,var(--trim) 70%,transparent);
+  background:linear-gradient(90deg,transparent,var(--trim),transparent) 86% 0/30% 1px no-repeat,
+    radial-gradient(circle,var(--trim) 1.5px,transparent 2px) top 4px right 5px/5px 5px no-repeat;
+  pointer-events:none;
+}
+.dream-garden-menu .home-entry::after {
+  content:"";position:absolute;right:7px;bottom:7px;width:42%;height:68%;
+  background:url('/public/assets/dream-art/rose-embroidery.svg') center right/contain no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 58%);opacity:.55;
+  transform:scaleY(-1);pointer-events:none;transition:opacity .25s;
+}
+.dream-garden-menu .entry-training::after {filter:sepia(.6) brightness(1.4);opacity:.35}
+.dream-garden-menu .entry-matches::after {display:none}
+.dream-garden-menu .entry-art {
+  position:relative;align-self:center;width:var(--badge-size);aspect-ratio:1;
+  background:radial-gradient(closest-side,#ffffffab,transparent);
+}
+.dream-garden-menu .entry-art::after,.dream-garden-menu .entry-art::before {
+  content:"";position:absolute;top:-9%;right:2%;width:19%;aspect-ratio:1;
+  background:var(--pin);clip-path:polygon(50% 0,62% 37%,99% 50%,62% 62%,50% 100%,37% 62%,0 50%,37% 37%);
+}
+.dream-garden-menu .entry-art::before {top:90%;left:0;width:13%}
+.dream-garden-menu .entry-emblem {
+  position:absolute;width:122%;height:122%;object-fit:contain;
+  filter:drop-shadow(0 2px 1px #7a364c55);transition:transform .25s cubic-bezier(.18,.83,.42,1.35);
+}
+.dream-garden-menu .entry-arrow {
+  position:relative; z-index:5; flex:0 0 auto; width:26px; height:26px; padding:4px;
+  border:1px solid #fff3e3; border-radius:50%; background:#8a405f; color:#fff8ef;
+  box-shadow:0 0 0 1px #ac7490,0 0 9px #ffeadab0; pointer-events:none;
+  opacity:0; transform:translateX(-4px); transition:opacity .15s ease,transform .18s ease;
+}
+.dream-garden-menu .home-entry:hover .entry-arrow,
+.dream-garden-menu .home-links:not(:has(.home-entry:hover)) .home-entry:focus-visible .entry-arrow {opacity:1;transform:translateX(2px)}
+.dream-garden-menu .entry-copy {position:relative;z-index:2;gap:5px}
+.dream-garden-menu .entry-copy strong {font:500 clamp(20px,1.6vw,33px)/1.33 DreamHan,var(--body);letter-spacing:.045em;color:#722947}
+.dream-garden-menu .entry-copy > span {color:#785063;font-size:clamp(12px,.96vw,16px);text-wrap:balance}
+.dream-garden-menu .entry-training .entry-copy :is(strong,span){color:#fff9f3}
+.dream-garden-menu .home-entry:is(:hover,:focus-visible){
+  top:-3px;z-index:auto;box-shadow:inset 0 0 0 3px #fff4d9,0 4px #ba7a8e,0 12px 23px #833c533d;
+}
+.dream-garden-menu .home-entry:is(:hover,:focus-visible) .entry-emblem{transform:translateY(-2px) scale(1.08) rotate(-4deg)}
+.dream-garden-menu .home-entry:is(:hover,:focus-visible)::after {opacity:.82}
+.dream-garden-menu .entry-copy::after { content:""; position:absolute; top:calc(100% + 5px); left:0; width:40px; height:1px; background:linear-gradient(90deg,#ae7187,transparent); }
+.dream-garden-menu .entry-training .entry-copy::after {background:linear-gradient(90deg,#f8dec7,transparent)}
+.dream-garden-menu .dream-figure-plane { position:absolute; inset:0; pointer-events:none; }
+.dream-portrait-behind-card {position:absolute;inset:0;z-index:2;clip-path:inset(-190vmax -190vmax 0);pointer-events:none}
+.dream-garden-menu .dream-card-face {
+  position:absolute;inset:-1px;z-index:3;border:1px solid #b06d81;border-radius:42px 9px 42px 9px;
+  background:var(--fill);box-shadow:inset 0 0 0 3px #fff9ed;pointer-events:none
+}
+.dream-garden-menu .entry-heroes:is(:hover,:focus-visible) .dream-card-face{box-shadow:inset 0 0 0 3px #fff9ed}
+.dream-garden-menu .entry-heroes::before,.dream-garden-menu .entry-heroes::after{z-index:4}
+.dream-garden-menu .entry-heroes :is(.entry-copy,.entry-art){z-index:5}
+.dream-garden-menu .home-entry .entry-arrow{z-index:9}
+/* The glove tips land at (768,1005) and (325,1016) on the 887 × 1774 master.
+   Reflect around the first contact, then level the 11px rise across 443px. */
+.dream-garden-menu :is(.dream-character,.dream-glove-detail) {
+  pointer-events:none; position:absolute; left:calc(100% - var(--hand-inset)); top:1px;
+  width:var(--character-width); height:auto; max-width:none; aspect-ratio:887/1774;
+  transform-origin:0 0; transform:rotate(-1.422deg) scaleX(-1) translate(-86.584%,-56.6516%); user-select:none;
+}
+.dream-garden-menu .dream-glove-detail {z-index:8;clip-path:url(#dream-home-gloves)}
+.dream-garden-menu .dream-character {clip-path:url(#dream-above-hem)}
+.dream-garden-menu .dream-card-ledge {
+  position:absolute;z-index:6;left:34px;right:1px;
+  top:clamp(-8px,-.46vw,-4px);height:clamp(10px,.85vw,16px);pointer-events:none;
+  border-radius:62% 8px 4px 0 / 7px 7px 3px 0;
+  background:linear-gradient(to bottom,#ce9aa8 0 1px,#fae7e4 1px,#f9e4df 54%,#ffefd9 57% 68%,#c89997 70% 81%,#ecd2d9 84%,#d0a3b1 100%);
+  mask-image:linear-gradient(to right,transparent,#000 15%);
+}
+.dream-garden-menu .dream-contact-shadow {
+  position:absolute;z-index:7;top:0;left:calc(100% - var(--hand-inset) - .045 * var(--character-width));
+  width:calc(.6 * var(--character-width));height:clamp(3px,.28vw,6px);pointer-events:none;
+}
+.dream-contact-shadow::before,.dream-contact-shadow::after {
+  content:"";position:absolute;top:0;height:100%;border-radius:50%;
+  background:radial-gradient(ellipse,#734557c7 0%,#85556577 36%,transparent 74%);
+}
+.dream-contact-shadow::before {left:0;width:30%}
+.dream-contact-shadow::after {right:0;width:28%}
+.dream-garden-menu .dream-menu-doll { pointer-events:none; position:absolute; left:8%; right:auto; top:0; bottom:auto; width:clamp(106px,10.4vw,236px); transform:translateY(-85%); z-index:4; }
+.dream-menu-doll::before { content:""; position:absolute; top:84.4%; left:31%; width:39%; height:3.5%; background:radial-gradient(ellipse,#82556a85,transparent 72%); }
+.dream-menu-doll .doll-body { z-index:2; }
+.dream-menu-doll :is(.doll-left,.doll-right) { z-index:1; animation:dream-leg-swing 1.05s ease-in-out infinite alternate; }
+.dream-menu-doll .doll-left { transform-origin:45.7% 82.1%; }
+.dream-menu-doll .doll-right { transform-origin:56.6% 82.1%; animation-direction:alternate-reverse; }
+@keyframes dream-leg-swing {
+  from { transform:perspective(420px) rotateX(-32deg) rotate(-16deg) scaleY(.91); }
+  to { transform:perspective(420px) rotateX(8deg) rotate(17deg) scaleY(1.08); }
+}
+.dream-garden-menu .dream-game-title .home-words::after { content:""; display:block; height:5px; width:5px; margin:13px auto -18px; border:1px solid #bf8595; transform:rotate(45deg); background:#f6d6d9; }
+.cherry-fall { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; user-select:none; }
+.cherry-flight { position:absolute; width:var(--petal-size); height:var(--petal-size); left:var(--left); top:-4%; animation:cherry-descent var(--time) linear var(--delay) infinite; }
+.cherry-petal { display:block; width:100%; height:110%; clip-path:polygon(49% 3%,61% 14%,74% 0%,89% 4%,99% 20%,98% 41%,88% 62%,65% 79%,28% 98%,8% 98%,7% 78%,9% 54%,17% 32%,31% 11%); background:linear-gradient(115deg,#f7a9c1 12%,#fff4eb 45%,#f5c1ce 50%,#ee98b4 85%); animation:cherry-turn var(--tumble) ease-in-out var(--delay) infinite alternate; }
+@keyframes cherry-descent {0% {transform:translate(0,-12px); opacity:0} 7%,83% {opacity:.94} 100% {transform:translate(var(--drift),94vh); opacity:0} }
+@keyframes cherry-turn {0% {transform:perspective(75px) translateX(-6px) rotateZ(var(--angle)) rotateY(14deg)} 50%{transform:perspective(75px) translateX(9px) rotateZ(calc(var(--angle) + 43deg)) rotateY(74deg)} 100%{transform:perspective(75px) translateX(-3px) rotateZ(calc(var(--angle) + 105deg)) rotateY(152deg)} }
+.cherry-fall-soft { height:min(650px,76vh); opacity:.68; }
+.cherry-fall-soft .cherry-flight { animation-duration:calc(var(--time) + 3s) }
+html[data-hidden="true"] :is(.cherry-flight,.cherry-petal,.dream-menu-doll img) { animation-play-state:paused!important; }
+html[data-motion="reduced"] .cherry-fall { display:none; }
+html[data-motion="reduced"] .dream-garden-menu * { animation:none!important; transition:none!important; }
+@media(prefers-reduced-motion:reduce) { .cherry-fall{display:none} .dream-garden-menu *{animation:none!important;transition:none!important} }
+@media(max-width:1120px) {
+ .dream-garden-menu.art-home { --menu-width:69%; --badge-size:40px; --card-inset:16px; }
+ .dream-garden-menu .home-entry{gap:12px}
+}
+.dream-garden-menu .entry-clause {white-space:nowrap}
+/* Limit the adjacent copy using the actual figure width, in both tall and
+   ultra-wide windows. Let the upper and lower captions use the same width. */
+.dream-garden-menu .home-links {container-type:inline-size}
+.dream-garden-menu :is(.entry-matches,.entry-heroes) {
+  --icon-gap:clamp(15px,1.5vw,34px);
+  --column-width:calc((100cqw - clamp(14px,1.5vw,40px)) / 2);
+  --label-left:calc(var(--card-inset) + var(--badge-size) + var(--icon-gap) + 2px);
+  --label-space:clamp(90px,7.3vw,154px);
+  --max-figure-width:calc((var(--column-width) - var(--label-left) - var(--label-space) - var(--hand-clearance) - 6px) / .72);
+  --character-width:min(clamp(242px,min(26.8vw,51svh),704px),var(--max-figure-width));
+  --hand-inset:calc(.556 * var(--character-width) + var(--hand-clearance));
+}
+.dream-garden-menu :is(.entry-matches,.entry-heroes) .entry-copy {
+  max-width:calc(var(--column-width) - var(--label-left) - .72 * var(--character-width) - var(--hand-clearance) - 6px);
+}
+@media(max-width:1120px) {
+  .dream-garden-menu :is(.entry-matches,.entry-heroes) {--icon-gap:12px}
+}
+
+/* Prevent near-square controls on portrait PC monitors. Keep the title
+   centered in the same first track, and keep the gloves on the ledge. */
+@media(max-aspect-ratio:1/1) and (min-height:1000px) {
+  .dream-garden-menu .home-links {height:min(32vw,460px);align-self:start}
+}
+@media(min-width:2500px) and (min-height:1300px) {
+  .dream-garden-menu .home-links {height:490px;align-self:center}
+}
+
+/* The mascot responds to its card. Its seat, head and hips stay anchored. */
+.dream-menu-doll::after {
+  content:"♥";position:absolute;top:16%;right:-4%;z-index:4;color:#da5583;
+  font:bold clamp(19px,1.7vw,34px)/1 Georgia,serif;-webkit-text-stroke:1px #fff7ed;
+  text-shadow:0 2px 2px #94395d33;transform:rotate(16deg);opacity:0;
+}
+.dream-garden-menu .entry-training:is(:hover,:focus-visible) .dream-menu-doll::after {opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  html[data-motion=full] .entry-training:is(:hover,:focus-visible) .dream-menu-doll::after {
+    animation:doll-heart .66s cubic-bezier(.22,.79,.28,1) both;
+  }
+  @keyframes doll-heart {
+    0% {opacity:0;transform:translate(-7px,17px) scale(.2)}
+    53% {opacity:1;transform:translate(1px,-4px) scale(1.17) rotate(20deg)}
+    100% {opacity:1;transform:rotate(16deg)}
+  }
+}
+

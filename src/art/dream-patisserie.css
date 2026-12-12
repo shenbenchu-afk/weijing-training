@@ -1,0 +1,100 @@
+/* Counter at dusk. Only the training tickets / current score occupy the
+   dark menu board. The character stands on the wood in the room itself. */
+[data-theme=dream] body[data-section=matches] :is(#header,#footer) {
+  --ink:#fff6ea;--muted:#ecd3c5;--surface:#331c29;--accent:#ffd29d;--line:#915c52;
+  --accent-ink:#3e1825;--mark-color:#ffdcc2;--mark-glint:#eca653;
+  color:var(--ink);border-color:#c28d52;background:linear-gradient(110deg,#281623,#562236 58%,#331923);
+}
+[data-theme=dream] body[data-section=matches] :is(.nav-link[aria-current],.footer-word) {color:#ffdda5}
+[data-theme=dream] body[data-section=matches] .nav-link[aria-current]::after {
+  background:linear-gradient(90deg,transparent,#e6b263 18%,#ffdba1 50%,#e6b263 82%,transparent);
+}
+[data-theme=dream] body[data-section=matches] :is(.theme-trigger,.header-popover,#notice,.shell-tools [data-hint]::after) {
+  background:#341c29;border-color:#ab765a;color:#ffe3bb;
+}
+[data-theme=dream] body[data-section=matches] .theme-option[aria-pressed=true] {background:#663149;color:#ffe7bd}
+.workspace-matches.dream-interior.workspace {
+  --ink:#432538;--muted:#705561;--accent:#802e47;--surface:#fff6eb;--line:#ddbea1;
+  --plum:#4b2432;--raspberry:#883245;
+  background:#1b1425;
+}
+.workspace-matches.dream-interior.workspace .dream-garden-backdrop {object-position:50% 58%}
+.workspace-matches.dream-interior.workspace::before {
+  background:linear-gradient(0deg,#190d2475,transparent 41%,#1a101831 92%);
+}
+.workspace-matches.dream-interior .section-mast {
+  color:#fff9eb;background:radial-gradient(ellipse 26% 85% at 50% 20%,#170f32a6,transparent);
+}
+.workspace-matches.dream-interior .section-mast::after {background:linear-gradient(90deg,transparent,#f7bc79,transparent)}
+.workspace-matches.dream-interior .section-motto {text-shadow:0 2px 8px #130612,0 1px 3px #110820}
+.workspace-matches.dream-interior .motto-cn {color:#fffaec;text-shadow:inherit}
+.workspace-matches.dream-interior .motto-en {color:#ffdbac}
+.workspace-matches.dream-interior .section-mast .page-crumb :is(a,span,b,strong) {color:inherit}
+.workspace-matches.dream-interior .section-mast :is(.page-crumb,.mast-account) {
+  background:#301423de;color:#ffecd1;border-color:#c39663;box-shadow:0 2px 10px #32111a44;
+}
+.workspace-matches.dream-interior .mast-account b {color:#ffd08f}
+.workspace-matches.dream-interior .workspace-body {width:min(90%,1510px)}
+.workspace-matches.dream-interior .pf-root .pf-back {
+  color:#fff3d5;background:#22152ad9;padding:5px 11px;border-left:2px solid #e1b574;
+}
+.workspace-matches.dream-interior .dream-counter {
+  --counter-y:calc(64svh - 75px - var(--dream-mast-h));
+  display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);position:relative;
+  align-items:center;min-height:clamp(239px,var(--counter-y),min(455px,32vw));
+}
+.workspace-matches.dream-interior .dream-sheet-tickets {grid-area:cycle;padding-right:clamp(0px,calc(23vw - 242px),13%)}
+.workspace-matches.dream-interior .dream-sheet-score {
+  grid-area:head;--counter-y:calc(64svh - 222px);grid-template-columns:minmax(0,31%) minmax(0,1fr);
+}
+.workspace-matches.dream-interior .dream-counter .pf-panel {
+  grid-area:1/2;position:relative;
+  --ink:#f9f2eb;--line:#af8261;--muted:#e8cbb4;--accent:#ffda99;
+  --pf-edge:#c1a16c90;--pf-good:#a6e8ce;--pf-bad:#ffada3;
+  background:linear-gradient(145deg,#123238fa,#152330f5 65%,#202033fa);
+  color:var(--ink);border:1px solid #f4c783;border-radius:23px 5px;
+  padding:clamp(20px,2.2vw,36px);box-shadow:inset 0 0 0 4px #12222c,inset 0 0 0 5px #bb9557a6,0 5px 0 #3a1727ad,0 13px 26px #29102155;
+}
+.workspace-matches.dream-interior .pf-match[data-skin=dream] .dream-counter .pf-lead-score strong {color:#fff0da}
+.workspace-matches.dream-interior .dream-counter .pf-cycle-round {color:#fdcf86;font-size:14px}
+.workspace-matches.dream-interior .dream-counter .pf-cycle-slots {gap:clamp(7px,1.1vw,18px)}
+.workspace-matches.dream-interior .dream-counter .pf-cycle-slots::before {border-color:#d2a775}
+.workspace-matches.dream-interior .dream-counter :is(.pf-cycle-link,.pf-cycle-vacant) {
+  --muted:#70535d;--ink:#452335;--accent:#752646;--pf-edge:#f6ce9e;
+  background:linear-gradient(113deg,#fff8e9,#ffe5c9);color:var(--ink);
+  border:1px solid #d3a873;border-radius:4px 12px 4px 12px;box-shadow:inset 0 0 0 3px #fff2dc;
+}
+.workspace-matches.dream-interior .dream-counter .pf-cycle-link:is(:hover,:focus-visible) {
+  background:#ffeacf;transform:translateY(-2px);box-shadow:inset 0 0 0 2px #fff6da,0 0 0 2px #df9e4c;
+}
+.workspace-matches.dream-interior .dream-counter .pf-cycle-link img {border:1px solid #a96949;border-radius:50%}
+.workspace-matches.dream-interior .dream-counter .dream-print {
+  position:absolute;grid-area:1/1/2/2;inset:auto -4% 0 auto;align-self:stretch;width:108%;height:106%;
+  pointer-events:none;overflow:visible;
+}
+.workspace-matches.dream-interior .dream-sheet-score .dream-print {width:109%;height:110%;right:-5%}
+.workspace-matches.dream-interior .dream-counter .dream-print img.paint {
+  filter:drop-shadow(0 1px 1px #ffdfaf44) drop-shadow(1px 6px 7px #36132a52);
+}
+.workspace-matches.dream-interior .dream-sheet-tickets .dream-print::after {
+  content:"";position:absolute;inset:auto 16% -1.5% 20%;height:5%;z-index:-1;
+  background:radial-gradient(ellipse,#290916b5,transparent 66%);
+}
+.workspace-matches.dream-interior .pf-root[data-skin=dream] :is(.pf-history,.pf-scoreboard,.pf-related,.pf-detail-layout>.pf-match-head) {
+  --pf-paper:#fff9f0;--pf-edge:#d7baa383;--pf-good:#166258;--pf-bad:#ad3347;
+  padding:clamp(19px,2.25vw,35px);background:linear-gradient(125deg,#fff4e7fa,#fffcf7fa 46%,#fff4e7fa);
+  border-color:#d7a968;box-shadow:inset 0 0 0 5px #fff5e5,inset 0 0 0 6px #d9b48485,0 3px 0 #885344;
+}
+.workspace-matches.dream-interior .pf-root[data-skin=dream] :is(.pf-heading h2,.pf-team h3) {color:#702c40}
+.workspace-matches.dream-interior .pf-root[data-skin=dream] .dream-counter .pf-heading h2 {color:#ffe5ad}
+.workspace-matches.dream-interior .pf-root[data-skin=dream] .pf-tabs button[aria-pressed=true] {
+  background:#692439;color:#fff3d5;border-color:#814239;
+}
+.workspace-matches.dream-interior .pf-root[data-skin=dream] .pf-history-row:hover {background:#ffe8d2}
+@media(max-width:1150px) {
+  .workspace-matches.dream-interior .workspace-body {width:94%}
+  .workspace-matches.dream-interior .dream-counter {grid-template-columns:minmax(0,30%) minmax(0,1fr)}
+  .workspace-matches.dream-interior .dream-counter .pf-cycle-link {gap:6px;padding-inline:7px}
+  .workspace-matches.dream-interior .dream-counter .pf-cycle-link img {width:32px;height:32px}
+  .workspace-matches.dream-interior .dream-counter .pf-meta {grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 11px}
+}

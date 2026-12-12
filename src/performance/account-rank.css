@@ -1,0 +1,84 @@
+.dt-rank {
+  --rank-ink:#623444;
+  --rank-muted:#795c65;
+  --rank-rose:#953f61;
+  --rank-rule:#dec5c4;
+  --rank-paper:#fffaf1;
+  min-width:0;align-self:start;color:var(--rank-ink);font-variant-numeric:tabular-nums;container:rank-page / inline-size;
+}
+.dt-work:not([data-skin=dream]) .dt-rank {
+  --rank-ink:var(--dt-ink);--rank-muted:var(--dt-muted);--rank-rose:var(--dt-rose);
+  --rank-rule:var(--dt-rule);--rank-paper:var(--dt-page);
+}
+.dt-rank .dt-r-heading {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 14px}
+.dt-rank .dt-r-heading h2 {margin:0;color:var(--rank-ink);font:500 clamp(20px,1.6vw,30px)/1.34 var(--display)}
+.dt-rank .dt-r-heading small {font-size:12px;color:var(--rank-muted)}
+.dt-rank .dt-r-tabs {display:flex;align-items:stretch;gap:clamp(10px,1.5vw,28px);border-bottom:1px solid var(--rank-rule);margin:12px 0}
+.dt-rank .dt-r-tabs button {
+  position:relative;display:block;padding:6px 1px 8px;color:var(--rank-muted);
+  background:transparent;border:0;border-radius:0;font:500 13px/1.5 var(--body);white-space:nowrap;
+}
+.dt-rank .dt-r-tabs button:hover,.dt-rank .dt-r-tabs button[aria-selected=true] {color:var(--rank-rose)}
+.dt-rank .dt-r-tabs button[aria-selected=true]::after {
+  content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--rank-rose);border-radius:2px 2px 0 0;
+}
+.dt-rank .dt-r-page {min-width:0}
+.dt-rank .dt-r-page[hidden] {display:none}
+.dt-rank .dt-r-chart-label,.dt-rank .dt-r-readout {
+  display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;color:var(--rank-muted);font-size:12px;
+}
+.dt-rank .dt-r-chart-label {justify-content:space-between}
+.dt-rank .dt-r-chart-label span+span {color:var(--rank-rose);font-weight:600}
+.dt-rank .dt-r-plot {display:block;width:100%;height:auto;overflow:visible;margin:4px 0}
+.dt-rank .dt-r-plot text {fill:var(--rank-muted);font:12.5px/1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.dt-rank .dt-r-rule {stroke:var(--rank-rule);stroke-width:1;stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
+.dt-rank .dt-r-line {fill:none;stroke:var(--rank-rose);stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.dt-rank .dt-r-point {cursor:pointer}
+.dt-rank .dt-r-dot {fill:var(--rank-paper);stroke:var(--rank-rose);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.dt-rank .dt-r-point[aria-pressed=true] .dt-r-dot {fill:var(--rank-rose);stroke-width:2}
+.dt-rank .dt-r-point:focus-visible {outline:none}
+.dt-rank .dt-r-point:focus-visible circle:first-of-type {stroke:var(--rank-rose);stroke-width:1.5;stroke-dasharray:3 2}
+.dt-rank .dt-r-readout {min-height:24px}
+.dt-rank .dt-r-readout strong {color:var(--rank-ink);font-weight:600}
+.dt-rank .dt-r-readout a,.dt-rank .pf-lp-readout a,.dt-rank .pf-table a {color:var(--rank-rose);text-underline-offset:3px}
+.dt-rank .dt-r-readout a,.dt-rank .pf-lp-readout a {margin-left:auto}
+.dt-rank .dt-r-readout a:hover,.dt-rank .pf-lp-readout a:hover,.dt-rank .pf-table a:hover {text-decoration:underline}
+.dt-rank .dt-r-page .pf-lp-history {margin:0;padding:0;border:0}
+.dt-rank .pf-lp-history h3,.dt-rank .pf-lp-verdict h3 {margin:0;color:var(--rank-ink);font:600 15px/1.5 var(--body)}
+.dt-rank .pf-lp-strip {height:85px;margin:8px 0}
+.dt-rank .pf-lp-strip::before {background:var(--rank-rule)}
+.dt-rank .pf-lp-bar {--pf-good:#437666;--pf-bad:#a64f65;--muted:var(--rank-muted);border-radius:2px}
+.dt-rank .pf-lp-bar:is(:hover,[aria-pressed=true]) {background:var(--tr-active,#f4e1dc)}
+.dt-rank .pf-lp-readout,.dt-rank .pf-lp-summary,.dt-rank .pf-lp-snapshot-net,.dt-rank .pf-rank-evidence {color:var(--rank-muted);font-size:13px}
+.dt-rank .pf-lp-readout strong {color:var(--rank-ink)}
+.dt-rank .pf-lp-verdict {margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rank-rule)}
+.dt-rank .pf-lp-assessment {color:var(--rank-ink);line-height:1.7}
+.dt-rank .pf-rank-evidence {margin-top:8px}
+.dt-rank .pf-rank-evidence summary {width:fit-content;color:var(--rank-rose);font-size:13px;cursor:pointer}
+.dt-rank .pf-rank-evidence[open] summary {margin-bottom:5px}
+.dt-rank .pf-table-wrap {max-height:260px;overflow:auto}
+.dt-rank .pf-table {width:100%;font-size:13px}
+.dt-rank .pf-table th,.dt-rank .pf-table td {padding:7px 8px;text-align:left;border-bottom:1px solid var(--rank-rule)}
+.dt-rank .pf-table th {position:sticky;top:0;background:var(--rank-paper);color:var(--rank-muted)}
+.dt-rank .pf-table td:last-child,.dt-rank .pf-table th:last-child {text-align:right}
+.dt-rank .dt-r-empty {padding:18px 0;margin:0;color:var(--rank-muted);font-size:14px}
+.dt-rank :is(button,a,summary,[role=tabpanel]):focus-visible {outline:2px solid var(--rank-rose);outline-offset:3px}
+@container rank-page (max-width:420px) {
+  .dt-rank .dt-r-plot text {font-size:16px}
+}
+.dt-account .dt-r-heading {align-items:end;padding-bottom:12px;border-bottom:1px solid var(--rank-rule)}
+.dt-r-titles>small {display:block;margin-bottom:3px}
+.dt-rank .dt-r-body {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(16px,2vw,30px);align-items:start}
+.dt-rank .dt-r-visual {min-width:0;container:rank-visual / inline-size}
+.dt-rank .dt-r-chart-label {gap:4px 10px}
+@container rank-visual (max-width:425px) {
+  .dt-rank .dt-r-plot text {font-size:16.5px}
+}
+.dt-rank .dt-r-body>.pf-lp-verdict {align-self:stretch;margin:12px 0 0;padding:9px 0 0 clamp(12px,1.5vw,24px);border:0;border-left:1px solid var(--rank-rule)}
+.dt-rank .dt-verdict-scope {display:block;margin-bottom:9px;font-size:12px;color:var(--rank-muted)}
+.dt-rank .dt-r-nodes {margin:10px 0 0;padding-top:6px;border-top:1px dotted var(--rank-rule);font-size:13px;color:var(--rank-muted)}
+.dt-rank .dt-r-nodes summary {width:fit-content;color:var(--rank-rose)}
+.dt-rank .dt-r-nodes table {margin-top:6px}
+.dt-rank .dt-node-button {padding:4px 2px;border:0;text-align:left;background:transparent;color:var(--rank-rose);font:inherit}
+.dt-rank .dt-node-button[aria-pressed=true] {text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.dt-rank .dt-r-season>.pf-choice {margin:0 0 8px}

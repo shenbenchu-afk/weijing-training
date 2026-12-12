@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 44" fill="none">
+  <defs>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff5d6"/><stop offset=".53" stop-color="#fac483"/><stop offset="1" stop-color="#fd97b3"/></linearGradient>
+    <linearGradient id="f"><stop stop-color="#ffd4ac" stop-opacity="0"/><stop offset=".48" stop-color="#ffd4ac"/><stop offset="1" stop-color="#fff4dc"/></linearGradient>
+    <linearGradient id="gem" x2=".8" y2="1"><stop stop-color="#ffd8ee"/><stop offset=".46" stop-color="#dd99ec"/><stop offset=".74" stop-color="#8b79c8"/><stop offset="1" stop-color="#c7dcff"/></linearGradient>
+    <g id="lace">
+      <path d="M0 22H115Q130 22 136 14M29 25C68 25 74 17 89 17S118 36 137 21" stroke="url(#f)" opacity=".82"/>
+      <path d="M138 19C136 10 119 17 111 5C111 13 119 21 133 23C123 22 119 24 115 21C117 28 132 31 139 23" fill="url(#gold)"/>
+      <path d="M101 13Q102 21 108 22Q102 23 101 31Q100 23 94 22Q100 21 101 13Z" fill="#ffe3a7"/>
+      <circle cx="75" cy="22" r="2.5" fill="#ffe7c0"/><circle cx="122" cy="34" r="1.5" fill="#ffd3b0"/>
+    </g>
+  </defs>
+  <use href="#lace"/><use href="#lace" transform="translate(300) scale(-1 1)"/>
+  <path d="M150 2Q153 13 164 15Q162 29 150 41Q138 29 136 15Q147 13 150 2Z" fill="#442957" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M150 8 160 19 150 35 140 19Z" fill="url(#gem)" stroke="#ffcdab"/>
+  <path d="m150 8-4 11 4 16-10-16Z" fill="#fff7ee" opacity=".43"/>
+  <path d="M150 12Q150 19 157 19Q150 20 150 28Q149 20 143 19Q149 19 150 12Z" fill="#fffbea"/>
+</svg>

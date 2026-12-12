@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 200" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <path id="left-edge" d="M0 123 C70.33 128.19 140.67 150.77 211 200"/>
+    <path id="right-edge" d="M644 200 C714 150.44 784 123.93 854 113"/>
+    <linearGradient id="left-face" x2="0" y2="1">
+      <stop stop-color="#e2eff5"/>
+      <stop offset="1" stop-color="#d5e8f1"/>
+    </linearGradient>
+    <linearGradient id="right-face" x2="0" y2="1">
+      <stop stop-color="#e6f1f8"/>
+      <stop offset="1" stop-color="#d0e5f1"/>
+    </linearGradient>
+    <linearGradient id="left-rim" x1="0" x2="211" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#779fba" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#779fba" stop-opacity=".30"/>
+    </linearGradient>
+    <linearGradient id="right-rim" x1="644" x2="854" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#83b4d2" stop-opacity=".46"/>
+      <stop offset=".52" stop-color="#82b4d5" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#779fba" stop-opacity=".23"/>
+    </linearGradient>
+    <linearGradient id="right-glint" x1="644" x2="854" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d3f6ff" stop-opacity="0"/>
+      <stop offset=".17" stop-color="#d7f7ff" stop-opacity=".12"/>
+      <stop offset=".31" stop-color="#e7faff" stop-opacity=".72"/>
+      <stop offset=".38" stop-color="#fbffff"/>
+      <stop offset=".45" stop-color="#e6faff" stop-opacity=".66"/>
+      <stop offset=".59" stop-color="#dbf6ff" stop-opacity=".23"/>
+      <stop offset=".77" stop-color="#d0efff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glint-spill" x1="644" x2="854" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#76aee7" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#76aee7" stop-opacity=".72"/>
+      <stop offset=".77" stop-color="#76aee7" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="rim-spill" x="632" y="92" width="250" height="132" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <path d="M0 123 C70.33 128.19 140.67 150.77 211 200 L0 200Z" fill="url(#left-face)"/>
+  <path d="M644 200 C714 150.44 784 123.93 854 113 L854 200Z" fill="url(#right-face)"/>
+  <g fill="none">
+    <use href="#left-edge" stroke="url(#left-rim)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <use href="#right-edge" stroke="url(#glint-spill)" stroke-width="7" opacity=".62" filter="url(#rim-spill)"/>
+    <use href="#right-edge" stroke="url(#right-rim)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <use href="#right-edge" stroke="url(#right-glint)" stroke-width="1.15" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

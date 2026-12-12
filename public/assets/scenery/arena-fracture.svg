@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -86 420 570" fill="none">
+  <defs>
+    <linearGradient id="ash" x1=".1" x2="1" y2=".72">
+      <stop stop-color="#25263f"/><stop offset=".53" stop-color="#49436b"/><stop offset="1" stop-color="#1d223d"/>
+    </linearGradient>
+    <linearGradient id="bolt" gradientUnits="userSpaceOnUse" x1="-93" y1="190" x2="108" y2="25">
+      <stop stop-color="#8179ff" stop-opacity="0"/><stop offset=".59" stop-color="#e6d1ff" stop-opacity=".86"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <radialGradient id="flash">
+      <stop stop-color="#fff"/><stop offset=".17" stop-color="#dbc9ff" stop-opacity=".89"/>
+      <stop offset=".48" stop-color="#b764ff" stop-opacity=".35"/><stop offset="1" stop-color="#7031ff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="shale">
+      <path d="m-6-9 11-3 7 13-7 14L-8 6l-4-9Z" fill="url(#ash)"/>
+      <path d="m-6-9 3 8-5 7-4-9Z" fill="#817ca2"/>
+      <path d="m-6-9 11-3 7 13-6-5-9 3Z" fill="#b5abdc"/>
+      <path d="m6-4 6 5-7 14 1-12-2 3Z" fill="#9d8dea"/>
+      <path d="m-8 6 13 9 7-14-6 7-1 5Z" fill="#ead5ff"/>
+    </g>
+    <g id="spark">
+      <circle r="26" fill="url(#flash)"/>
+      <path d="M0-14 1-1 18 0 1 1 0 10-1 1-29 0-1-1Z" fill="#fff"/>
+    </g>
+  </defs>
+  <g stroke="url(#bolt)" stroke-linejoin="bevel">
+    <path d="M-115 126-35 110-43 124 50 68 60 72 113 37 94 31 128 21 120 9 141-23 140-10 185-62" stroke-width="1.5"/>
+    <path d="m105 35-37-39-2 12L4-70M67 4 49-1 24-28M17 231l-38-6 18 12-62 28 12 3-63 41" stroke-width="1.1"/>
+  </g>
+  <g fill="#f6eaff">
+    <path d="m110 39-10-19-51-58 46 59Zm7-5 6-27 11-21-9 23ZM25 214l-98 23 71-21Zm11-8-90-39 54 27Z"/>
+    <path d="m106 40-93-17 71 10Zm-70 178-66 97 30-49Z" opacity=".57"/>
+    <circle cx="66" cy="-15" r="2"/><circle cx="18" cy="9" r="1"/>
+    <circle cx="-4" cy="180" r="2.1"/><circle cx="24" cy="237" r="1.3"/>
+    <circle cx="277" cy="48" r="1.8"/><circle cx="47" cy="291" r="1.7"/>
+  </g>
+  <use href="#shale" transform="translate(39 -27) rotate(-28) scale(1.22 .91)"/>
+  <use href="#shale" transform="translate(80 -10) rotate(28) scale(.4)"/>
+  <use href="#shale" transform="translate(111 -38) rotate(-46) scale(.54)"/>
+  <use href="#shale" transform="translate(-27 57) rotate(-57) scale(1.48 .9)"/>
+  <use href="#shale" transform="translate(7 38) rotate(49) scale(.49)"/>
+  <use href="#shale" transform="translate(-32 166) rotate(49) scale(.44)"/>
+  <use href="#shale" transform="translate(1 203) rotate(-18) scale(.65 .52)"/>
+  <use href="#shale" transform="translate(-43 258) rotate(68) scale(1 .65)"/>
+  <use href="#shale" transform="translate(-82 306) rotate(20) scale(2.6 1.95)"/>
+  <use href="#shale" transform="translate(14 306) rotate(-129) scale(.47)"/>
+  <use href="#shale" transform="translate(276 70) rotate(-28) scale(.55)"/>
+  <use href="#shale" transform="translate(281 288) rotate(18) scale(.52 .32)"/>
+  <use href="#spark" transform="translate(121 25) rotate(-35) scale(1.34)"/>
+  <use href="#spark" transform="translate(18 215) rotate(-11) scale(.84)"/>
+  <use href="#spark" transform="translate(269 158) rotate(-16) scale(.7)"/>
+</svg>

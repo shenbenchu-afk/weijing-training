@@ -1,0 +1,194 @@
+/* Chapter training. The bronze edge of the broken disc, lilac sky and light
+   of the traveller's blade supply the three materials of the star chart. */
+.workspace.star-workspace.chapter-view[data-chapter=training][data-phase=expanded]>.scene-star {
+  --star-blur:9px;--star-lit:.74;--star-shade:.43;
+}
+.dt-work[data-skin=star] {
+  --dt-ink:#f4eef7;--dt-muted:#c3bacd;--dt-rose:#f3d1a6;--dt-strong:#fff4de;
+  --dt-page:#242432;--dt-soft:#323041;--dt-rule:#524c60;--dt-input:#20202e;
+  --dt-edge:#71697d;--dt-hover:#363244;--dt-active:#41394a;
+  --dt-series-self:#f3d1a6;--dt-series-rank-platinum:#8dd5d1;--dt-series-rank-emerald:#b0cc89;
+  --dt-series-rank-diamond:#a6baff;--dt-series-rank-master:#d9a5ec;
+  --dt-series-rank-grandmaster:#efaa98;--dt-series-rank-challenger:#eabb72;--dt-series-history:#8ec4f1;
+  --pf-good:#8bcec0;--pf-bad:#e39f98;--ts-cover-rule:#766978;--ts-cover-soft:#ded1d9;
+  color-scheme:dark;
+}
+.dt-work[data-skin=star] .dt-cover {
+  overflow:hidden;display:grid;border:1px solid var(--ts-cover-rule);border-top-color:#c2aa96;border-radius:2px 16px 2px 16px;
+  background:linear-gradient(103deg,#24222fe8,#302b3bee 48%,#464052df 82%,#514759da);box-shadow:0 6px 19px #0c091b30;
+}
+.dt-work[data-skin=star] .dt-emblem {
+  position:relative;align-self:stretch;justify-self:center;width:clamp(34px,3.6vw,56px);
+  background:linear-gradient(#bda5a155,#dfcaab9c 66%,#bea18600) center / 1px 100% no-repeat;
+}
+.dt-work[data-skin=star] .dt-emblem::before {
+  content:"";position:absolute;left:12%;right:12%;aspect-ratio:1;top:33%;transform:rotate(45deg);
+  border:1px solid #d0b59c;border-radius:50% 0 50% 50%;background:#302d3f;
+}
+.dt-work[data-skin=star] .dt-emblem::after {
+  content:"";position:absolute;inset:33% 12% auto;aspect-ratio:1;
+  clip-path:polygon(50% 8%,57% 40%,83% 50%,57% 57%,50% 89%,43% 57%,16% 50%,43% 42%);background:#f1d3a9;
+}
+.dt-work[data-skin=star] :is(.dt-folio,.dt-account) {
+  border-color:#756b775c;border-top-color:#b89f8fa1;border-radius:2px 13px 2px 13px;
+  background:linear-gradient(110deg,#2d2939f3,#242332f6 47%,#262634ef);
+  box-shadow:0 5px 20px #0d0b181c;
+}
+.dt-work[data-skin=star] :is(.dt-folio,.dt-account)::before {
+  inset:0 14% auto 1.4%;height:1px;background:linear-gradient(90deg,#e3c5a18f,#ab9bb547 65%,transparent);
+}
+.dt-work[data-skin=star] .dt-toolbar {background:linear-gradient(90deg,#3a3244d6,#34313f88);border-bottom-color:#77708280}
+.dt-work[data-skin=star] .dt-toolbar .pf-filters {border:0;background:none}
+.dt-work[data-skin=star] .dt-track {background:linear-gradient(90deg,#1516232e,transparent 35px)}
+.dt-work[data-skin=star] :is(.dt-cover-caption h2,.dt-section-title h2,.dt-r-heading h2) {font-family:StarHan,SimSun,serif}
+.dt-work[data-skin=star] :is(.dt-account-stats dd strong,.dt-metric-value) {font-family:Georgia,StarHan,SimSun,serif}
+.dt-work[data-skin=star] select option {background:var(--dt-input);color:var(--dt-ink)}
+
+/* The horizon remains the only luminous form in the two minimal skins. Its
+   light and dark SVGs have the original unequal strokes and inner glint. */
+html[data-theme=minimal-light] .workspace-training {--ts-horizon:url('/public/assets/minimal/minimal-horizon-light.svg')}
+html[data-theme=minimal-dark] .workspace-training {--ts-horizon:url('/public/assets/minimal/minimal-horizon-dark.svg')}
+html[data-theme^=minimal] .workspace-training .section-mast {background:var(--ts-horizon) center/100% 100% no-repeat,var(--bg)}
+.dt-work[data-skin=minimal-light] {
+  --dt-ink:#202624;--dt-muted:#626d68;--dt-rose:var(--accent);--dt-strong:var(--dt-ink);
+  --dt-page:var(--bg);--dt-soft:#eef0eb;--dt-rule:var(--line);--dt-input:var(--surface);
+  --dt-edge:#9faeb0;--dt-hover:#f0f5f4;--dt-active:#e3eeec;
+  --dt-series-self:#17545b;--dt-series-rank-platinum:#436a88;--dt-series-rank-emerald:#486a34;
+  --dt-series-rank-diamond:#625b98;--dt-series-rank-master:#904877;
+  --dt-series-rank-grandmaster:#984c3f;--dt-series-rank-challenger:#806018;--dt-series-history:#307770;
+  --pf-good:#356655;--pf-bad:#994b4b;--ts-cover-rule:#bec8ca;--ts-cover-soft:#526166;
+  color-scheme:light;
+}
+.dt-work[data-skin=minimal-dark] {
+  --dt-ink:#f1f3f2;--dt-muted:#a9b0af;--dt-rose:var(--accent);--dt-strong:var(--dt-ink);
+  --dt-page:var(--bg);--dt-soft:#212729;--dt-rule:var(--line);--dt-input:var(--surface);
+  --dt-edge:#667376;--dt-hover:#2c3537;--dt-active:#303d3e;
+  --dt-series-self:#b8e6df;--dt-series-rank-platinum:#93b9d3;--dt-series-rank-emerald:#adca96;
+  --dt-series-rank-diamond:#b1b2e7;--dt-series-rank-master:#deacd1;
+  --dt-series-rank-grandmaster:#e8aba1;--dt-series-rank-challenger:#e4c78e;--dt-series-history:#77c9cd;
+  --pf-good:#99cbb5;--pf-bad:#e0aba1;--ts-cover-rule:#495456;--ts-cover-soft:#b8c5c5;
+  color-scheme:dark;
+}
+/* Minimal is set directly on the shell's canvas. Keep the same account and
+   analysis measures; only the rank summary needs a horizontal division. */
+.dt-work[data-skin^=minimal] .dt-cover {
+  display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--dt-ink);
+}
+.dt-work[data-skin^=minimal] .dt-cover-info {
+  width:min(calc(var(--folio-width) + 2 * var(--paper-wing)),100%);min-height:inherit;
+  margin-inline:auto;padding:18px var(--leaf-pad) 20px;border-bottom:1px solid var(--dt-rule);
+}
+.dt-work[data-skin^=minimal] .dt-cover::before,.dt-work[data-skin^=minimal] .dt-cover::after,
+.dt-work[data-skin^=minimal] :is(.dt-account,.dt-folio)::before {content:none}
+.dt-work[data-skin^=minimal] .dt-emblem {display:none}
+.dt-work[data-skin^=minimal] :is(.dt-folio,.dt-account) {
+  border:0;border-radius:0;box-shadow:none;background:none;
+}
+.dt-work[data-skin^=minimal] .dt-toolbar {border:0;background:none}
+.dt-work[data-skin^=minimal] .dt-track {border-left:0;background:none}
+.dt-work[data-skin^=minimal] .dt-details {border:0;padding-top:clamp(25px,2.25vw,38px)}
+.dt-work[data-skin^=minimal] .dt-account {border-top:1px solid var(--dt-rule)}
+.dt-work[data-skin^=minimal] .dt-r-heading {border:0;padding-bottom:5px}
+.dt-work[data-skin^=minimal] .dt-reason {background:none}
+.dt-work[data-skin^=minimal] :is(.dt-cover-caption h2,.dt-section-title h2,.dt-r-heading h2) {
+  font-family:var(--body);letter-spacing:0;font-weight:600;
+}
+.dt-work[data-skin^=minimal] :is(.dt-account-stats dd strong,.dt-metric-value) {
+  font-family:"Segoe UI",var(--body);font-weight:500;letter-spacing:-.025em;
+}
+.dt-work[data-skin^=minimal] .dt-r-tabs button[aria-selected=true]::after {height:2px;border-radius:0}
+
+/* Keep the dataset legible through both the daylight paper and night glass. */
+.dt-work:is([data-skin=star],[data-skin^=minimal]) :is(.dt-cover-meta,.dt-cover-caption>span,.dt-account-stats dt,.dt-account-stats dd span,.dt-account-stats small) {color:var(--ts-cover-soft)}
+.dt-work:is([data-skin=star],[data-skin^=minimal]) :is(.dt-cover-caption h2,.dt-account-stats dd strong) {color:var(--dt-strong)}
+.dt-work:is([data-skin=star],[data-skin^=minimal]) .dt-account-stats>.dt-stat {border-color:var(--ts-cover-rule)}
+.dt-work:is([data-skin=star],[data-skin^=minimal]) .dt-table-scroll {scrollbar-color:var(--dt-edge) var(--dt-soft)}
+.dt-work:is([data-skin=star],[data-skin^=minimal]) .dt-cover-art:empty {display:none}
+.dt-work[data-skin^=minimal] .dt-account-stats>.dt-stat {border-color:var(--dt-rule)}
+/* These spreads have no character silhouettes crossing their outer edges.
+   Keep the approved sheet width and central seam; centre each instrument
+   within its leaf, with the same inset on each side. */
+.dt-work:is([data-skin=star],[data-skin^=minimal]) :is(.dt-ability,.dt-track) {padding-inline:clamp(22px,2.75vw,46px)}
+.dt-work:is([data-skin=star],[data-skin^=minimal]) .dt-diagram {transform:none}
+.dt-work:is([data-skin=star],[data-skin^=minimal]) .dt-track>.dt-section-title {margin-right:0}
+.dt-work:is([data-skin=star],[data-skin^=minimal]) :is(.dt-keys,.dt-history-fields) {margin-left:0}
+.dt-work:is([data-skin=star],[data-skin^=minimal]) .dt-rank .pf-lp-bar {
+  --pf-good:inherit;--pf-bad:inherit;
+}
+.dt-work:is([data-skin=star],[data-skin^=minimal]) .dt-rank .pf-lp-bar:is(:hover,[aria-pressed=true]) {background:var(--dt-active)}
+
+/* The star map takes its warm high point and its dark paper from the
+   chapter sky. The circle around the eight axes uses an astronomical rule. */
+.dt-work[data-skin=star] {
+  --dt-rose:var(--sky-accent,#f2cea7);--dt-series-self:var(--dt-rose);
+  --dt-page:color-mix(in srgb,var(--sky-paper,#252332) 77%,#352b3e);
+  --dt-rule:color-mix(in srgb,var(--sky-accent,#edcdae) 23%,#373445);
+}
+.dt-work[data-skin=star] .dt-cover {border:0;border-top:1px solid #ac958c;border-radius:2px 17px 2px 17px;box-shadow:none}
+.dt-work[data-skin=star] .dt-account-stats>.dt-stat:first-child dd strong {color:#f2d7b3}
+.dt-work[data-skin=star] :is(.dt-folio,.dt-account) {
+  border:0;border-top:1px solid #978183;box-shadow:none;
+  background:linear-gradient(108deg,color-mix(in srgb,var(--dt-page) 96%,transparent),color-mix(in srgb,var(--dt-page) 91%,transparent));
+}
+.dt-work[data-skin=star] .dt-toolbar {background:color-mix(in srgb,var(--dt-page) 89%,#a88b9e)}
+.workspace-training .dt-work[data-skin=star] .pf-choice :is(select,input) {border:0;border-bottom:1px solid #897c8b;border-radius:0;background:#292736}
+.dt-work[data-skin=star] .dt-grid-wash {fill:color-mix(in srgb,var(--dt-page) 77%,#796d89)}
+.dt-work[data-skin=star] .dt-rings {stroke:#787084;stroke-width:.8;stroke-dasharray:2 3}
+.dt-work[data-skin=star] .dt-rim {stroke:#a695a4;stroke-dasharray:none}
+.dt-work[data-skin=star] .dt-spoke {stroke:#6b6377}
+.dt-work[data-skin=star] .dt-dial-register {fill:var(--dt-rose);stroke:none}
+.dt-work[data-skin=star] .dt-orbit {fill:none;stroke:#bba5a3;stroke-width:.8;stroke-dasharray:16 3 1 3}
+.dt-work[data-skin=star] .dt-trace-self polygon {fill:color-mix(in srgb,var(--dt-rose) 12%,transparent)}
+.dt-work[data-skin=star] .dt-guide {stroke:#716b7a;stroke-dasharray:1 4}
+.dt-work[data-skin=star] .dt-line-wash {fill:#ad90a1;opacity:.14}
+.dt-work[data-skin=star] .dt-line-ink {stroke:var(--dt-rose);stroke-width:1.65}
+.dt-work[data-skin=star] .dt-dot {stroke-width:1.4}
+.dt-work[data-skin=star] .dt-time-cursor {stroke-dasharray:1 4}
+.dt-work[data-skin=star] .dt-table thead th {background:#393340}
+.dt-work[data-skin=star] .dt-table tbody tr:has(button[aria-pressed=true])>th {box-shadow:inset 2px 0 var(--dt-rose)}
+.dt-work[data-skin=star] .dt-rank .dt-r-tabs button[aria-selected=true]::after {height:1px}
+.dt-work[data-skin=star] :is(.dt-line-point[aria-pressed=true] .dt-dot,.dt-r-point[aria-pressed=true] .dt-r-dot) {
+  fill:#9ed3d5;stroke:#e0c28f;
+}
+.dt-work[data-skin=star] :is(.dt-time-cursor,.dt-r-cursor) {stroke:#a6cdcb;stroke-dasharray:2 3}
+.dt-work[data-skin=star] .dt-current-rim {stroke:#c9b083}
+.dt-work[data-skin=star] :is(.dt-game-readout,.dt-r-readout) strong {color:#b8e2de}
+
+/* Minimal rendering is unboxed all the way through the account summary.
+   The daylight diagram uses open paper; the dark theme gains a slightly
+   wider stroke and a darker fill so close curves remain distinguishable. */
+.dt-work[data-skin^=minimal] .dt-account-stats>.dt-stat {border:0;padding-left:0}
+.dt-work[data-skin^=minimal] .dt-account-stats :is(dt,small) {line-height:1.5}
+.dt-work[data-skin^=minimal] .dt-cover-caption h2,.dt-work[data-skin^=minimal] .dt-section-title h2 {letter-spacing:0}
+.dt-work[data-skin^=minimal] .dt-rings {stroke-width:.9}
+.dt-work[data-skin^=minimal] .dt-rim {stroke-width:1.15}
+.dt-work[data-skin^=minimal] .dt-dial-register {stroke:var(--dt-muted);stroke-width:1}
+.dt-work[data-skin^=minimal] .dt-dial-value {font-family:"Segoe UI",var(--body);font-weight:650}
+.dt-work[data-skin^=minimal] .dt-line-wash {fill:none}
+.dt-work[data-skin^=minimal] .dt-dot {stroke-width:1.35}
+.dt-work[data-skin^=minimal] .dt-guide {stroke-dasharray:2 3;stroke-width:.8}
+.dt-work[data-skin^=minimal] .dt-rank .dt-r-tabs {gap:18px}
+.dt-work[data-skin^=minimal] .dt-rank .pf-lp-bar i {left:16%;right:16%}
+.dt-work[data-skin^=minimal] .dt-table-scroll {border-top:1px solid var(--dt-edge)}
+.dt-work[data-skin^=minimal] .dt-table tr>:first-child {box-shadow:none}
+.dt-work[data-skin^=minimal] .dt-table thead th {background:var(--dt-soft)}
+.dt-work[data-skin^=minimal] .dt-table tr:has(button[aria-pressed=true])>th {box-shadow:inset 2px 0 var(--dt-rose)}
+.workspace-training .dt-work[data-skin^=minimal] .pf-choice :is(select,input) {
+  background:transparent;border:0;border-bottom:1px solid var(--dt-edge);border-radius:0;
+}
+.dt-work[data-skin=minimal-light] .dt-grid-wash {fill:none}
+.dt-work[data-skin=minimal-light] .dt-rings {stroke:#bcc9c1}
+.dt-work[data-skin=minimal-light] .dt-spoke {stroke:#c4cec7}
+.dt-work[data-skin=minimal-light] .dt-line-ink {stroke:#365e53;stroke-width:1.65}
+.dt-work[data-skin=minimal-light] .dt-trace-self polygon {fill:#3f736510;stroke-width:2.35}
+.dt-work[data-skin=minimal-light] .dt-account-stats dd strong {font-weight:550}
+.dt-work[data-skin=minimal-light] .dt-metric-value {color:#263f35;font-size:clamp(32px,2.7vw,45px)}
+.dt-work[data-skin=minimal-dark] .dt-grid-wash {fill:#1c282b}
+.dt-work[data-skin=minimal-dark] .dt-rings {stroke:#516563}
+.dt-work[data-skin=minimal-dark] .dt-spoke {stroke:#4d615f;stroke-dasharray:1 4}
+.dt-work[data-skin=minimal-dark] .dt-trace-self polygon {fill:#badfd815;stroke-width:2.6}
+.dt-work[data-skin=minimal-dark] .dt-line-ink {stroke:#b4dcd4;stroke-width:1.85}
+.dt-work[data-skin=minimal-dark] :is(.dt-metric-value,.dt-account-stats dd strong) {
+  font-family:"Cascadia Mono",Consolas,var(--body);font-weight:500;
+}
+.dt-work[data-skin=minimal-dark] .dt-metric-value {font-size:clamp(30px,2.5vw,42px);color:#ceeae3}

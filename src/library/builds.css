@@ -1,0 +1,148 @@
+/* One reading column. A change of kit must not move the controls sideways
+   just because one of the saved records has a margin illustration. */
+.workspace .library-page .lib-hero-detail:has(.lib-build) {
+  width:100%;max-width:990px;margin-inline:auto;
+}
+.workspace:has(.illustrated-library[data-detail=build])>.workspace-body {
+  width:min(calc(100% - clamp(14px,2vw,44px)),2320px);max-width:none;margin-inline:auto;
+}
+.workspace .library-page.illustrated-library[data-view=hero][data-detail=build] {
+  display:grid;width:100%;max-width:none;
+  --leaf-width:clamp(555px,58vw,990px);
+  --start-wing:calc((100% - var(--leaf-width)) / 2 + var(--optical-shift));
+}
+.workspace .library-page .lib-hero-detail:has(.lib-build)>.lib-hero-head {
+  grid-template-areas:"identity tabs back";grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:8px;align-items:center;margin-bottom:12px;
+}
+.workspace .library-page .lib-hero-head:has(+.lib-build) .lib-hero-tabs {flex-wrap:nowrap}
+.workspace .library-page .lib-hero-detail .lib-panel.lib-build {
+  container:kit / inline-size;display:grid;gap:0;min-width:0;
+  --kit-rim:var(--reading-rule,var(--line));--kit-key:var(--reading-key,var(--accent));
+  --kit-radius:5px;--kit-edge:clamp(17px,2.1vw,34px);
+  padding:clamp(12px,1vw,18px) var(--kit-edge) 4px;
+}
+.workspace .library-page:is(.lib-minimal-light,.lib-minimal-dark) .lib-hero-detail .lib-panel.lib-build {
+  padding:0;border:0;background:none;--kit-radius:3px;
+}
+.workspace .library-page.lib-arena .lib-hero-detail .lib-panel.lib-build {--kit-radius:1px}
+.workspace .library-page.lib-dream .lib-hero-detail .lib-panel.lib-build {--kit-radius:4px 9px}
+.lib-build .lib-build-sheet {
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:start;
+  --kit-icon:clamp(33px,5.6cqi,46px);
+  --kit-gap:clamp(5px,1.1cqi,12px);
+  --kit-label:clamp(88px,15cqi,134px);
+}
+.library-page .lib-build h3,.library-page .lib-build-start h4 {
+  font:600 clamp(15px,2.15cqi,18px)/1.4 var(--display);color:var(--ink);
+}
+.lib-build .lib-build-choices,.lib-build .lib-rune-heading {
+  display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px;min-height:35px;
+}
+.lib-build .lib-choices {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.lib-build .lib-choices .lib-tab {
+  font-size:14px;line-height:1.35;font-weight:550;min-height:32px;padding:5px 15px;
+}
+.lib-build .lib-choices .lib-tab[aria-current] {font-weight:700}
+.lib-build .lib-build-block {
+  min-width:0;display:grid;grid-template-columns:var(--kit-label) minmax(0,1fr);
+  align-items:center;gap:7px 12px;padding:clamp(12px,1.9cqi,17px) 0;
+}
+.lib-build .lib-build-block+.lib-build-block {border-top:1px solid var(--kit-rim)}
+.lib-build .lib-build-runes,.lib-build .lib-build-start {grid-template-columns:minmax(0,1fr)}
+.lib-build .lib-build-runes {padding-top:6px;gap:12px}
+.lib-build .lib-rune-groups {
+  display:grid;grid-template-columns:1.15fr .9fr 1fr;align-items:start;gap:clamp(10px,2cqi,24px);
+  padding-top:13px;border-top:1px solid var(--kit-rim);
+}
+.lib-build .lib-icon-group {min-width:0;display:grid;align-items:start;gap:8px}
+.lib-build .lib-rune-groups h4 {font:570 13px/1.45 var(--body);color:var(--muted)}
+.lib-build .lib-icon-row {display:flex;align-items:center;gap:var(--kit-gap);flex-wrap:wrap}
+.lib-build .lib-asset-button {
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:var(--kit-radius);cursor:pointer;overflow:hidden;
+}
+.lib-build .lib-asset-button>img {width:var(--kit-icon);height:var(--kit-icon);object-fit:cover}
+.lib-build .lib-rune-groups .lib-icon-row {gap:clamp(4px,1cqi,10px)}
+.workspace .library-page .lib-build .lib-rune-groups .lib-asset-button {
+  border-radius:50%;background:color-mix(in srgb,var(--kit-key) 6%,transparent);
+  border-color:color-mix(in srgb,var(--kit-key) 25%,transparent);
+}
+.workspace .library-page:is(.lib-dream,.lib-minimal-light) .lib-build .lib-rune-groups .lib-asset-button {
+  background:radial-gradient(circle at 50% 34%,#3e4658,#151d2a);border-color:#60677c;
+}
+.lib-build .lib-rune-groups .lib-asset-button>img {
+  width:clamp(31px,5.45cqi,44px);height:auto;aspect-ratio:1;object-fit:contain;
+}
+.workspace .library-page .lib-build .lib-rune-groups .lib-icon-group:first-child button:first-child {
+  border-color:color-mix(in srgb,#c4964f 75%,var(--kit-key));
+  box-shadow:0 0 0 2px #ca9c521f;
+}
+.workspace .library-page .lib-build .lib-asset-button:is(:hover,:focus-visible) {
+  border-color:var(--kit-key);box-shadow:0 2px 8px color-mix(in srgb,var(--kit-key) 20%,transparent);
+}
+.lib-build .lib-start-pair {
+  display:grid;grid-template-columns:1.15fr 1fr;align-items:start;gap:clamp(14px,3cqi,30px);
+}
+.lib-build .lib-start-pair>.lib-icon-group {
+  grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:10px;
+}
+.lib-build .lib-start-pair>.lib-icon-group>.lib-icon-row {grid-column:1/-1;grid-row:2}
+.lib-spell-use,.lib-build .lib-hint,.lib-build-missing,.lib-order-change {font-size:13px;line-height:1.5;color:var(--muted)}
+.lib-build .lib-spell-use {flex:1 1 90px;min-width:0;margin-left:3px;text-wrap:pretty}
+.lib-build .lib-spell-combos {display:contents}
+.lib-build .lib-spell-combos:not([open])>.lib-spell-other {display:none}
+.lib-build .lib-spell-combos::details-content {grid-column:1/-1;min-width:0}
+.lib-build .lib-spell-combos>summary {
+  grid-area:1/2;justify-self:start;cursor:pointer;font-size:12px;line-height:1.8;color:var(--kit-key);white-space:nowrap;
+}
+.lib-spell-other {
+  grid-column:1/-1;display:flex;align-items:center;gap:var(--kit-gap);
+  padding-top:8px;border-top:1px dashed var(--kit-rim);
+}
+.lib-build .lib-build-priority .lib-priority {gap:clamp(6px,1.5cqi,18px);flex-wrap:nowrap}
+.lib-priority-step {
+  display:inline-flex;align-items:center;gap:clamp(4px,.9cqi,10px);color:var(--ink);font-size:14px;white-space:nowrap;
+}
+.workspace .library-page .lib-build .lib-build-sheet .lib-priority-step .lib-asset-button {
+  display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-radius:2px;box-shadow:none;overflow:visible;
+}
+.lib-priority-step .lib-asset-button>img {
+  width:clamp(30px,4.9cqi,41px);height:auto;aspect-ratio:1;border:1px solid var(--kit-rim);border-radius:var(--kit-radius);
+}
+.lib-priority-step .lib-asset-button>span {
+  color:var(--ink);width:auto;padding:0;font:650 16px/1 'Segoe UI',sans-serif;
+}
+.lib-build .lib-path-arrow {color:var(--muted);font:400 clamp(16px,2.2cqi,20px)/1 'Segoe UI',sans-serif;flex:none}
+.lib-build-priority .lib-hint {margin-left:clamp(2px,2cqi,16px);white-space:nowrap}
+.lib-build .lib-build-equipment {grid-template-columns:var(--kit-label) minmax(0,1fr) auto}
+.lib-build .lib-build-equipment>.lib-icon-row {flex-wrap:nowrap;gap:clamp(3px,1.13cqi,12px)}
+.lib-build .lib-build-equipment>.lib-hint {grid-column:2/-1}
+.lib-build-orders {
+  display:flex;flex-direction:column;align-items:flex-end;gap:3px;grid-column:3;grid-row:1;
+}
+.lib-build-link {color:var(--kit-key);font-size:13px;line-height:1.75;white-space:nowrap;border-bottom:1px solid currentColor}
+.lib-build-link:is(:hover,:focus-visible),.lib-spell-combos>summary:is(:hover,:focus-visible) {color:var(--ink)}
+.lib-build-orders .lib-build-link::after {content:"⇄";margin-left:.4em;font:normal 15px/1 'Segoe UI',sans-serif}
+.lib-build .lib-asset-button.lib-order-changed {outline:2px solid var(--kit-key);outline-offset:2px}
+.lib-build .lib-alternatives {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px clamp(12px,2cqi,22px)}
+.lib-build .lib-alternatives>div {display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;line-height:1.6;text-wrap:pretty}
+.lib-build .lib-alternatives img {width:clamp(32px,5cqi,42px);height:auto;aspect-ratio:1}
+.lib-build .lib-build-context {align-items:start}
+.lib-build .lib-build-context .lib-lane-dl {margin:0 0 12px!important;gap:7px 16px;line-height:1.65}
+.lib-build .lib-build-description>.lib-metadata {font-size:12px}
+@container kit (max-width:670px) {
+  .lib-build .lib-build-equipment {grid-template-columns:var(--kit-label) minmax(0,1fr)}
+  .lib-build .lib-build-orders {grid-column:2;grid-row:auto;flex-direction:row;align-items:center;gap:14px}
+  .lib-build .lib-build-equipment>.lib-icon-row {gap:clamp(3px,1cqi,7px)}
+  .lib-build .lib-spell-use {font-size:12px}
+}
+@container kit (max-width:540px) {
+  .lib-build .lib-build-sheet {--kit-label:80px}
+  .lib-build .lib-build-block {column-gap:6px}
+  .lib-build .lib-build-priority .lib-priority {gap:5px}
+  .lib-priority-step .lib-asset-button>span {font-size:14px}
+  .lib-build .lib-priority-step {gap:4px;font-size:13px}
+  .lib-build .lib-build-equipment>.lib-icon-row {gap:3px}
+  .lib-build .lib-build-context .lib-lane-dl {gap:6px 10px}
+}

@@ -1,0 +1,247 @@
+@import url('./library-spread.css');
+@import url('./arena-worlds.css');
+@import url('./arena-elemental.css');
+/* Keep the venue visible behind the reader throughout long documents. */
+.arena-interior {
+  --arena-accent:#b7e5df;--arena-landscape:url('/public/assets/scenery/arena-stage.webp?v=4927001b7f4c');
+  --arena-halo:color-mix(in srgb,var(--arena-accent) 16%,transparent);
+  isolation:isolate;position:relative;background:#0b121c;
+}
+.arena-interior:before {
+  content:"";position:fixed;pointer-events:none;z-index:-1;inset:0;
+  background:radial-gradient(ellipse 36% 60% at 9% 55%,var(--arena-halo),transparent),
+    linear-gradient(180deg,#08112061,#08122383 41%,#090e1cbb),
+    var(--arena-landscape) center 58% / cover;
+}
+.arena-interior:has(.margin-right):before {
+  background:radial-gradient(ellipse 38% 56% at 91% 53%,var(--arena-halo),transparent),
+    linear-gradient(180deg,#08112061,#101a2a94 35%,#091122aa 66%,#090e1cca),
+    var(--arena-landscape) center 58% / cover;
+}
+.arena-interior .workspace-body {width:min(92%,1800px)}
+.arena-interior .section-mast {
+  min-height:clamp(120px,9.2vw,177px);margin-bottom:clamp(16px,1.65vw,30px);
+  border:0;background:linear-gradient(90deg,#141b2680,transparent 22%,#10172635 50%,transparent 78%,#141b2666);
+}
+.arena-interior .section-mast:not(.arena-opening) {
+  background:linear-gradient(103deg,#091426c9,#08111f66,#111d32ad);
+  border-bottom:1px solid #a2c0d333;
+}
+.arena-interior .section-mast:not(.arena-opening):after {
+  content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent 20%,var(--arena-accent) 49%,transparent 80%);
+}
+.arena-interior .section-mast .page-crumb,.arena-interior .section-mast .mast-account {
+  color:#ccd7e6;text-shadow:0 1px 3px #041124;
+}
+.arena-interior .mast-account b{color:var(--arena-accent)}
+.arena-interior .section-motto {text-shadow:0 2px 0 #090d19,0 2px 15px #07101f}
+.arena-interior .motto-cn {color:#faf8f2}
+.arena-interior .motto-en {color:#c3d9dd}
+.arena-interior .detail-mast {min-height:118px}
+.arena-interior .arena-stage {
+  --accent:var(--arena-accent);
+  display:grid;position:relative;isolation:isolate;min-width:0;align-items:center;min-height:clamp(265px,22.5vw,430px);
+  padding:clamp(18px,2vw,36px) clamp(22px,2.4vw,48px);
+  color:#f5f4ef;overflow:visible;
+}
+.arena-interior .arena-stage:before,.arena-interior .arena-stage:after {
+  position:absolute;content:"";inset:0;pointer-events:none;
+}
+.arena-interior .arena-stage:before {
+  --start:28%;z-index:-2;
+  background:linear-gradient(108deg,transparent 8%,#0f19234d 21%,#0a1625eb 39%,#152839e8);
+  clip-path:polygon(var(--start) 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 91%);
+}
+.arena-interior .arena-stage:after {
+  background:linear-gradient(90deg,transparent 1%,var(--arena-accent) 20%,#acccd795 41%,transparent 86%) bottom/100% 2px no-repeat,
+    linear-gradient(90deg,transparent 23%,#87a8b555 47%,var(--arena-accent)) top/100% 1px no-repeat,
+    linear-gradient(90deg,transparent 1%,#0a131fee 8%,#0a131f 32%,transparent 40%) bottom/100% 4px no-repeat;
+}
+.arena-interior .arena-stage .section-scene.scene-arena {
+  overflow:visible;z-index:-1;position:absolute;inset:0;background:none;pointer-events:none;
+}
+.arena-interior .arena-stage .scene-arena:before {
+  position:absolute;content:"";inset:0 -22% 0 -8%;mask-image:none;
+  background:radial-gradient(ellipse at 42% 64%,color-mix(in srgb,var(--arena-accent) 29%,transparent),transparent 68%);
+}
+.arena-interior .arena-stage .scene-arena .paint {
+  filter:drop-shadow(0 2px 1px #1c162799) drop-shadow(-8px 6px 12px #070f20aa);
+}
+.arena-interior .pf-root[data-skin=arena] .arena-stage .pf-panel,.arena-interior .arena-stage .lib-panel,.arena-interior .arena-stage .lib-hero-head {
+  border:0;box-shadow:none;background:none;border-radius:0;margin:0;min-width:0;
+}
+.arena-interior .pf-root[data-skin=arena] :is(.pf-panel,.pf-tabs button,.pf-more) {border-radius:0}
+.arena-interior .pf-root[data-skin=arena] .pf-heading h2:before {background:var(--arena-accent);width:6px;height:19px;transform:skew(-18deg)}
+.arena-interior :is(.pf-heading,.lib-section-head) :is(h2,h3) {text-wrap:balance}
+.arena-interior .pf-choice select,.arena-interior .pf-choice input {background:#202734;color:#f1f2f5}
+
+/* A three-game cycle has its own row above the match history. */
+.arena-interior .pf-root[data-skin=arena] .pf-record-layout {grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "history"}
+.arena-interior .arena-stage-matches {grid-area:stage;grid-template-columns:minmax(0,.84fr) minmax(0,1.9fr);gap:clamp(18px,2.2vw,46px);min-height:clamp(268px,21vw,370px);padding:0 clamp(18px,2.4vw,48px) 0 0}
+.arena-interior .arena-stage-matches .pf-cycle,.arena-interior .arena-stage-matches .pf-match-head {grid-area:1 / 2;padding:20px 0}
+.arena-stage-matches .pf-cycle-round {font-size:clamp(14px,1.2vw,23px);font-weight:650;color:var(--arena-accent)}
+.arena-interior .arena-stage-matches .section-scene.scene-arena,
+.arena-heroes .arena-stage-heroes .section-scene.scene-arena {position:relative;grid-area:1/1;align-self:stretch;inset:auto}
+.arena-interior .arena-stage-matches .scene-arena .paint,
+.arena-heroes .arena-stage-heroes .scene-arena .paint {inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.arena-interior .arena-stage-matches .pf-cycle-progress {color:#dfc5cb}
+.arena-interior .arena-stage-matches .pf-cycle-link {
+  background:#221b23bd;border:0;border-bottom:2px solid #b9958e;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 10px);
+  min-height:77px;align-items:center;
+}
+.arena-interior .arena-stage-matches .pf-cycle-link:hover {background:#58333d;border-bottom-color:#f3c7ae}
+.arena-interior .arena-stage-matches .pf-cycle-link:focus-visible {outline-offset:-4px}
+.arena-interior .arena-stage-matches .pf-cycle .pf-disclosure {max-height:270px;overflow:auto;border-color:#b299a15c}
+.arena-interior .arena-stage-matches .pf-cycle .pf-disclosure[open] {background:#1e1a20;padding:8px}
+.arena-interior .pf-root[data-skin=arena] .pf-detail-layout {grid-template-areas:"stage" "score" "related"}
+.arena-interior .arena-stage .pf-match-lead {margin-bottom:12px}
+.arena-interior .arena-stage .pf-meta {grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 12px}
+.arena-interior .arena-stage .pf-meta :is(dt,dd) {color:#dfd5d5}
+.arena-interior .arena-stage .pf-meta dd {color:#fbf4f3}
+.arena-interior .pf-history-row:hover {box-shadow:inset 2px 0 var(--accent)}
+.arena-interior .pf-scoreboard {border-top-color:#c8a3aa!important}
+
+/* The gold beast and the extended hand reach across the pool's selection line. */
+.arena-heroes .arena-stage-heroes {grid-template-columns:minmax(0,.94fr) minmax(0,1.72fr);min-height:clamp(324px,25vw,490px);padding-left:0;padding-block:0}
+.arena-heroes .arena-stage .lib-hero-pool {grid-column:2;padding:16px 0 16px 10px;position:relative;isolation:isolate}
+.arena-heroes .arena-stage .lib-section-head {margin-bottom:9px}
+.arena-heroes .arena-stage .lib-roster {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;border:0}
+.arena-heroes .arena-stage .lib-hero-link,.arena-heroes .arena-stage .lib-hero-link:nth-child(n+5) {
+  grid-column:span 3;display:flex;align-items:center;min-height:clamp(78px,6.2vw,112px);gap:8px;padding:9px;color:#f0e9df;
+  border:0;border-bottom:1px solid #b39365ba;background:linear-gradient(108deg,#403931,#262629e8);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);
+}
+.arena-heroes .arena-stage .lib-hero-link:nth-child(n+5) {grid-column:span 3}
+.arena-heroes .arena-stage .lib-hero-link:hover {background:linear-gradient(108deg,#6a5437,#392f28);border-bottom-color:#f8deaa}
+.arena-heroes .arena-stage .lib-hero-link:focus-visible {outline-offset:-3px}
+.arena-heroes .arena-stage .lib-portrait {width:clamp(41px,3.85vw,78px);height:clamp(41px,3.85vw,78px);clip-path:polygon(0 0,100% 0,100% 85%,82% 100%,0 100%)}
+.arena-heroes .arena-stage .lib-hero-label strong {font-size:clamp(16px,1.4vw,23px)}
+.arena-heroes .arena-stage .lib-hero-label small {font-size:12px;color:#ccc4b9}
+.arena-heroes .arena-stage .lib-arrow {color:#e9cfa3;margin-left:auto}
+@media (min-width:2000px) {
+  .arena-interior .workspace-body {width:min(91%,2280px)}
+}
+@media (max-width:1150px) {
+  .arena-interior .workspace-body {width:calc(100% - 36px)}
+  .arena-interior .arena-stage-matches {grid-template-columns:minmax(150px,.61fr) minmax(0,2fr);gap:14px}
+  .arena-interior .arena-stage .pf-meta {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .arena-heroes .arena-stage-heroes {grid-template-columns:minmax(170px,.7fr) minmax(0,1.65fr)}
+  .arena-heroes .arena-stage .lib-hero-link,.arena-heroes .arena-stage .lib-hero-link:nth-child(n+5) {padding:7px;gap:7px}
+  .arena-heroes .arena-stage .lib-hero-link .lib-arrow {display:none}
+}
+@media (max-width:960px) {
+  .arena-interior {--arena-landscape:url('/public/assets/scenery/arena-stage-960.webp?v=a793e6831110')}
+}
+/* A match without an assigned portrait still uses its full working width. */
+.arena-interior .arena-stage[data-painted=none] {display:block;min-height:0;padding:clamp(14px,1.8vw,30px)}
+.arena-interior .arena-stage[data-painted=none] .pf-match-head {padding:0}
+/* Bring the flying sleeve and the golden cat in front of the stadium.
+   The bottom rail catches the two partial portraits. */
+.arena-interior .arena-stage-matches[data-painted=yes] {min-height:clamp(265px,23.5vw,434px)}
+.arena-interior .arena-stage[data-painted=none]:before {clip-path:none;background:#102232e8}
+.arena-interior .arena-stage[data-painted=none]:after {background:linear-gradient(90deg,var(--arena-accent),transparent) top/100% 2px no-repeat}
+.arena-interior .arena-stage[data-painted=yes] .scene-arena .paint {
+  inset:auto auto 0 -4%;width:107%;height:103%;
+}
+.arena-interior.arena-heroes .arena-stage-heroes {
+  margin-top:clamp(16px,5.3svh,70px);
+  min-height:clamp(370px,31.6vw,586px);
+}
+.arena-interior.arena-heroes .arena-stage-heroes .scene-arena .paint{width:110%;left:-6%}
+.arena-heroes .arena-stage-heroes .lib-section-head h2{font:500 clamp(21px,1.75vw,31px)/1.36 ArenaHan,var(--body);letter-spacing:.06em}
+.arena-heroes .arena-stage-heroes .lib-portrait {transition:filter .25s ease}
+.arena-heroes .arena-stage-heroes .lib-hero-link:is(:hover,:focus-visible) .lib-portrait{filter:brightness(1.2)}
+@media(max-width:1150px){
+  .arena-interior .arena-stage-matches[data-painted=yes] {grid-template-columns:minmax(175px,.78fr) minmax(0,2fr);gap:18px}
+  .arena-interior .arena-stage[data-painted=yes] .scene-arena .paint {width:100%;left:0}
+  .arena-interior .arena-stage[data-painted=yes] .scene-arena:before {inset:0 -10% 0 0}
+}
+@media(max-height:780px){.arena-interior.arena-heroes .arena-stage-heroes{margin-top:0;min-height:clamp(342px,27.6vw,480px)}}
+
+/* The scoreboard and the summary share the same rectangular baseline. */
+.arena-interior.arena-match .pf-detail-layout .arena-stage {
+  overflow:visible; border-block:1px solid #668998; border-inline:1px solid #3f5664;
+  background:linear-gradient(107deg,#0f252eb5,#122131f5 37%,#152637f5);
+}
+.arena-interior.arena-match .pf-detail-layout .arena-stage:before,
+.arena-interior.arena-match .pf-detail-layout .arena-stage:after{display:none}
+.arena-interior.arena-match .pf-detail-layout .arena-stage .scene-arena .paint{
+  left:0; bottom:1%; height:99%; width:100%;
+}
+.arena-interior.arena-matches .arena-stage .scene-arena .paint{
+  mask-image:linear-gradient(to right,transparent,#000 7% 94%,transparent);
+}
+.arena-interior.arena-match .pf-scoreboard {border-top-color:#668998!important}
+
+/* Keep the accepted finals hall behind the roster and paired portraits. */
+.arena-interior:is(.arena-training,.arena-reviews,.arena-heroes) {
+  --arena-landscape:url('/public/assets/scenery/arena-stage-finals-hall.webp');
+}
+@media(max-width:960px){
+  .arena-interior:is(.arena-training,.arena-reviews,.arena-heroes){
+    --arena-landscape:url('/public/assets/scenery/arena-stage-finals-hall-960.webp');
+  }
+}
+.arena-interior:is(.arena-training,.arena-reviews,.arena-heroes):before {
+  background:linear-gradient(180deg,#060e23aa 5%,#10163173 39%,#030e2355 72%,#0a1123a3),
+    var(--arena-landscape) center 67%/cover;
+}
+.arena-interior.arena-reviews::before {
+  background-position:center 74%;
+}
+.arena-interior.arena-heroes:before {filter:hue-rotate(18deg) saturate(.68)}
+.arena-interior.arena-training:before {filter:hue-rotate(-20deg) saturate(.8)}
+.workspace.arena-reviews .library-page.lib-arena.illustrated-library .lib-review-index {
+  background:linear-gradient(114deg,#101e3bf7 13%,#192c4af5 55%,#1e2344f5);
+  border-color:#7182a4ab;box-shadow:0 16px 44px #05091c52;
+}
+.workspace.arena-reviews .library-page.lib-arena .lib-index-bar a[aria-current] {
+  background:linear-gradient(110deg,#d4e8ff,#b3baff);color:#141d38;
+}
+.workspace.arena-reviews .lib-archive .lib-row-copy > span {text-wrap:pretty}
+.workspace.arena-reviews .library-page.lib-arena .lib-article-link.review{
+  gap:7px clamp(9px,.95vw,20px);padding-inline:0;
+}
+.workspace.arena-reviews .library-page.lib-arena .lib-archive .lib-date-day {color:#ffdaa3}
+.workspace.chapter-view.arena-interior[data-phase=expanded]:not(.arena-matches) .arena-opening .ao-world {
+  opacity:.4;transition:opacity .65s var(--chapter-ease);
+}
+.workspace.chapter-view.arena-interior[data-phase=expanded]:not(.arena-matches) .arena-opening {background:#101e36ad}
+
+
+/* Kindred's marks flank the two reading paths. Their original game-art
+   colours remain intact within the centre of each vignette. */
+.arena-reviews .lib-arena .lib-review-index .lib-index-bar .lib-tabs {
+  position:relative;isolation:isolate;flex-wrap:nowrap;
+}
+.arena-reviews .lib-review-index .lib-tabs::before,
+.arena-reviews .lib-review-index .lib-tabs::after {
+  content:"";position:absolute;inset-block-start:50%;translate:0 -50%;pointer-events:none;
+  width:clamp(54px,4.8vw,72px);aspect-ratio:1;
+  background:var(--mask-icon) center / cover;
+  mask-image:radial-gradient(closest-side,#000 59%,#000e 69%,transparent 100%);
+}
+.arena-reviews .lib-review-index .lib-tabs::before {
+  --mask-icon:url('/public/assets/relics/lamb-mask.webp');right:calc(100% + clamp(8px,1.4vw,25px));
+}
+.arena-reviews .lib-review-index .lib-tabs::after {
+  --mask-icon:url('/public/assets/relics/wolf-mask.webp');left:calc(100% + clamp(8px,1.4vw,25px));
+}
+.workspace.arena-reviews .lib-arena.illustrated-library .lib-review-index>.lib-index-bar {
+  background:linear-gradient(90deg,transparent,#76dffb6b,transparent) left center/18% 1px no-repeat,
+    linear-gradient(90deg,transparent,#de99fa62,transparent) right center/18% 1px no-repeat;
+}
+.workspace .pf-match[data-skin=arena] .pf-sides h3 {
+  position:relative;padding-block:10px;font-size:16px;isolation:isolate;
+  background:linear-gradient(90deg,transparent 18%,color-mix(in srgb,currentColor 9%,transparent));
+}
+.pf-match[data-skin=arena] .pf-sides .pf-side-blue {--team-mark:url('/public/assets/relics/dawnblade.webp')}
+.pf-match[data-skin=arena] .pf-sides .pf-side-red {--team-mark:url('/public/assets/relics/nightblade.webp')}
+.pf-match[data-skin=arena] .pf-sides h3::after {
+  content:"";position:absolute;inset:0 0 0 auto;width:106px;
+  background:var(--team-mark) center / 82px auto no-repeat;
+  mask-image:linear-gradient(90deg,transparent 10%,black 33% 67%,transparent 90%);
+  pointer-events:none;
+}

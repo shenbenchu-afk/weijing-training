@@ -1,0 +1,39 @@
+:root {
+  --asset-paper:#142735; --asset-ink:#f1f2eb; --asset-muted:#b9c9cd;
+  --asset-edge:#6c7a7a; --asset-accent:#d8b781; --asset-radius:0;
+}
+:root[data-theme="dream"] {
+  --asset-paper:#fff7f3; --asset-ink:#502d40; --asset-muted:#75535e;
+  --asset-edge:#c899aa; --asset-accent:#903d5e; --asset-radius:6px 20px;
+}
+:root[data-theme="star"] {
+  --asset-paper:#16242a; --asset-ink:#f5ebd4; --asset-muted:#c3bcaa;
+  --asset-edge:#88774d; --asset-accent:#e0bc78; --asset-radius:2px;
+}
+:root[data-theme="minimal-light"] {
+  --asset-paper:#fff; --asset-ink:#172226; --asset-muted:#536166;
+  --asset-edge:#b8c1c3; --asset-accent:#375b5c; --asset-radius:4px;
+}
+:root[data-theme="minimal-dark"] {
+  --asset-paper:#202729; --asset-ink:#edf2f2; --asset-muted:#b7c1c3;
+  --asset-edge:#575f62; --asset-accent:#adcecb; --asset-radius:4px;
+}
+.lib-asset-preview {
+  position:fixed;inset:auto;margin:0;width:max-content;max-width:min(300px,calc(100vw - 20px));
+  box-sizing:border-box;padding:13px 16px 12px;border:1px solid var(--asset-edge);border-radius:var(--asset-radius);
+  color:var(--asset-ink);background:var(--asset-paper);box-shadow:0 5px 14px #070d151f;
+  font:400 13px/1.6 var(--body,sans-serif);text-align:start;overflow-wrap:anywhere;
+}
+.lib-asset-preview strong,.lib-asset-preview span,.lib-asset-preview small {display:block}
+.lib-asset-preview strong {font:650 16px/1.45 var(--display,sans-serif)}
+.lib-asset-preview span {margin-top:5px}
+.lib-asset-preview span:empty {display:none}
+.lib-asset-preview small {margin-top:7px;color:var(--asset-muted);font-size:11px;font-variant-numeric:tabular-nums}
+:root[data-theme="arena"] .lib-asset-preview {border-left:3px solid var(--asset-accent)}
+:root[data-theme="dream"] .lib-asset-preview {box-shadow:2px 3px 0 #d9b7bd}
+:root[data-theme="star"] .lib-asset-preview {
+  border-top:2px solid var(--asset-accent);
+  background:linear-gradient(128deg,#283b3d,transparent 66%),var(--asset-paper);
+}
+:root[data-theme="star"] .lib-asset-preview strong {color:#f2d292}
+:root:is([data-theme="minimal-light"],[data-theme="minimal-dark"]) .lib-asset-preview strong {font-family:var(--body,sans-serif)}

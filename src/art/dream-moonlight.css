@@ -1,0 +1,133 @@
+/* The rose window colours the navigation. The article itself is light paper. */
+html[data-theme=dream]:has(body[data-section=reviews]) {background:#261634}
+html[data-theme=dream] body[data-section=reviews] :is(#header,#footer) {
+  --mark-color:#f5bbd6;--mark-glint:#ffe4aa;--ink:#ffedf4;--muted:#e4d6ed;--line:#70517d;
+  --surface:#372447;--accent:#ffe2ac;--accent-ink:#251636;
+  color:var(--ink);background:linear-gradient(100deg,#2d1937,#242045 50%,#311b3f);
+  border-color:#a87b91;
+}
+[data-theme=dream] body[data-section=reviews] :is(.nav-link[aria-current],.footer-word) {color:#ffe1ba}
+[data-theme=dream] body[data-section=reviews] .nav-link[aria-current]::after {
+  background:radial-gradient(circle,#ffdf9e 0 2px,transparent 3px),
+    linear-gradient(90deg,transparent,#ffd6b0 38%,transparent 39% 61%,#ffd6b0 62%,transparent) center/100% 1px no-repeat;
+}
+[data-theme=dream] body[data-section=reviews] .theme-trigger {background:#493157}
+[data-theme=dream] body[data-section=reviews] .header-popover {
+  background:#302141;border-color:#af8eaa;box-shadow:0 10px 30px #11092055;
+}
+[data-theme=dream] body[data-section=reviews] .header-popover .theme-option[aria-pressed=true] {
+  background:#604063;color:#ffebc2;
+}
+[data-theme=dream] body[data-section=reviews] :is(#notice,.shell-tools [data-hint]::after) {
+  background:#302141;color:#fff1e0;border-color:#ac8cb0;box-shadow:0 5px 16px #14092142;
+}
+
+.workspace.dream-interior.workspace-reviews {background:#261634}
+.workspace.dream-interior.workspace-reviews::before {
+  background:linear-gradient(180deg,#150c3052,transparent 27%,transparent 87%,#190f2d30);
+}
+.workspace.dream-interior.workspace-reviews .section-mast {color:#fff5dd;background:none}
+.dream-interior.workspace-reviews .motto-cn {text-shadow:0 2px 3px #180d32,0 0 15px #24113b}
+.dream-interior.workspace-reviews .motto-en {color:#ffebd5;text-shadow:0 1px 4px #1c0c2f,0 1px 9px #130829}
+.dream-interior.workspace-reviews .section-mast::after {display:none}
+.dream-interior.workspace-reviews .section-motto::before,
+.dream-interior.workspace-reviews .section-motto::after {
+  height:14px;top:29%;background:#ffdf9c;
+  clip-path:polygon(0 50%,9% 39%,12% 0,15% 39%,24% 50%,100% 50%,100% 54%,24% 54%,15% 60%,12% 100%,9% 60%);
+}
+.workspace.dream-interior.workspace-reviews :is(.page-crumb,.mast-account) {
+  --ink:#fff3e1;--accent:#ffcca2;--raspberry:#ffd5c0;
+  color:#f5e8fe;background:#251638cd;border-color:#facbb577;
+}
+
+/* The moon ends at 37.4% of the original canvas. Reserve just enough sky for
+   it above the catalogue, independently of the height or number of records. */
+.workspace.dream-route-reviews {padding-bottom:clamp(16px,2.3svh,38px)}
+.dream-route-reviews .illustrated-library[data-view=reviews] {
+  --sky:max(26px,calc(40.5svh - 75px - var(--dream-mast-h)));
+  --ink-height:min(60svh,850px);
+  padding-block:var(--sky) 0;
+}
+.dream-route-reviews .illustrated-library[data-view=reviews][data-painted=both]>.library-margin-art {
+  --art-floor:min(88.5svh,calc(40.5svh + 560px),calc(40.5svh + 18px + var(--portrait-width) / var(--image-aspect)));
+}
+.dream-route-reviews .illustrated-library[data-view=reviews][data-painted=left] {
+  --leaf-width:min(55cqw,900px);--optical-shift:clamp(0px,calc(131px - 8vw),52px);
+  --start-wing:calc((100% - var(--leaf-width)) / 2 + var(--optical-shift));
+  --art-floor:86svh;--ink-height:min(56svh,775px);
+}
+.dream-route-reviews .illustrated-library[data-painted=left] .lib-review-index .lib-empty {
+  background:transparent;color:var(--muted);border:0;min-height:clamp(154px,24svh,300px);
+}
+.dream-route-reviews .illustrated-library .lib-review-index .lib-empty h3 {color:var(--ink)}
+.workspace-reviews .lib-dream.illustrated-library>.library-margin-art img {
+  filter:drop-shadow(0 2px 1px #29103b45) drop-shadow(1px 5px 6px #1e0e368c);
+}
+.workspace-reviews .lib-dream.illustrated-library>.library-margin-art::after {
+  content:"";position:absolute;bottom:-2.1%;left:12%;right:12%;height:5.2%;z-index:-1;
+  pointer-events:none;background:radial-gradient(ellipse,#1a0e32c7,transparent 70%);
+}
+.workspace-reviews .lib-dream.illustrated-library>.library-margin-art[data-art=dream-review]::after {
+  left:30%;right:29%;bottom:-1.8%;height:4%;
+}
+
+/* Indigo book cover with a winged, inset clasp. */
+.dream-route-reviews .library-page.lib-dream.illustrated-library .lib-review-index {
+  --ink:#fff0fa;--muted:#e2d6ee;--accent:#ffe6ad;--reading-key:#ffdfa5;--line:#bda0b851;
+  display:grid;align-self:start;align-items:center;grid-template-columns:1fr auto;
+  padding:clamp(17px,2.65svh,34px) clamp(22px,2.18vw,38px) clamp(12px,1.8svh,28px);
+  background:linear-gradient(124deg,#201734f5,#30214beb 59%,#432044f2);
+  border:1px solid #f3d1a6;border-radius:7px 27px;
+  box-shadow:inset 0 0 0 4px #22163685,inset 0 0 0 5px #edcea669,0 2px 0 #906784,0 13px 25px #210b375c;
+}
+.dream-route-reviews .lib-review-index::before {
+  content:"";position:absolute;top:4px;left:50%;transform:translate(-50%,-44%);
+  width:clamp(149px,14vw,234px);aspect-ratio:5;
+  background:url('/public/assets/scenery/dream-moon-clasp.svg') center/contain no-repeat;
+  pointer-events:none;filter:drop-shadow(0 2px 4px #23103477);
+}
+.dream-route-reviews .library-page.lib-dream.illustrated-library .lib-review-index>.lib-index-bar {
+  margin:0;grid-column:1/-1;justify-content:space-between;
+}
+.dream-route-reviews .library-page.lib-dream .lib-index-bar .lib-tabs {border:0;gap:4px}
+.dream-route-reviews .library-page.lib-dream .lib-index-bar .lib-tab {
+  font-size:clamp(14px,1.1vw,18px);padding:7px clamp(12px,1.5vw,24px);border-radius:13px 13px 0 0;
+}
+.dream-route-reviews .library-page.lib-dream .lib-index-bar .lib-tab[aria-current] {
+  background:linear-gradient(133deg,#fff4d4,#f3c9bc);color:#472144;border-color:#ffe2bb;box-shadow:inset 0 2px 0 #fff5d5;
+}
+.dream-route-reviews .library-page.lib-dream .lib-review-index .lib-archive {grid-column:1/-1}
+.dream-route-reviews .library-page.lib-dream .lib-list-label {color:var(--muted);padding:0;border:0;gap:.65em}
+.dream-route-reviews .library-page.lib-dream .lib-count {color:#ffe3b6}
+.dream-route-reviews .library-page.lib-dream .lib-article-list {grid-column:1/-1;border-top:1px solid #edcea673}
+.dream-route-reviews .library-page.lib-dream.illustrated-library .lib-review-index .lib-article-link {
+  min-height:clamp(77px,11.85svh,125px);padding-block:10px;border-bottom:1px solid var(--line);
+}
+.dream-route-reviews .library-page.lib-dream.illustrated-library .lib-review-index .lib-article-link:last-child {border:0}
+.dream-route-reviews .library-page.lib-dream.illustrated-library .lib-archive .lib-date {
+  width:100%;border-color:#f1d3a268;background:linear-gradient(#ffdef016,#ffe3bf0c);transition:background-color .2s;
+}
+.dream-route-reviews .library-page.lib-dream .lib-archive .lib-date-year {color:#e6c9e5;font:12px/1.2 'Segoe UI',sans-serif}
+.dream-route-reviews .library-page.lib-dream .lib-archive .lib-date-day {
+  color:#ffe3b3;letter-spacing:0;font:600 clamp(14px,1.24vw,16px)/1.25 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;
+}
+.dream-route-reviews .library-page.lib-dream.illustrated-library .lib-archive .lib-row-copy strong {color:#fff4e4}
+.dream-route-reviews .lib-dream .lib-review-index .lib-article-link:is(:hover,:focus-visible) .lib-row-copy strong {
+  text-decoration:none;color:#ffe0b5;
+}
+.dream-route-reviews .lib-dream .lib-review-index .lib-article-link:is(:hover,:focus-visible) .lib-date {background-color:#dfb5ec32}
+.dream-route-reviews .lib-dream.illustrated-library .lib-archive .lib-article-link:is(:hover,:focus-visible) {
+  background:linear-gradient(90deg,transparent,#d99cab21,transparent);
+}
+
+.workspace.dream-route-review .library-page.lib-dream {
+  --reading-key:#6d4389;--reading-rule:#9278a955;--ink:#3f2d51;--muted:#67547a;
+  --accent:#723c78;--line:#d4bfd9;--folio-paper:linear-gradient(115deg,#fff5f4fa,#f5f1fcfa 48%,#ecdef6fa);
+}
+.dream-route-review .library-page.lib-dream.illustrated-library .lib-reading {
+  background:var(--folio-paper);border:1px solid #ffe5c6;
+  box-shadow:inset 0 0 0 5px #fffffd72,inset 0 0 0 6px #bb8a8985,0 3px 0 #957288,0 10px 40px #1a082554;
+}
+.dream-route-review .library-page.lib-dream .lib-read-title {color:#4b305e}
+.dream-route-review .library-page.lib-dream .lib-prose blockquote {border-color:#a185b2;background:#e9def1}
+.dream-route-review .library-page.lib-dream .lib-zoom {background:#f9f5fd;border:1px solid var(--line);border-radius:4px 14px}

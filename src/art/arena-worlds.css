@@ -1,0 +1,321 @@
+/* The hero tab selects its stage. Each keeps its own light and horizon. */
+[data-theme=arena] body[data-route=hero] {
+  --asset-paper:#242336;--asset-ink:#f7ede6;--asset-edge:#906665;
+  --asset-muted:#d8ceda;--asset-accent:#ffd2a7;
+}
+[data-theme=arena] body[data-route=hero] :is(#header,#footer) {
+  --ink:#fff4ec;--muted:#dad0dd;--line:#735c68;--mark-glint:#ffb085;--mark-color:#fcddc2;
+  --accent:#ffcca4;--accent-ink:#361c25;--surface:#231c2e;
+  background:linear-gradient(107deg,#111731,#222942 65%,#37283d);
+  color:var(--ink);border-color:#ad8169;
+}
+[data-theme=arena] body[data-route=hero] :is(.theme-trigger,.header-popover) {background:#251e2f}
+[data-theme=arena] body[data-route=hero] .nav-link[aria-current] {color:#ffd0a0}
+[data-theme=arena] body[data-route=hero] .nav-link[aria-current]::after {
+  background:linear-gradient(90deg,transparent,#f5be83,#fa8476,transparent);
+}
+.arena-interior.arena-hero {
+  --arena-landscape:url('/public/assets/scenery/arena-silvercrest.webp');
+  --stage-shadow:linear-gradient(180deg,#100e28a8,#2119334f 20%,transparent 38%,#44274d0d 72%,#1d1c3228);
+}
+.arena-interior.arena-hero::before {
+  background:var(--stage-shadow),var(--arena-landscape) center 83% / cover;
+}
+@media(max-aspect-ratio: 8/5) {
+  .arena-interior.arena-hero::before {background-position:100% 50%}
+  .arena-interior.arena-hero::after {
+    content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;
+    background:var(--stage-shadow),var(--arena-landscape) left 50% / cover;
+    mask-image:linear-gradient(90deg,#000 23%,transparent 56%);
+  }
+}
+.arena-interior.arena-hero .section-mast:not(.arena-opening) {
+  background:linear-gradient(180deg,#201a2ca8,#16132930 62%,transparent);border:0;
+}
+.arena-interior.arena-hero .section-mast:not(.arena-opening)::after {display:none}
+.arena-interior.arena-hero .section-mast :is(.mast-account,.page-crumb) {
+  color:#fff8ed;text-shadow:0 1px 4px #171120,0 0 6px #1a1221;
+}
+.arena-interior.arena-hero .section-mast .mast-account b {color:#ffdbaf}
+.arena-interior.arena-hero .section-motto {text-shadow:0 2px 6px #20152c,0 0 18px #1c0f29}
+.arena-interior.arena-hero .motto-en {color:#ffe1bc}
+.arena-interior.arena-hero .library-page.lib-arena.illustrated-library {
+  --folio-panel:linear-gradient(112deg,#212742f7,#151c34f7 55%,#1d243df7);
+  --folio-brass:#ffcea4;--folio-muted:#d4cbd7;--folio-ink:#f9f3f2;
+  --reading-key:#ffc799;--reading-rule:#94778773;--line:#675b6c;--accent-ink:#311c26;
+  --ink:var(--folio-ink);--muted:var(--folio-muted);--accent:var(--reading-key);
+}
+.arena-interior.arena-hero .library-page.lib-arena.illustrated-library :is(.lib-hero-head,.lib-lane-index,.lib-lane-note,.lib-reading,.lib-build) {
+  border-color:#94727b;border-top-color:#e9b983;
+  box-shadow:0 8px 24px #36172d25,inset 0 1px 0 #fff7e212;
+}
+.arena-interior.arena-hero .library-page.lib-arena .lib-hero-head {
+  background:linear-gradient(110deg,#38243afa,#1b2038fa 40%,#242642f5);
+  border-left:3px solid #f48c74;
+}
+.arena-interior.arena-hero .library-page.lib-arena :is(.lib-hero-tabs,.lib-choices) .lib-tab[aria-current] {
+  background:linear-gradient(110deg,#ffd6a4,#f8a18c 96%);color:#311825;
+}
+.arena-interior.arena-hero .library-page.lib-arena :is(.lib-section-head h2,.lib-build h3) {color:#fff2e1}
+.arena-interior.arena-hero .library-page.lib-arena :is(.lib-hero-identity>img,.lib-build-sheet .lib-asset-button:where(:not(.lib-priority-step>*))) {
+  background:#181926;border-color:#73616a;
+}
+.arena-interior.arena-hero .library-page.lib-arena .lib-asset-button:is(:hover,:focus-visible) {border-color:var(--reading-key)}
+.arena-interior.arena-hero .lib-arena.illustrated-library[data-painted=left]:not(:has(.lib-reading,.lib-build)) .lib-hero-detail {
+  margin-top:var(--chapter-drop,clamp(10px,calc(30svh - 185px),158px));
+}
+.arena-interior.arena-hero .illustrated-library[data-painted=left][data-view=hero]>.library-margin-art[data-art] {
+  --art-floor:81.3svh;--ink-height:min(53svh,765px);
+}
+.arena-interior.arena-hero .illustrated-library[data-painted=left]>.library-margin-art[data-art]::after {
+  content:"";position:absolute;bottom:-1.4%;left:13%;width:83%;height:5%;z-index:-1;
+  background:radial-gradient(ellipse closest-side,#161225bb,#25203d6b 54%,transparent);
+  pointer-events:none;transform:skewX(-30deg);
+}
+.arena-interior.arena-hero .lib-arena.illustrated-library>.library-margin-art img {
+  filter:drop-shadow(-1px 0 1px #fff5bf70) drop-shadow(0 3px 4px #180f3338);
+}
+.arena-interior.arena-hero[data-art=arena-lane] .illustrated-library[data-painted=left][data-view=hero]>.library-margin-art[data-art=arena-lane] {
+  --art-floor:61svh;--wing-lip:clamp(13px,1.4vw,22px);--ink-height:min(36svh,450px);
+  z-index:0;
+}
+.arena-interior.arena-hero[data-art=arena-lane] .illustrated-library[data-painted=left]:not(:has(.lib-lane-dl)) .lib-hero-detail {
+  --chapter-drop:clamp(20px,calc(30svh - 209px),240px);
+}
+
+/* Flandre and the silver dragon face one another across the reader. The
+   top of the polished dais sits at 85% of the original background. */
+[data-theme=arena] body[data-route=hero]:has(.arena-hero[data-art=arena-review]) :is(#header,#footer) {
+  --mark-glint:#8cadfb;--mark-color:#eef5ff;--surface:#18223d;--ink:#f3f7ff;
+  --muted:#cad4e9;--accent:#bcd7ff;--line:#5e7292;
+  background:linear-gradient(115deg,#10162a,#192646 58%,#1f2442);border-color:#8396b8;
+}
+[data-theme=arena] body[data-route=hero]:has(.arena-hero[data-art=arena-review]) :is(.theme-trigger,.header-popover) {background:#192641}
+[data-theme=arena] body[data-route=hero]:has(.arena-hero[data-art=arena-review]) .nav-link[aria-current] {color:#d0e4ff}
+[data-theme=arena] body[data-route=hero]:has(.arena-hero[data-art=arena-review]) .nav-link[aria-current]::after {
+  background:linear-gradient(90deg,transparent,#a8c4ff,#e5f4ff,transparent);
+}
+.arena-interior.arena-hero[data-art=arena-review] {
+  --dais-bleed:clamp(0px,max(243px - 19vw,155px - 9.5vw),72px);
+  --dais-top:clamp(0px,calc(42svh - 24vw),67px);
+  --stage-shadow:linear-gradient(180deg,#080f288a,transparent 24%,transparent 74%,#11244c3d);
+}
+.arena-interior.arena-hero[data-art=arena-review]::before {
+  background:var(--stage-shadow),var(--arena-landscape) left bottom / calc(100% + var(--dais-bleed)) calc(100% - var(--dais-top)) no-repeat;
+}
+.arena-interior.arena-hero[data-art=arena-review]::after {content:none}
+.arena-interior.arena-hero[data-art=arena-review] .section-mast {
+  background:linear-gradient(180deg,#0e183780,transparent);
+}
+.arena-interior.arena-hero[data-art=arena-review] :is(.motto-en,.section-mast .mast-account b) {color:#cbdfff}
+.arena-interior.arena-hero[data-art=arena-review] .section-mast :is(.mast-account,.page-crumb) {
+  width:fit-content;padding:4px 9px;background:#101932d9;border-inline-start:2px solid #aacaff;
+}
+.arena-interior.arena-hero[data-art=arena-review] .section-mast .mast-account {
+  left:auto;right:max(4.1vw,calc((100% - 1640px)/2));top:15px;bottom:auto;
+}
+.arena-interior.arena-hero[data-art=arena-review] .library-page.lib-arena.illustrated-library {
+  --optical-shift:0px;
+  --folio-panel:radial-gradient(ellipse 76% 68% at 0 35%,#5c89d322,transparent 75%),linear-gradient(120deg,#202e51f5,#101a33fa 56%,#1c2743f5);
+  --folio-brass:#dbedff;--folio-muted:#c3d1ea;--folio-ink:#f4f9ff;
+  --reading-key:#badbff;--reading-rule:#a8c3f452;--line:#5d6c8b;
+}
+.arena-interior.arena-hero[data-art=arena-review] .lib-arena.illustrated-library :is(.lib-hero-head,.lib-reading) {
+  border-color:#8faad2b3;border-top-color:#c9dfff;
+  box-shadow:inset 0 1px 0 #abaff222,0 9px 29px #0c091946;
+}
+.arena-interior.arena-hero[data-art=arena-review] .lib-arena.illustrated-library .lib-hero-head {
+  background:linear-gradient(113deg,#2b4169f5,#182440fa 58%,#202b46f2);border-left-color:#c4dcff;
+}
+.arena-interior.arena-hero[data-art=arena-review] .lib-arena.illustrated-library .lib-hero-tabs .lib-tab[aria-current] {
+  background:linear-gradient(112deg,#eaf4ff,#9dbffe);color:#111b39;
+}
+.arena-interior.arena-hero[data-art=arena-review] .lib-arena.illustrated-library .lib-prose blockquote {
+  background:linear-gradient(105deg,#90bcff21,#80a8ff0c);
+}
+.arena-interior.arena-hero .illustrated-library[data-painted=left][data-view=hero]>.library-margin-art[data-art=arena-review] {
+  --art-floor:90svh;--ink-height:min(61svh,calc(90svh - 181px),875px);
+  --portrait-width:min(calc((var(--side-room) + 10px) * 1.34),calc(var(--image-aspect) * var(--ink-height)));
+  --wing-lip:max(16px,calc(var(--portrait-width) - var(--side-room) - clamp(12px,calc(10vw - 82px),35px)));
+  z-index:0;
+}
+.arena-interior.arena-hero[data-art=arena-review] .illustrated-library>.library-margin-art img.paint {
+  filter:drop-shadow(0 0 1px #ebf5ff) drop-shadow(-1px 1px 8px #89baff70);
+}
+.arena-interior.arena-hero[data-art=arena-review] .illustrated-library[data-painted=left]>.library-margin-art[data-art]::after {
+  left:0;width:100%;height:9%;bottom:-3%;transform:none;
+  background:radial-gradient(ellipse 14% 18% at 25% 57%,#0b122afb,#131d38c2 52%,transparent),
+    radial-gradient(ellipse 15% 20% at 68% 64%,#071023fa,#172240b5 56%,transparent),
+    radial-gradient(ellipse 39% 46% at 48% 61%,#273856ab,transparent);
+}
+
+/* Clearlove. The narrow corner is locked to the toe in source coordinates,
+   so the open drop stays visible below the hand at any viewport ratio. */
+.arena-interior.arena-hero {
+  overflow:clip;
+}
+.arena-interior.arena-hero[data-art=arena-lane] {
+  --arena-landscape:url('/public/assets/scenery/arena-overlook.webp');
+  --stage-shadow:linear-gradient(180deg,#061633ab,#0b204f16 32%,#0b143213 62%,#08133755);
+}
+.arena-interior.arena-hero[data-art=arena-lane]::before {
+  background-position:center,center;background-size:100% 100%;filter:saturate(.87);
+}
+.arena-interior.arena-hero[data-art=arena-lane]::after {display:none}
+.arena-interior.arena-hero[data-art=arena-lane] .lib-arena.illustrated-library>.library-margin-art::before {
+  content:"";display:block;position:absolute;inset:0 auto auto 0;width:calc(100% * 1024 / 648);height:auto;aspect-ratio:1024/1440;
+  background:url('/public/assets/scenery/arena-spire.svg') center/contain no-repeat;
+  mask-image:linear-gradient(180deg,#000 83%,transparent);pointer-events:none;z-index:-1;
+}
+.arena-interior.arena-hero[data-art=arena-lane] .illustrated-library>.library-margin-art[data-art]::after {
+  content:"";position:absolute;inset:0 auto auto 0;width:calc(100% * 1024 / 648);height:auto;aspect-ratio:1024/1440;
+  background:url('/public/assets/scenery/edg-spire-light.svg') center/contain no-repeat;
+  opacity:.85;transform:none;pointer-events:none;z-index:-1;
+}
+.arena-interior.arena-hero[data-art=arena-lane] .lib-arena.illustrated-library>.library-margin-art img.paint {
+  filter:drop-shadow(-1px 0 1px #c3faffad) drop-shadow(-7px 0 17px #93ccef9c);
+}
+.arena-interior.arena-hero[data-art=arena-lane] .lib-arena.illustrated-library .lib-hero-head {
+  background:linear-gradient(106deg,#151a2ff7,#1d2744f7 64%,#101e36fb);
+}
+.arena-interior.arena-hero[data-art=arena-lane] .lib-arena.illustrated-library {
+  --folio-panel:linear-gradient(117deg,#12233ef7,#151933f7 82%);--folio-brass:#ffcea1;
+}
+
+/* Moonlight Vigil: one full moon and its reflection flank the build sheet. */
+.arena-interior.arena-hero[data-art=arena-blade-full] {
+  --arena-landscape:url('/public/assets/scenery/arena-moonfall.webp');
+  --stage-shadow:linear-gradient(180deg,#07112088,transparent 24%,#05254214 70%,#090e225c);
+  --moon:#a1f3f0;--temple-anchor:16% 36%;
+}
+.arena-interior.arena-hero[data-art=arena-blade-full]::before {
+  background-position:var(--temple-anchor);filter:none;
+}
+/* A separate transparent layer follows the painted aqueduct, not the scroll position. */
+.arena-hero .arena-moon-standard {
+  position:fixed;inset:0;z-index:-1;pointer-events:none;user-select:none;opacity:.85;
+  background:url('/public/assets/scenery/edg-moon-standard.svg') var(--temple-anchor) / var(--shore-size,cover) no-repeat;
+}
+@media(max-aspect-ratio:8/5) {
+  .arena-interior.arena-hero[data-art=arena-blade-full] {--temple-anchor:99% 50%}
+  .arena-interior.arena-hero[data-art=arena-blade-full]::after {background-position:13% 50%}
+}
+.arena-interior.arena-hero .illustrated-library[data-painted=left][data-view=hero]>.library-margin-art[data-art=arena-blade-full] {
+  --art-floor:86.5svh;--ink-height:min(55svh,800px);
+}
+.arena-interior.arena-hero[data-art=arena-blade-full] .lib-arena.illustrated-library>.library-margin-art img.paint {
+  filter:drop-shadow(-1px -1px 1px #acffffcc) drop-shadow(0 0 8px #8baff9b0);
+}
+.arena-interior.arena-hero[data-art=arena-blade-full] .lib-arena.illustrated-library>.library-margin-art::before {
+  content:"";display:block;position:absolute;inset:-12% -7% -5%;z-index:-1;
+  background:url('/public/assets/scenery/moonwake.svg') center/contain no-repeat;
+  pointer-events:none;mask-image:none;
+}
+.arena-interior.arena-hero[data-art=arena-blade-full] .lib-arena.illustrated-library>.library-margin-art::after {
+  bottom:-1.6%;left:11%;width:75%;height:6%;transform:rotate(-4deg);
+  background:radial-gradient(ellipse closest-side,#1d193ef7 12%,#316696bb 42%,#c2ffffbd 53%,transparent 63%,transparent 78%,#a5fff8cc 81%,#82eaf763 89%,transparent 96%);
+  filter:drop-shadow(0 0 4px #77efecb5);
+}
+[data-theme=arena] body[data-route=hero]:has(.arena-hero[data-art=arena-blade-full]) {
+  --asset-paper:#102439;--asset-ink:#e1f6ff;--asset-edge:#4397aa;--asset-muted:#acc6db;--asset-accent:#8aebdf;
+}
+[data-theme=arena] body[data-route=hero]:has(.arena-hero:is([data-art=arena-blade-full],[data-art=arena-lane])) :is(#header,#footer) {
+  --mark-color:#a9f7ed;--mark-glint:#a4cdf7;--surface:#132439;--ink:#e8f8ff;
+  --muted:#bfd3e4;--accent:#9cefe6;--line:#40657b;
+  background:linear-gradient(111deg,#0b1628,#112337 52%,#161c37);border-color:#355973;
+}
+[data-theme=arena] body[data-route=hero]:has(.arena-hero:is([data-art=arena-blade-full],[data-art=arena-lane])) :is(.theme-trigger,.header-popover) {background:#112137}
+[data-theme=arena] body[data-route=hero]:has(.arena-hero:is([data-art=arena-blade-full],[data-art=arena-lane])) .nav-link[aria-current] {color:#bbfff6}
+[data-theme=arena] body[data-route=hero]:has(.arena-hero:is([data-art=arena-blade-full],[data-art=arena-lane])) .nav-link[aria-current]::after {
+  background:linear-gradient(90deg,transparent,#a5eae7,#a9d7ff,transparent);
+}
+.arena-interior.arena-hero[data-art=arena-blade-full] .section-mast {background:none}
+.arena-interior.arena-hero[data-art=arena-blade-full] .section-mast :is(.mast-account,.page-crumb) {
+  width:fit-content;padding:4px 9px;background:#071727d9;border-inline-start:2px solid #9cebe7;
+}
+.arena-interior.arena-hero[data-art=arena-blade-full] .section-mast .mast-account {
+  left:auto;right:max(4.1vw,calc((100% - 1640px)/2));top:15px;bottom:auto;
+}
+.arena-interior.arena-hero[data-art=arena-blade-full] :is(.motto-en,.section-mast .mast-account b) {color:var(--moon)}
+.arena-interior.arena-hero[data-art=arena-blade-full] .library-page.lib-arena.illustrated-library {
+  --reading-key:var(--moon);--folio-brass:#c7e4fc;--reading-rule:#70a9bd55;
+  --folio-ink:#edf7fb;--folio-muted:#bfd0df;--line:#3a586d;
+  --folio-panel:linear-gradient(120deg,#112d42f5,#101e33f2 52%,#171d38f5);
+}
+.arena-interior.arena-hero[data-art=arena-blade-full] .library-page.lib-arena.illustrated-library :is(.lib-hero-head,.lib-build) {
+  border-color:#5e8ba2;border-top-color:#99dadc;border-radius:2px;
+  box-shadow:inset 0 1px 0 #abf1f022,0 9px 29px #02091946;
+}
+.arena-interior.arena-hero[data-art=arena-blade-full] .lib-arena .lib-hero-head {
+  background:linear-gradient(116deg,#144559ec,#102940f0 44%,#19213bf7);
+}
+.arena-interior.arena-hero[data-art=arena-blade-full] .library-page.lib-arena :is(.lib-hero-tabs,.lib-choices) .lib-tab[aria-current] {
+  background:linear-gradient(115deg,#bdfbf0,#9cd6f3);color:#08213a;
+}
+.arena-interior.arena-hero[data-art=arena-blade-full] .library-page.lib-arena .lib-build h3 {color:#e3f7ff}
+.arena-interior.arena-hero[data-art=arena-blade-full] .lib-arena .lib-build .lib-asset-button:not(.lib-priority-step>*) {border-color:#5e8193}
+
+/* For wide displays extend the space between the painted edges. Match
+   their scale to preserve the full moon and water level. */
+@media(min-aspect-ratio:19/10) {
+  .arena-interior.arena-hero[data-art=arena-blade-full] {
+    --shore-size:auto max(100svh,min(52vw,105svh),32vw);--temple-anchor:right 73%;
+  }
+  .arena-interior.arena-hero[data-art=arena-blade-full]::before {
+    background:var(--stage-shadow),var(--arena-landscape) var(--temple-anchor)/var(--shore-size) no-repeat;
+  }
+  .arena-interior.arena-hero[data-art=arena-blade-full]::after {
+    content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;
+    background:var(--stage-shadow),var(--arena-landscape) left 73%/var(--shore-size) no-repeat;
+    mask-image:linear-gradient(90deg,#000 44%,transparent 56%);
+  }
+  .arena-interior.arena-hero .illustrated-library[data-painted=left][data-view=hero]>.library-margin-art[data-art=arena-blade-full] {
+    --ink-height:min(60svh,850px);--art-floor:min(89svh,100svh - 66px);
+  }
+}
+
+/* Only the ambient light moves. The pose and the reflected waterline stay
+   registered with the illustration, even while the page scrolls. */
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion=full]:not([data-hidden=true]) .arena-hero[data-art=arena-blade-full] .library-margin-art::before {
+    animation:lunar-light 5.6s ease-in-out infinite alternate;
+  }
+  html[data-motion=full]:not([data-hidden=true]) .arena-hero[data-art=arena-blade-full] .library-margin-art::after {
+    animation:lunar-water 4.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes lunar-light {
+  0% {opacity:.62;transform:translateY(2px) rotate(-.7deg)}
+  100% {opacity:1;transform:translateY(-3px) rotate(1deg)}
+}
+@keyframes lunar-water {
+  0% {opacity:.75;scale:.97 .89}
+  100% {opacity:1;scale:1.04 1.06}
+}
+
+
+/* Keep the banner on the outer arch when the build sheet comes close to it. */
+@media (max-width:1059px), (max-aspect-ratio:11/10) {
+  .arena-hero .arena-moon-standard {
+    background-size:auto min(100svh,64vw);
+    background-position:calc(100% + 2.5vw) 36%;
+  }
+}
+
+@media (max-width: 899.98px), (pointer:coarse) and (max-width:1024px) and (max-height:540px) {
+  .arena-interior.arena-hero {
+    --arena-landscape:url('/public/assets/scenery/arena-silvercrest-960.webp');
+  }
+}
+
+@media (max-width: 899.98px), (pointer:coarse) and (max-width:1024px) and (max-height:540px) {
+  .arena-interior.arena-hero[data-art=arena-blade-full] {
+    --arena-landscape:url('/public/assets/scenery/arena-moonfall-960.webp');
+  }
+}
+
+@media (max-width: 899.98px), (pointer:coarse) and (max-width:1024px) and (max-height:540px) {
+  .arena-interior.arena-hero[data-art=arena-lane] {
+    --arena-landscape:url('/public/assets/scenery/arena-overlook-960.webp');
+  }
+}

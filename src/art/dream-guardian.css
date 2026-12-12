@@ -1,0 +1,118 @@
+/* The star on the far right is part of the whole painted sky. Keep its
+   centre clear of the reader in both wide and nearly square windows. */
+.dream-interior.workspace.dream-route-review[data-print=dream-study] {
+  --guardian-edge:#ebc3eb;--guardian-gold:#ffe2b1;--guardian-title:#ffe9c8;
+  background:#191a50;overflow:clip;
+}
+.dream-interior.workspace.dream-route-review[data-print=dream-study] .dream-garden-backdrop {
+  object-position:80% 43%;
+}
+.workspace.dream-route-review[data-print=dream-study] .illustrated-library[data-view=review] {
+  --optical-shift:clamp(0px,calc(83px - 5.7vw),32px);
+}
+/* Keep the painted centre of the gem at 88.5% as the sky crops. Below
+   1000px the reader reaches its minimum width, so allow a little bleed. */
+@media (max-aspect-ratio:8/5), (max-width:1160px) {
+  .dream-interior.workspace.dream-route-review[data-print=dream-study] .dream-garden-backdrop {
+    object-position:88.5% 43%;
+    width:max(100%,calc(240px + 76%));
+  }
+}
+.dream-interior.workspace.dream-route-review[data-print=dream-study]::before {
+  background:linear-gradient(180deg,#19113c70,transparent 25%,#190e540f 66%,#13194a4d);
+}
+.dream-interior.workspace.dream-route-review[data-print=dream-study] :is(.page-crumb,.mast-account) {
+  color:#fef7ff;background:#1d194cd4;border:1px solid #f4caff65;
+}
+.dream-interior.workspace.dream-route-review[data-print=dream-study] .motto-en {color:#ffdca8}
+.dream-interior.workspace.dream-route-review[data-print=dream-study] .library-page.lib-dream {
+  --ink:#f6f4ff;--muted:#d6cfea;--accent:#ffdec5;--line:#a09bd459;
+  --folio-paper:linear-gradient(116deg,#212758f2 8%,#252554f1 48%,#472565eb);
+  --reading-key:#ffdbb2;--reading-rule:#efc8fb4f;
+}
+.dream-interior.workspace.dream-route-review[data-print=dream-study] .lib-dream.illustrated-library .lib-reading {
+  isolation:isolate;position:relative;border-radius:12px 30px;
+  background:var(--folio-paper);border:1px solid var(--guardian-edge);
+  box-shadow:inset 0 0 0 5px #23174256,inset 0 0 0 6px #ebc1f248,0 8px 38px #14093355;
+  backdrop-filter:blur(14px);
+}
+.dream-route-review[data-print=dream-study] .lib-dream .lib-reading::before {
+  content:"";position:absolute;z-index:1;top:3px;left:50%;translate:-50% -50%;
+  background:url('/public/assets/scenery/dream-starlace.svg') center/contain no-repeat;
+  pointer-events:none;width:clamp(172px,29%,248px);aspect-ratio:300/44;
+  filter:drop-shadow(0 2px 4px #1713378c);
+}
+.dream-route-review[data-print=dream-study] .lib-dream .lib-reading :is(.lib-read-title,.lib-prose h2,.lib-prose h3) {
+  color:var(--guardian-title)
+}
+.dream-route-review[data-print=dream-study] .lib-dream .lib-prose li::marker {color:#fec6f0}
+.dream-route-review[data-print=dream-study] .lib-dream .lib-prose blockquote {
+  color:#faf0ff;background:linear-gradient(90deg,#b8b4ff21,#f59ce617);border-color:#f3b7ef;
+}
+.dream-route-review[data-print=dream-study] .lib-dream .lib-zoom {
+  background:#201b43;border:1px solid #b9acf278;border-radius:5px 18px;
+}
+.dream-route-review[data-print=dream-study] .lib-dream.illustrated-library .lib-related {
+  background:transparent;color:var(--ink);box-shadow:none;border-color:var(--reading-rule);
+}
+.dream-route-review[data-print=dream-study] .lib-dream .lib-related summary {color:var(--reading-key)}
+.dream-route-review[data-print=dream-study] .lib-dream .lib-related-match small {color:var(--muted)}
+.workspace-reviews.dream-route-review .lib-dream.illustrated-library>.library-margin-art[data-art=dream-study] {
+  --ink-height:min(59svh,845px,calc(103svh - 296px));
+  /* Register the hovering figure to the centre of the orbit, at any height. */
+  --art-floor:calc(51.6svh + var(--portrait-width) / (2 * var(--image-aspect)));
+}
+.workspace-reviews.dream-route-review .lib-dream.illustrated-library>.library-margin-art[data-art=dream-study]::after {display:none}
+.workspace-reviews.dream-route-review .lib-dream.illustrated-library>.library-margin-art[data-art=dream-study] img {
+  filter:drop-shadow(0 2px 3px #11115685) drop-shadow(0 0 14px #de91fc69);
+}
+html[data-theme=dream] body:has(.dream-route-review[data-print=dream-study]) :is(#header,#footer) {
+  --surface:#24214b;--line:#705d9d;--mark-color:#b3eaff;--mark-glint:#ffa8f5;
+  background:linear-gradient(106deg,#121d43,#25214c 48%,#382159);border-color:#9877b1;
+}
+
+/* The build sheet is framed by two wings, with the centre left
+   quiet for the headline. Use the same registration at every scroll depth. */
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-starwings] .dream-garden-backdrop {
+  position:fixed;inset:0;margin:0;object-fit:fill;
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-starwings]::before {
+  background:linear-gradient(#150f3763,transparent 26%,#09103c1c 75%,#2e0e4469),
+    radial-gradient(ellipse 23% 44% at 12% 66%,#0714476e,transparent 96%),
+    radial-gradient(ellipse 22% 45% at 90% 63%,#24135496,transparent 96%);
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-starwings] .lib-dream.illustrated-library {
+  --leaf-width:clamp(544px,56vw,990px);--wing-lip:clamp(12px,1.7vw,26px);
+  --optical-shift:0px;--start-wing:1fr;--end-wing:1fr;
+  --folio-paper:linear-gradient(116deg,#192856ed,#262450f2 45%,#442554ea);
+  --night-rim:#eac1dcbd;
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-starwings] .lib-dream.illustrated-library .lib-hero-head {
+  background:linear-gradient(111deg,#193061ed,#2c2958f2 51%,#462855f7);
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-starwings] .library-margin-art[data-art] img.paint {
+  filter:drop-shadow(0 0 2px #11104283) drop-shadow(0 8px 15px #13104299);
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-starwings] :is(.page-crumb,.mast-account) {
+  background:#181b4add;border-color:#efc5e492;
+}
+.workspace.dream-route-hero[data-backdrop=dream-starwings] .illustrated-library[data-painted=both]>.library-margin-art {
+  --ink-height:min(54svh,760px);--art-floor:88svh;
+}
+.workspace.dream-route-hero[data-backdrop=dream-starwings] .library-margin-art[data-art=dream-catalog] img.paint {
+  transform:scaleX(-1);
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-starwings] .lib-dream .lib-build {
+  --line:#cec0f14a;--reading-key:#ffe1bf;
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-starwings] .lib-dream .lib-asset-button:not(.lib-priority-step>button) {
+  border-color:#b6b8f9a8;background:#131737;
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-starwings] .lib-dream .lib-asset-button:is(:hover,:focus-visible) {
+  border-color:#ffe4c2;box-shadow:0 0 9px #ffa9f88a;
+}
+[data-theme=dream] body:has(.dream-route-hero[data-backdrop=dream-starwings]) :is(#header,#footer) {
+  --mark-color:#b5f9ff;--mark-glint:#fba5da;
+  background:linear-gradient(110deg,#13234b,#2b2855 55%,#442353);border-color:#e2a9de7d;
+}
+

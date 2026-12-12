@@ -1,0 +1,170 @@
+/* One spread, lit from Deft's gauntlet on the left and Rookie's orbs
+   on the right. Tint translucent rows without resetting the gradient. */
+.workspace.workspace-training:has(.dt-work[data-skin=arena]) {overflow-x:clip}
+.dt-work[data-skin=arena] {
+  --dt-ink:#eef3ff;--dt-muted:#c1cde2;--dt-strong:#f4f6ff;--dt-rose:#8fe4ff;
+  --dt-page:#141e39;--dt-soft:#273857;--dt-input:#101c37;--dt-rule:#a4bdef45;
+  --dt-edge:#667ba1;--dt-hover:#273958;--dt-active:#303f6a;
+  --dt-series-self:#91eaff;--dt-series-rank-platinum:#c3c6ff;
+  --dt-series-rank-emerald:#98e0b9;--dt-series-rank-diamond:#8bbaff;
+  --dt-series-rank-master:#e2b7ff;--dt-series-rank-grandmaster:#ffacb4;
+  --dt-series-rank-challenger:#ffd091;--dt-series-history:#e8e9ef;
+  --at-pad:var(--leaf-pad);--pf-good:#a9e6be;--pf-bad:#ffb2b9;
+  --at-brass:#f9d6a3;--at-cool:#93e6ff;--at-violet:#e8baff;
+  --at-rim:linear-gradient(90deg,#8ff3ff,#72b9ff 20%,#9aa4ed 48%,#c39cf8 75%,#f1a3ff);
+  --at-field:linear-gradient(101deg,#103a61 0%,#132e50 19%,#171f3c 44%,#211f40 60%,#2e2050 82%,#4e215d);
+  --at-metal:linear-gradient(106deg,#123659 0%,#142644 29%,#19213d 49%,#292144 75%,#422657 100%);
+  /* Keep Deft's wide stance inside the drawable viewport. The reach into
+     the board is reserved again as padding on its left working column. */
+  --at-stature:min(clamp(300px,39vw,748px),calc((50vw - var(--folio-width) / 2 + clamp(66px,7.2vw,108px)) * 1.57),calc(90svh - 65px));
+  --at-right-lip:max(calc(var(--paper-wing) + 9px),calc(var(--folio-width) / 2 + var(--paper-wing) - 50vw + 12px + var(--at-stature) * .677));
+  --at-left-lip:max(calc(var(--paper-wing) + 9px),calc(var(--folio-width) / 2 + var(--paper-wing) - 50vw + 12px + var(--at-stature) * .63348));
+  color:var(--dt-ink);color-scheme:dark;line-break:strict;
+}
+
+.dt-work[data-skin=arena] .dt-cover {
+  color:var(--dt-ink);border:1px solid #62749b;border-radius:0;
+  background:radial-gradient(ellipse 38% 160% at 9% -30%,#0a95cd52,transparent 85%),
+    radial-gradient(ellipse 30% 174% at 95% 115%,#a33dc640,transparent 82%),var(--at-metal);
+  box-shadow:0 4px 0 -2px #0b1224,0 12px 24px #06091933;
+}
+.dt-work[data-skin=arena] .dt-cover::before {
+  inset:auto 0 0;height:3px;border:0;border-radius:0;background:var(--at-rim);
+}
+.dt-work[data-skin=arena] .dt-cover-art {
+  position:absolute;inset:0 0 0 auto;width:27%;height:100%;z-index:-1;overflow:hidden;
+  background:repeating-linear-gradient(126deg,transparent 0 15px,#ebe4ff0a 16px 17px,transparent 18px 26px);
+  mask-image:linear-gradient(90deg,transparent,#000 42%);pointer-events:none;
+}
+.dt-work[data-skin=arena] .dt-cover-art::after {content:"";position:absolute;inset:auto 0 0 auto;width:35px;height:12px;background:var(--at-brass);clip-path:polygon(38% 0,100% 0,100% 100%,0 100%)}
+.at-cover-tier {position:absolute;inset:auto 0 1px auto;width:100%;height:100%;opacity:.66}
+.dt-work[data-skin=arena] .dt-emblem {display:block;width:100%;max-width:85px;justify-self:center;align-self:center}
+.dt-work[data-skin=arena] .dt-emblem svg {display:block;width:100%;height:auto;filter:drop-shadow(0 0 10px #52c7fd35)}
+.dt-work[data-skin=arena] .dt-cover-meta {color:#c4def6}
+.dt-work[data-skin=arena] .dt-cover-caption h2 {color:#f4f9ff;letter-spacing:.02em}
+.dt-work[data-skin=arena] .dt-cover-caption>span {font-size:12px;color:#c6d9ec;overflow-wrap:anywhere}
+.dt-work[data-skin=arena] .dt-account-stats>.dt-stat {border-color:#b8b9f745}
+.dt-work[data-skin=arena] .dt-account-stats dt,.dt-work[data-skin=arena] .dt-account-stats small {color:#d3dbee}
+.dt-work[data-skin=arena] .dt-account-stats dd {color:#f4f8ff}
+.dt-work[data-skin=arena] .dt-account-stats dd strong,.dt-work[data-skin=arena] .dt-metric-value {
+  font:600 clamp(29px,2.5vw,42px)/1.25 "Bahnschrift","Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums
+}
+.dt-work[data-skin=arena] .dt-account-stats dd span {color:#e2e4ff;font:500 13px/1.2 var(--body)}
+.dt-work[data-skin=arena] .dt-account-stats>.dt-stat:first-child dd,
+.dt-work[data-skin=arena] .dt-account-stats>.dt-stat:first-child dd span {color:var(--at-brass)}
+.dt-work[data-skin=arena] :is(.dt-folio,.dt-account) {
+  color:var(--dt-ink);border:1px solid #6b83b7;border-image:linear-gradient(104deg,#64c9f8a6,#a0aaec61 45%,#e390f5a1) 1;
+  border-radius:0;box-shadow:0 12px 30px #03061d55,inset 0 1px #c0d7ff14;
+  background:var(--at-metal);
+}
+.dt-work[data-skin=arena] .dt-folio {
+  background:
+    radial-gradient(ellipse 34% 300px at -2% 204px,#139dea63,transparent),
+    radial-gradient(ellipse 33% 320px at 101% 254px,#c72cdb55,transparent),
+    linear-gradient(180deg,transparent 350px,#080f2885 96%),var(--at-field);
+}
+.dt-work[data-skin=arena] :is(.dt-folio,.dt-account)::before {height:2px;background:var(--at-rim)}
+.dt-work[data-skin=arena] .dt-toolbar {
+  align-items:center;border-radius:0;border-bottom:1px solid var(--dt-rule);
+  background:linear-gradient(180deg,#edf5ff0f,#070e263b);
+}
+.dt-work[data-skin=arena] .dt-filter-lead {color:#d9f0ff}
+.dt-work[data-skin=arena] .dt-toolbar .pf-filters {padding:0;justify-content:flex-start;margin:0;display:flex;align-items:center;gap:6px 13px}
+.dt-work[data-skin=arena] .dt-toolbar .pf-choice {display:inline-flex;gap:5px;align-items:center}
+.dt-work[data-skin=arena] .dt-apply {border-radius:2px}
+.workspace-training .dt-work[data-skin=arena] .pf-choice :is(select,input),.dt-work[data-skin=arena] .dt-history-fields input {
+  border:1px solid #95b7df80;border-radius:2px;background:#0c15329c;color:#eef5ff;
+}
+.workspace-training .dt-work[data-skin=arena] .pf-choice :is(select,input):hover {border-color:var(--dt-rose)}
+.dt-work[data-skin=arena] .dt-spread>:is(.dt-ability,.dt-track) {margin:0;background:transparent}
+.dt-work[data-skin=arena] .dt-spread>.dt-ability {padding-left:calc(var(--at-pad) + var(--at-left-lip))}
+.dt-work[data-skin=arena] .dt-spread>.dt-track {
+  --dt-rose:var(--at-violet);--dt-page:#211b3b;--dt-active:#4b366d;
+  padding-right:calc(var(--at-pad) + var(--at-right-lip));border-left:1px solid var(--dt-rule);border-bottom:0;
+}
+.dt-work[data-skin=arena] :is(.dt-section-title,.dt-r-heading) h2 {color:#f4f6ff;font-family:var(--display);letter-spacing:.015em}
+.dt-work[data-skin=arena] .dt-section-title h2 {font-weight:600}
+.dt-work[data-skin=arena] .dt-track>.dt-section-title {margin:0}
+.dt-work[data-skin=arena] .dt-ability .dt-section-title h2 {color:#dcf7ff}
+.dt-work[data-skin=arena] .dt-track .dt-section-title h2 {color:#f4e6ff}
+.dt-work[data-skin=arena] .dt-diagram {transform:none}
+.dt-work[data-skin=arena] .dt-grid-wash {fill:#25557d68}
+.dt-work[data-skin=arena] .dt-dial-register {stroke:#9dcfe6;stroke-width:1.2}
+.dt-work[data-skin=arena] .dt-rings {stroke:#5e83a5;stroke-width:1}
+.dt-work[data-skin=arena] .dt-rim {stroke:#98c5e3;stroke-width:1.35}
+.dt-work[data-skin=arena] .dt-spoke {stroke:#5787a7;stroke-dasharray:2 3}
+.dt-work[data-skin=arena] .dt-trace-self polygon {fill:#87dcff33;stroke-width:2.7}
+.dt-work[data-skin=arena] :is(.dt-tick,.dt-dial-label) {fill:#d3deef}
+.dt-work[data-skin=arena] .dt-dial-value {fill:#f3fbff;font-family:Bahnschrift,"Segoe UI",var(--body)}
+.dt-work[data-skin=arena] .dt-keys {margin-inline:0;border-color:var(--dt-rule)}
+.dt-work[data-skin=arena] .dt-key:has(:focus-visible) {outline-color:var(--at-cool)}
+.dt-work[data-skin=arena] .dt-key input {color-scheme:dark}
+.dt-work[data-skin=arena] .dt-history-fields {padding-left:0;margin-left:0}
+.dt-work[data-skin=arena] .dt-track-stat {margin:clamp(20px,2vw,33px) 0 8px}
+.dt-work[data-skin=arena] .dt-metric-value {color:var(--at-violet);font-size:clamp(32px,3vw,52px)}
+.dt-work[data-skin=arena] .dt-guide {stroke:#aa98c480;stroke-dasharray:3 4;stroke-width:.8}
+.dt-work[data-skin=arena] .dt-line-wash {fill:#c384f7;opacity:.15}
+.dt-work[data-skin=arena] .dt-line-ink {stroke:var(--at-violet);stroke-width:1.95}
+.dt-work[data-skin=arena] .dt-dot {fill:#29204c;stroke:var(--at-violet);stroke-width:1.25}
+.dt-work[data-skin=arena] .dt-line-point[aria-pressed=true] .dt-dot {fill:#fbecff}
+.dt-work[data-skin=arena] .dt-current-rim {stroke-width:1.5}
+.dt-work[data-skin=arena] .dt-game-readout {border-top-color:var(--dt-rule)}
+.dt-work[data-skin=arena] .dt-details {
+  padding-inline:calc(var(--at-pad) + var(--at-left-lip)) calc(var(--at-pad) + var(--at-right-lip));border-top:1px solid var(--dt-rule);
+}
+.dt-work[data-skin=arena] .dt-table-scroll {scrollbar-color:#728ab5 #151c37}
+.dt-work[data-skin=arena] .dt-table {font-variant-numeric:tabular-nums}
+.dt-work[data-skin=arena] .dt-table :is(td,th) {border-bottom-color:#b5c3fb2b}
+.dt-work[data-skin=arena] .dt-table thead th {background:#aac3ff14}
+.dt-work[data-skin=arena] .dt-table tr>:first-child {background:#182b49}
+.dt-work[data-skin=arena] .dt-table thead th:first-child {background:#203857}
+.dt-work[data-skin=arena] .dt-table tr:is(:hover,:has(button[aria-pressed=true]))>td {background:#89baff22}
+.dt-work[data-skin=arena] .dt-table tr:is(:hover,:has(button[aria-pressed=true]))>th {background:#233d64}
+.dt-work[data-skin=arena] .dt-table tbody tr:has(button[aria-pressed=true])>th {box-shadow:inset 3px 0 var(--at-cool),1px 0 var(--dt-rule)}
+.dt-work[data-skin=arena] .dt-method {background:#050b222e}
+.dt-work[data-skin=arena] .dt-rank {
+  --rank-ink:var(--dt-ink);--rank-muted:var(--dt-muted);--rank-rose:var(--at-brass);--rank-rule:var(--dt-rule);--rank-paper:var(--dt-page);
+}
+.dt-work[data-skin=arena] .dt-rank .pf-lp-bar {--pf-good:#9edbb3;--pf-bad:#ffacb9}
+.dt-work[data-skin=arena] .dt-rank .pf-lp-bar i {border-radius:1px}
+.dt-work[data-skin=arena] .dt-rank .pf-lp-bar:is(:hover,[aria-pressed=true]) {background:#b6c4f91a}
+
+/* Both full contours share a floor. Reserve space in the chart columns. */
+.dt-work[data-skin=arena] .dt-spread>.at-cast {
+  position:absolute;inset:calc(var(--at-stature) * .023 + 10px) 0 auto;height:var(--at-stature);
+  padding:0;margin:0;z-index:1;pointer-events:none;user-select:none;
+}
+.at-player {
+  --at-draw-height:calc(var(--at-stature) * var(--at-scale,1));
+  position:absolute;bottom:calc(var(--at-draw-height) * var(--at-bottom-trim,0));
+  height:var(--at-draw-height);width:auto;pointer-events:none;isolation:isolate;margin:0;
+}
+.at-player :is(.at-player-ink,.at-player-paint) {display:block;width:100%;height:100%;pointer-events:none}
+.at-player .at-player-paint {position:relative;z-index:1;object-fit:contain;filter:drop-shadow(0 1px 2px #101b36) drop-shadow(0 0 14px var(--at-glow))}
+.at-player .at-player-ink {position:absolute;inset:0;z-index:-1;height:100%;overflow:hidden}
+.at-player::after {
+  content:"";position:absolute;z-index:0;left:var(--at-sole-center);width:var(--at-sole-width);
+  bottom:calc(-1 * var(--at-draw-height) * var(--at-bottom-trim) - 3px);height:8px;transform:translateX(-50%);
+  background:radial-gradient(ellipse,#050c1599,transparent 73%);pointer-events:none;
+}
+/* The elevated camera makes Rookie's hands and face larger. Align the
+   top of the violet arc with Deft's hair, and seat both on the same floor. */
+.at-deft {--at-glow:#2ebfff42;--at-scale:1.01541;--at-bottom-trim:-.00828;--at-sole-center:86%;--at-sole-width:25%;right:calc(100% - var(--at-left-lip))}
+.at-rookie {--at-glow:#cd49fd3b;--at-scale:1.008;--at-bottom-trim:-.004;--at-sole-center:61%;--at-sole-width:37%;left:calc(100% - var(--at-right-lip))}
+.at-rookie .at-player-ink {inset:auto auto 1% 2%;width:93%;height:52%;opacity:.55}
+@media(max-width:1160px){
+  .dt-work[data-skin=arena] .dt-filter-lead svg {display:none}
+  .dt-work[data-skin=arena] .dt-cover-caption>span {font-size:11px}
+}
+@media(max-width:975px){
+  .dt-work[data-skin=arena] .dt-toolbar {display:grid;grid-template-columns:auto 1fr;gap:8px}
+  .dt-work[data-skin=arena] .dt-filter-lead {grid-area:1/1}
+  .dt-work[data-skin=arena] .dt-count {grid-area:1/2;justify-self:end}
+  .dt-work[data-skin=arena] .dt-filter-mount {grid-area:2/1/3/-1}
+}
+
+@container dial-ink (max-width:220px) {
+  .dt-work[data-skin=arena] .dt-dial :is(.dt-dial-label,.dt-dial-value) {font-size:24px}
+  .dt-work[data-skin=arena] .dt-dial-label {transform:translateY(-5px)}
+  .dt-work[data-skin=arena] .dt-dial-value {transform:translateY(4px)}
+}

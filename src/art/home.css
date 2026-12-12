@@ -1,0 +1,152 @@
+.art-home {
+  --gutter:clamp(28px,5vw,140px);
+  position:relative; isolation:isolate; overflow:hidden;
+  display:grid; grid-template-rows:minmax(235px,1.12fr) minmax(226px,.88fr);
+  row-gap:clamp(17px,2.8vh,46px);
+  padding:clamp(18px,2.8vh,46px) var(--gutter) clamp(16px,2.5vh,40px);
+  min-height:550px; height:calc(100svh - 110px); width:100%; box-sizing:border-box;
+  line-break:strict; font-family:UiHan,"Microsoft YaHei UI","PingFang SC",sans-serif;
+}
+.home-hero { position:relative; display:grid; place-items:center; min-height:0; min-width:0 }
+.art-home .home-words { position:relative; z-index:2; text-align:center; pointer-events:none; width:max-content; max-width:65%; }
+.art-home .home-kicker,.art-home .home-subtitle { margin:0; font-family:"Segoe UI",sans-serif; font-weight:600; letter-spacing:.14em; }
+.art-home .home-kicker { min-height:15px; font-size:12px; line-height:15px }
+.art-home .home-title { font-size:clamp(34px,5.2vw,56px); line-height:1.2; margin:10px 0 12px; font-weight:700; letter-spacing:.07em; white-space:nowrap; color:inherit; }
+.art-home .home-subtitle { font-size:14px; line-height:1.5 }
+.home-links { z-index:2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); min-height:0; }
+.home-entry { position:relative; display:flex; align-items:center; gap:clamp(14px,1.8vw,42px); padding:0 clamp(20px,2.6vw,68px); color:inherit; text-decoration:none; }
+.home-entry:focus-visible { outline:3px solid var(--entry-focus,currentColor); outline-offset:3px; z-index:3; }
+.entry-art { display:grid; flex:none; place-items:center; }
+.entry-emblem,.entry-arrow { display:block; }
+.entry-copy { min-width:0; display:grid; gap:6px; }
+.entry-copy strong { font-size:clamp(19px,1.5vw,29px); font-weight:700; letter-spacing:.035em; line-height:1.4; }
+.entry-copy > span { font-size:clamp(12px,.96vw,16px); line-height:1.6; }
+.entry-arrow { margin-left:auto; flex:0 0 auto; width:22px; height:22px; transition:transform .18s ease; }
+.home-entry:is(:hover,:focus-visible) .entry-arrow { transform:translateX(4px); }
+.paint { display:block; opacity:0; transition:opacity .30s ease; }
+.paint.paint-ready { opacity:1 }
+.home-hero > img,.horizon-lines,.sky-motion,.dream-doll,.star-wallpaper,.section-scene { pointer-events:none; user-select:none; }
+
+.home-arena {--entry-focus:#a6f2dc}
+.home-dream {--entry-focus:#85465b}
+.dream-doll {position:absolute;aspect-ratio:1271/1238}
+.dream-doll img {position:absolute;inset:0;width:100%;height:100%}
+
+/* Thin navigation charts sit low enough to leave the original sunrise open. */
+.home-star {
+  --entry-focus:#eecb94; background:#10192b; color:#fff8eb; padding-block-start:clamp(40px,6.5vh,105px);
+  grid-template-rows:minmax(200px,1.12fr) minmax(220px,.88fr); padding-inline:max(var(--gutter),9vw);
+}
+.star-wallpaper { position:absolute; z-index:-3; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; }
+.home-star::before { content:""; z-index:-2; pointer-events:none; position:absolute; inset:0; background:linear-gradient(180deg,#0a122129,transparent 48%,#0a132b6b 68%,#0c1629c7),linear-gradient(90deg,#0d182a3d,transparent 70%); }
+.star-heading .home-words { color:#fff8e9; text-shadow:0 2px 8px #121527,0 0 30px #12172c; padding:25px 18px; }
+.star-heading .home-words::before { content:""; position:absolute; z-index:-1; inset:0 -25px; background:radial-gradient(ellipse,#11172788,transparent 74%); }
+.star-heading .home-kicker { font-family:Georgia,serif; font-size:12px; color:#f0d9b4; letter-spacing:.21em; }
+.star-heading .home-title { font-family:StarHan,"Noto Serif SC",SimSun,serif; letter-spacing:.12em; font-weight:600; }
+.star-heading .home-subtitle { font-family:StarHan,SimSun,serif; color:#fcf0e4; font-size:14px; letter-spacing:.15em; }
+.home-star .home-links { gap:0; border:1px solid #d2c7b583; background:linear-gradient(105deg,#131e32ee,#1f263ddb); box-shadow:0 14px 38px #04102255; }
+.home-star .home-entry { padding-inline:clamp(23px,3vw,80px); gap:clamp(19px,2vw,54px); }
+.home-star .home-entry:nth-child(odd) { border-right:1px solid #c9bca450; }
+.home-star .home-entry:nth-child(-n+2) { border-bottom:1px solid #c9bca450; }
+.home-star .home-entry::before,.home-star .home-entry::after { content:""; position:absolute; width:5px; height:5px; background:#bcacc0; transform:rotate(45deg); }
+.home-star .home-entry::before { top:5px; left:5px; }
+.home-star .home-entry::after { bottom:5px; right:5px; }
+.home-star .entry-art { color:#e6cdb0; width:clamp(53px,5vw,112px); height:80%; }
+.emblem-star { width:100%; height:100%; transition:filter .2s; }
+.home-star .entry-copy strong { font-family:StarHan,SimSun,serif; font-weight:600; letter-spacing:.08em; color:#f8ecdd; }
+.home-star .entry-copy > span { color:#ccd1de; }
+.home-star .entry-arrow { color:#ddc8ab; width:19px; }
+.home-star .home-entry:is(:hover,:focus-visible) { background:#98b5d520; }
+/* The horizon and the directory share a canvas. Each link starts at its own
+   fine rule, so the middle gutter stays open at every desktop width. */
+.home-minimal {
+  --min-bg:#121619;--min-air:#1c222e;--min-line:#3d4750;
+  --min-ink:#edf2f4;--min-muted:#aebac1;--min-icon:#c2cbe0;
+  --min-tint:#9eaada;--min-focus:#cad4fc;--min-hover:#1c2430;
+  --min-inset:clamp(20px,2.6vw,68px);--entry-focus:var(--min-focus);
+  padding-inline:max(var(--gutter),9vw);color:var(--min-ink);
+  background:radial-gradient(ellipse 70% 57% at 50% 19%,var(--min-air),transparent 97%),var(--min-bg);
+}
+.home-minimal.skin-minimal-light {
+  --min-bg:#f7f9f8;--min-air:#e7eff1;--min-line:#c1ced0;
+  --min-ink:#1c3035;--min-muted:#506367;--min-icon:#3b5d68;
+  --min-tint:#76a9b6;--min-focus:#2a5968;--min-hover:#eaf0ef;
+}
+.home-minimal .minimal-horizon {border:1px solid transparent;color:var(--min-ink)}
+.home-minimal .horizon-lines {
+  position:absolute;width:100%;height:100%;inset:0;
+  mask-image:linear-gradient(90deg,transparent,black 9%,black 91%,transparent),
+    linear-gradient(180deg,black 78%,#000d 89%,transparent);
+  mask-composite:intersect;
+}
+.minimal-horizon .home-title {
+  letter-spacing:.045em;font-family:UiHan,"Microsoft YaHei",sans-serif;font-weight:700;
+}
+.minimal-horizon .home-subtitle {color:var(--min-muted);letter-spacing:.19em;font-size:12px}
+.home-minimal .home-links {border-block:1px solid transparent;gap:0}
+.home-minimal .home-entry {
+  gap:clamp(19px,1.9vw,46px);padding-inline:var(--min-inset);
+  border:0;color:var(--min-ink);isolation:isolate;
+}
+.home-minimal .home-entry:nth-child(odd) {border-right:1px solid transparent}
+.home-minimal .home-entry:nth-child(-n+2) {border-bottom:1px solid transparent}
+.home-minimal .home-entry::before {
+  content:"";position:absolute;top:0;left:var(--min-inset);right:var(--min-inset);height:1px;pointer-events:none;
+  background:linear-gradient(90deg,var(--min-line),var(--min-line) 55%,color-mix(in srgb,var(--min-line) 50%,transparent));
+}
+.home-minimal .home-entry::after {
+  content:"";position:absolute;z-index:-1;inset:4px clamp(5px,.7vw,15px);border-radius:3px;
+  background:var(--min-hover);opacity:0;transition:opacity .17s ease-out;pointer-events:none;
+}
+.home-minimal .entry-art {
+  width:clamp(36px,3.2vw,68px);aspect-ratio:1;color:var(--min-icon);
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--min-tint) 13%,transparent),transparent 73%);
+}
+.home-minimal .entry-emblem {width:72%;stroke-width:1.55}
+.home-minimal .entry-training .entry-emblem path:nth-child(2) {opacity:.48}
+.home-minimal .entry-reviews .entry-emblem path,.home-minimal .entry-heroes .entry-emblem path:first-child {
+  fill:color-mix(in srgb,var(--min-tint) 13%,transparent);
+}
+.home-minimal .entry-copy {
+  font-family:"Microsoft YaHei UI","Microsoft YaHei",UiHan,sans-serif;
+}
+.home-minimal .entry-copy strong {
+  font-size:clamp(18px,1.45vw,27px);font-weight:600;letter-spacing:.035em;
+}
+.home-minimal .entry-copy>span {color:var(--min-muted)}
+.home-minimal .entry-arrow {color:var(--min-icon);width:19px}
+.home-minimal .home-entry:is(:hover,:focus-visible)::after {opacity:1}
+.home-minimal .home-entry:is(:hover,:focus-visible) .entry-arrow {color:var(--min-focus)}
+.home-minimal .home-entry:focus-visible {border-radius:4px;outline:2px solid var(--min-focus);outline-offset:-4px}
+.home-minimal .home-entry:focus-visible::after {inset:4px}
+html[data-motion=reduced] .home-minimal .home-entry::after {transition:none}
+@media(prefers-reduced-motion:reduce){.home-minimal .home-entry::after {transition:none}}
+
+/* A separately protected text area stabilises section headings while art
+   changes. The entire illustration layer is non-interactive. */
+.section-scene { position:absolute; inset:0; overflow:hidden; }
+.section-scene .paint { width:100%; height:100%; object-fit:cover; }
+.section-scene.scene-arena { background:linear-gradient(110deg,#252632,#2d3140 65%,#4c5663); }
+.scene-arena::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(128deg,transparent 0 22px,#bfc3d311 23px 24px,transparent 25px 56px); mask-image:linear-gradient(90deg,#000a,transparent 45%,#000); }
+.section-scene.scene-arena .paint,.section-scene.scene-dream .paint { position:absolute; right:2%; top:3%; width:min(28vw,460px); height:128%; object-fit:contain; object-position:65% top; }
+.section-scene.scene-dream { background:repeating-linear-gradient(90deg,#fff7ef 0 22px,#f8ebe6 23px 24px,#fff7ef 25px 44px); }
+.scene-dream::before { content:""; position:absolute; inset:8px; border:1px dashed #dcb6c0; border-radius:9px; }
+.section-scene.scene-dream .paint { top:2%; height:137%; }
+.scene-star { background:#192239; }
+.scene-star .paint { object-position:center 46%; }
+.scene-star .sky-motion { z-index:1; }
+.scene-star::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#0c152778,#0c142a88 56%,#18223d22); }
+.scene-minimal-dark,.scene-minimal-light { background:transparent; }
+html[data-motion="reduced"] .art-home *,html[data-motion="off"] .art-home *,
+html[data-hidden="true"] .art-home *,html[data-page-hidden="true"] .art-home *,
+html[data-hidden="true"] .section-scene *,html[data-motion="reduced"] .section-scene * { animation-play-state:paused!important; }
+@media (prefers-reduced-motion:reduce) {
+  .art-home *, .section-scene * { animation:none!important; transition:none!important; }
+}
+@media (max-width:1100px) {
+  .art-home { --gutter:25px; }
+  .home-star,.home-minimal { padding-inline:5vw; }
+}
+@media (max-height:740px) {
+  .art-home { min-height:510px; padding-block:13px; row-gap:14px; }
+}

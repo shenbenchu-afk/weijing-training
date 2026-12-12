@@ -1,0 +1,218 @@
+/* A common reading order survives all five skins: identity, result, time,
+   score and review state. Paper, ink and selection belong to each scene. */
+.workspace :is(.pf-records,.pf-match) {
+  --archive-accent:var(--accent);
+  --archive-rule:var(--line);
+  --archive-hover:color-mix(in srgb,var(--archive-accent) 8%,transparent);
+  --team-blue:#8db9d2;
+  --team-red:#d99a9f;
+  --archive-number:"Segoe UI","Microsoft YaHei",sans-serif;
+  line-break:strict;
+}
+.workspace :is(.pf-records,.pf-match) :is(.pf-count,.pf-cycle-round,.pf-start-time,.pf-game-duration,.pf-meta dd,.pf-player-stats dd,.pf-kda,.pf-player-kda,.pf-lead-score strong) {
+  font-family:var(--archive-number);
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.workspace .pf-records .pf-history-row {color:var(--ink);border-color:var(--archive-rule)}
+.workspace .pf-records .pf-history-row:is(:hover,:focus-visible) {background:var(--archive-hover)}
+.workspace .pf-records .pf-history-head {border-color:var(--archive-rule);align-items:end}
+.workspace .pf-records .pf-history-head span {line-height:1.45}
+.workspace .pf-records .pf-history-row :is(.pf-kda,.pf-start-time,.pf-game-duration) {white-space:nowrap}
+.workspace .pf-records .pf-start-time {display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 8px}
+.workspace .pf-records .pf-hour {font-weight:650}
+.workspace .pf-records .pf-day {color:var(--muted);font-weight:400}
+.workspace :is(.pf-records,.pf-match) .pf-score-divider {color:var(--muted);font-weight:400}
+.workspace .pf-records .pf-score-number {display:inline-block;min-width:1.45ch;text-align:center}
+.workspace .pf-records .pf-status {display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.workspace .pf-records .pf-status::before {
+  content:"";box-sizing:border-box;flex:none;width:6px;height:6px;
+  border:1px solid currentColor;border-radius:50%;
+}
+.workspace .pf-records [data-reviewed=true] .pf-status::before {background:currentColor}
+.workspace .pf-records .pf-tabs {align-items:end;border-bottom-color:var(--archive-rule)}
+.workspace .pf-records .pf-tabs button {font-size:13px;line-height:1.45}
+.workspace .pf-records .pf-row-arrow {color:var(--muted);font-size:16px}
+.workspace .pf-records a:is(:hover,:focus-visible) .pf-row-arrow {color:var(--archive-accent)}
+.workspace .pf-records .pf-pagination {gap:6px}
+.workspace .pf-match .pf-back {color:var(--archive-accent);text-underline-offset:3px}
+.workspace .pf-match .pf-sides {border:0;padding-block:4px 0}
+.workspace .pf-match .pf-sides h3 {padding:5px 0;color:var(--team-blue);border-bottom:2px solid currentColor}
+.workspace .pf-match .pf-sides .pf-side-red {color:var(--team-red)}
+.workspace .pf-match .pf-lane-pair {border-color:var(--archive-rule)}
+.workspace .pf-match .pf-lane {border:0;color:var(--muted);font-size:12px;text-align:center}
+.workspace .pf-match .pf-player-stats {gap:8px clamp(10px,1.2vw,22px);padding-block:8px;line-height:1.6}
+.workspace .pf-match .pf-player-stats dt {color:var(--muted)}
+.workspace .pf-match .pf-player-stats dd {font-size:13px;color:var(--ink);font-weight:600}
+.workspace .pf-match .pf-damage-share {position:relative}
+.workspace .pf-match .pf-damage-share::after {
+  content:"";position:absolute;inset:auto 0 0;height:2px;
+  background:linear-gradient(to right,var(--team-blue) var(--share),var(--archive-rule) var(--share));opacity:.82;
+}
+.workspace .pf-match [data-team=red] .pf-damage-share::after {
+  background:linear-gradient(to right,var(--team-red) var(--share),var(--archive-rule) var(--share));
+}
+.workspace .pf-match .pf-player-kda {line-height:1.35}
+.pf-match .pf-loadout [data-asset-preview] {cursor:help}
+.pf-match .pf-loadout [data-asset-preview]:is(:hover,:focus-visible) {outline:2px solid var(--archive-accent);outline-offset:1px;position:relative;z-index:1}
+.pf-match .lib-asset-preview small {color:var(--asset-muted)}
+.workspace .pf-match .pf-marker {font-weight:600;white-space:nowrap}
+.workspace .pf-match .pf-player-self .pf-player-name strong {color:var(--archive-accent)}
+.workspace .pf-match .pf-meta {row-gap:12px;align-items:start}
+.workspace .pf-match .pf-meta dt {font-size:12px;line-height:1.6;color:var(--muted)}
+.workspace .pf-match .pf-meta dd {font-size:14px;line-height:1.5}
+.workspace .pf-match .pf-meta>div:last-child {grid-column:span 2}
+.workspace .pf-match .pf-lead-score strong {font-weight:600;font-size:clamp(29px,2.25vw,40px);letter-spacing:0}
+.workspace .pf-match[data-skin] .pf-related {align-self:start;padding:0}
+.pf-match .pf-review-toggle {
+  display:flex;align-items:center;gap:12px;min-height:54px;
+  padding:12px var(--pf-pad);color:var(--ink);list-style:none;cursor:pointer;
+}
+.pf-review-toggle::-webkit-details-marker {display:none}
+.pf-review-toggle::after {
+  content:"";width:7px;height:7px;flex:none;border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);
+}
+.pf-related[open]>.pf-review-toggle::after {transform:rotate(225deg) translate(-1px,-1px)}
+.pf-match .pf-review-toggle:is(:hover,:focus-visible) {background:var(--archive-hover);color:var(--archive-accent)}
+.pf-match .pf-review-toggle:focus-visible {outline-offset:-3px}
+.pf-match .pf-review-count {margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.pf-match .pf-review-list {margin-inline:var(--pf-pad);padding-block:4px 10px;border-top:1px solid var(--archive-rule)}
+.pf-match .pf-review-list .pf-empty {padding-block:10px}
+.pf-match .pf-review-link:last-child {border-bottom:0}
+.pf-match[data-skin^=minimal] .pf-review-toggle {padding-inline:0 8px}
+.pf-match[data-skin^=minimal] .pf-review-list {margin-inline:0}
+
+/* Stadium scoring sheets use the cold light of the stage. The gold strip
+   marks the current training cycle, and cut ends distinguish active tabs. */
+.workspace :is(.pf-records,.pf-match)[data-skin=arena] {
+  --ink:#edf4f8;--muted:#aec1cf;--archive-accent:#a5e2ed;--archive-rule:#344758;
+  --pf-good:#a1dfcd;--pf-bad:#f2b3a7;--team-blue:#9bd7e7;--team-red:#e7aaa3;
+  --archive-number:Bahnschrift,"Segoe UI","Microsoft YaHei",sans-serif;
+}
+.workspace :is(.pf-records,.pf-match)[data-skin=arena] :is(.pf-history,.pf-scoreboard,.pf-related) {
+  border:0;border-top:1px solid #5a7686;border-radius:0;
+  background:linear-gradient(113deg,#1b2c3b,#131f2c 68%);box-shadow:none;
+}
+.workspace .pf-root[data-skin=arena] :is(.pf-history,.pf-scoreboard,.pf-related) .pf-heading h2::before {
+  width:4px;height:16px;background:var(--archive-accent);transform:skewX(-16deg);
+}
+.workspace .pf-records[data-skin=arena] .pf-tabs {gap:2px;border:0;padding:0;margin-bottom:8px}
+.workspace .pf-records[data-skin=arena] .pf-tabs button {
+  border:0;border-radius:0;background:#213241;padding:7px 16px;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 6px);
+}
+.workspace .pf-records[data-skin=arena] .pf-tabs button[aria-pressed=true] {color:#11232e;background:var(--archive-accent);font-weight:650}
+.workspace .pf-records[data-skin=arena] .pf-tabs button:focus-visible {outline:0;box-shadow:inset 0 0 0 2px #fff}
+.workspace .pf-records[data-skin=arena] .pf-history-head {background:#243748;padding-block:7px;border:0}
+.workspace .pf-records[data-skin=arena] :is(.pf-history-head,.pf-history-row) {padding-inline:10px}
+.workspace .pf-records[data-skin=arena] .pf-history-row {padding-block:11px}
+.workspace .pf-records[data-skin=arena] .pf-history-row:hover {box-shadow:inset 2px 0 var(--archive-accent)}
+.workspace .pf-records[data-skin=arena] .pf-result {display:inline-flex;gap:7px;align-items:center}
+.workspace .pf-records[data-skin=arena] .pf-result::before {content:"";width:4px;height:13px;background:currentColor;transform:skewX(-13deg)}
+.workspace .pf-records[data-skin=arena] .pf-history-row .pf-kda {font-size:15px;font-weight:600}
+.workspace .pf-records[data-skin=arena] .pf-status::before {border-radius:0;transform:skewX(-13deg)}
+.workspace .pf-records[data-skin=arena] .arena-stage-matches .pf-cycle-round {color:#f1c48c}
+.workspace .pf-records[data-skin=arena] .arena-stage-matches .pf-cycle-progress {color:#dce7ea}
+.workspace .pf-records[data-skin=arena] .arena-stage-matches .pf-cycle-link {
+  color:#edf4f8;background:#152635ea;border:0;border-bottom:2px solid #638a9e;
+}
+.workspace .pf-records[data-skin=arena] .arena-stage-matches .pf-cycle-link:hover {background:#253e50;border-color:#b1e5eb}
+.workspace .pf-records[data-skin=arena] .pf-pagination button[aria-current=page] {background:var(--archive-accent);color:#14232e}
+.workspace .pf-match[data-skin=arena] .pf-marker {padding:2px 7px;border:0;border-left:2px solid var(--archive-accent);border-radius:0;background:#263e4b;color:#c9edf3}
+.workspace .pf-match[data-skin=arena] .pf-lead-score strong {color:#f7e2bb}
+.workspace .pf-match[data-skin=arena] .pf-player-kda {font-size:17px}
+.workspace .pf-match[data-skin=arena] .pf-lane {font-weight:650;color:#b5d0dc}
+
+/* The order of matches is the ruled page of the rose album. Tabs read as
+   page markers and the small status seals repeat the portraits' outline. */
+.workspace :is(.pf-records,.pf-match)[data-skin=dream] {
+  --ink:#50303d;--muted:#795c64;--archive-accent:#853653;--archive-rule:#e5cfd0;
+  --pf-good:#366b5c;--pf-bad:#9e495c;--team-blue:#497780;--team-red:#a35465;
+}
+.workspace :is(.pf-records,.pf-match)[data-skin=dream] :is(.pf-history,.pf-related,.pf-scoreboard) {
+  border:1px solid #d7b6b6;border-radius:5px 21px 7px 5px;
+  background:#fff9f1;box-shadow:0 4px 0 -2px #efe0d6,0 5px 0 -2px #cbafb1;
+}
+.workspace :is(.pf-records,.pf-match)[data-skin=dream] .pf-heading {border:0;padding-bottom:0}
+.workspace :is(.pf-records,.pf-match)[data-skin=dream] .pf-heading h2 {color:#75394c;letter-spacing:.025em}
+.workspace .pf-records[data-skin=dream] .pf-tabs {gap:4px;margin-bottom:4px;padding-bottom:0;border-bottom:1px solid #caa8a7}
+.workspace .pf-records[data-skin=dream] .pf-tabs button {border:0;border-radius:8px 8px 0 0;padding:7px 16px;color:#704755}
+.workspace .pf-records[data-skin=dream] .pf-tabs button[aria-pressed=true] {background:#883e59;color:#fffaf0;box-shadow:inset 0 2px #c79582}
+.workspace .pf-records[data-skin=dream] .pf-history-head {padding-block:7px;color:#77555b;background:#f9eae4}
+.workspace .pf-records[data-skin=dream] :is(.pf-history-head,.pf-history-row) {padding-inline:9px}
+.workspace .pf-records[data-skin=dream] .pf-history-row {border-color:#ebdcd5}
+.workspace .pf-records[data-skin=dream] .pf-cell-name strong {font-family:var(--display);font-size:17px}
+.workspace .pf-records[data-skin=dream] .pf-cycle-slots::before {border-top:1px solid #cda8a6}
+.workspace .pf-records[data-skin=dream] .dream-sheet-tickets::after {border-style:solid;border-color:#d8b7aa91}
+.workspace .pf-records[data-skin=dream] .pf-cycle-link {border:1px solid #d5b4aa;border-left:3px solid #bc8491;background:#fffbf1}
+.workspace .pf-records[data-skin=dream] .pf-history-row .pf-status::before {border-radius:0;transform:rotate(45deg);width:5px;height:5px}
+.workspace .pf-match[data-skin=dream] .pf-lead-score strong {font-family:Georgia,var(--display);font-weight:500;color:#78364e}
+.workspace .pf-match[data-skin=dream] .pf-marker {border:1px solid #c5949c;border-radius:8px 3px 8px 3px;color:#843e57;background:#fae9e5}
+.workspace .pf-match[data-skin=dream] .pf-sides h3 {border-bottom-width:1px}
+.workspace .pf-match[data-skin=dream] .pf-lane {color:#986877;font-family:var(--display)}
+
+/* Star pages inherit the pigment sampled from their individual wallpaper.
+   The constellation thread connects the three observations in the cycle. */
+.workspace.star-workspace :is(.pf-records,.pf-match)[data-skin=star] {
+  --archive-accent:var(--sky-accent);--archive-rule:var(--sky-line);
+  --archive-hover:color-mix(in srgb,var(--sky-accent) 10%,transparent);
+  --team-blue:#a9dce1;--team-red:#edb9b6;
+}
+.workspace.star-workspace .pf-root[data-skin=star] :is(.pf-history,.pf-related,.pf-scoreboard,.pf-cycle,.pf-match-head) {
+  border:0;border-top:1px solid var(--archive-rule);border-radius:0;background:var(--sky-plane);box-shadow:none;
+}
+.workspace.star-workspace :is(.pf-records,.pf-match)[data-skin=star] .pf-heading {border:0;padding-bottom:2px}
+.workspace.star-workspace .pf-records[data-skin=star] .pf-tabs {padding:0;gap:3px;margin-bottom:4px;border:0}
+.workspace.star-workspace .pf-records[data-skin=star] .pf-tabs button {border:0;border-radius:0;color:var(--muted);padding-inline:14px}
+.workspace.star-workspace .pf-records[data-skin=star] .pf-tabs button[aria-pressed=true] {
+  color:var(--archive-accent);background:var(--archive-hover);box-shadow:inset 0 -2px currentColor;
+}
+.workspace.star-workspace .pf-records[data-skin=star] .pf-cycle-slots {gap:0}
+.workspace.star-workspace .pf-records[data-skin=star] .pf-cycle-link {
+  position:relative;min-height:60px;border:0;border-radius:0;border-bottom:1px solid var(--archive-rule);
+  padding-left:22px;background:transparent;
+}
+.workspace.star-workspace .pf-records[data-skin=star] .pf-cycle-link::before {
+  content:"";position:absolute;left:4px;top:50%;width:6px;height:6px;transform:translateY(-50%) rotate(45deg);
+  border:1px solid var(--archive-accent);background:var(--sky-paper);
+}
+.workspace.star-workspace .pf-records[data-skin=star] .pf-cycle-link[data-reviewed=true]::before {background:var(--archive-accent)}
+.workspace.star-workspace .pf-records[data-skin=star] .pf-cycle-link:hover {background:var(--archive-hover)}
+.workspace.star-workspace .pf-records[data-skin=star] .pf-start-time {color:var(--archive-accent)}
+.workspace.star-workspace .pf-records[data-skin=star] .pf-history-head {padding-block:8px;border-block:1px solid var(--archive-rule)}
+.workspace.star-workspace .pf-match[data-skin=star] .pf-marker {color:var(--archive-accent);border:0;background:var(--archive-hover);padding:2px 6px}
+.workspace.star-workspace .pf-match[data-skin=star] .pf-lead-score strong {font-family:Georgia,var(--display);color:var(--archive-accent);font-weight:500}
+
+/* Both minimal pages expose one typographic grid. Daylight uses paper rules
+   and dark ink; the dark version separates the active reading line in tone. */
+.workspace :is(.pf-records,.pf-match)[data-skin^=minimal] {--archive-number:"Segoe UI","Microsoft YaHei",sans-serif}
+.workspace .pf-records[data-skin^=minimal] :is(.pf-history-head,.pf-history-row) {padding-inline:8px}
+.workspace .pf-records[data-skin^=minimal] .pf-start-time {gap:1px 10px}
+.workspace .pf-records[data-skin^=minimal] .pf-tabs {padding:0;margin-bottom:0;border:0;gap:12px}
+.workspace .pf-records[data-skin^=minimal] .pf-tabs button {padding:5px 4px 7px}
+.workspace .pf-records[data-skin^=minimal] .pf-history-head {padding-block:8px;border-block:1px solid var(--archive-rule)}
+.workspace .pf-records[data-skin^=minimal] .pf-history-row .pf-kda {font-weight:600}
+.workspace .pf-records[data-skin^=minimal] .pf-cycle-link {border-top:1px solid var(--archive-rule)}
+.workspace .pf-records[data-skin^=minimal] .pf-pagination button {border-color:transparent;background:none}
+.workspace .pf-records[data-skin^=minimal] .pf-pagination button[aria-current=page] {background:var(--ink);color:var(--bg)}
+.workspace .pf-match[data-skin^=minimal] .pf-marker {background:var(--archive-hover);color:var(--archive-accent);border:0;padding:2px 6px}
+.workspace .pf-match[data-skin^=minimal] .pf-lane {font-weight:600}
+.workspace :is(.pf-records,.pf-match)[data-skin=minimal-light] {
+  --archive-accent:#294d44;--archive-rule:#d3dad4;--team-blue:#376c7b;--team-red:#974f4f;
+}
+.workspace .pf-records[data-skin=minimal-light] .pf-history-head {background:#eaf0e9;color:#4e5c54}
+.workspace .pf-records[data-skin=minimal-light] .pf-tabs button[aria-pressed=true] {color:#152d25;box-shadow:inset 0 -2px #365c4b}
+.workspace .pf-match[data-skin=minimal-light] .pf-lead-score strong {font-weight:500}
+.workspace :is(.pf-records,.pf-match)[data-skin=minimal-dark] {
+  --archive-accent:#b2dcd2;--archive-rule:#354047;--team-blue:#9ccdd3;--team-red:#dca8a8;
+  --archive-number:"Cascadia Mono",Consolas,"Microsoft YaHei",monospace;
+}
+.workspace .pf-records[data-skin=minimal-dark] .pf-history-head {background:#202a2b;color:#becac8}
+.workspace .pf-records[data-skin=minimal-dark] .pf-tabs button[aria-pressed=true] {color:var(--archive-accent);box-shadow:inset 0 -2px currentColor}
+.workspace .pf-records[data-skin=minimal-dark] .pf-status::before {border-radius:1px}
+.workspace .pf-match[data-skin=minimal-dark] .pf-player-self .pf-player-title {background:#1c2d2d}
+@container performance (max-width:810px) {
+  .workspace .pf-records .pf-start-time {gap:0 4px}
+  .workspace .pf-records[data-skin] :is(.pf-history-row,.pf-history-head) {padding-inline:4px}
+  .workspace .pf-match .pf-player-stats {gap:4px 10px}
+}

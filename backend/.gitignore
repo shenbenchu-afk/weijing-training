@@ -1,0 +1,9 @@
+.dev.vars*
+!.dev.vars.example
+.wrangler/
+.local/
+node_modules/
+*.log
+*.zip
+*.sqlite*
+wrangler.generated.json

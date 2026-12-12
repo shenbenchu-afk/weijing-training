@@ -1,0 +1,80 @@
+{
+  "lamb-mask": {
+    "name": "千珏 · 羊灵面具",
+    "origin": "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/profileicon/938.png",
+    "sha256": "cb61f1717c7fadce36680c5d3da6f1b9a45cc10ec5998fe59a5460c36a056311",
+    "webpSha256": "561fbbfe865c7bb5887ef5171b73922ba9f76775b21bda48589c2ff812d19578"
+  },
+  "wolf-mask": {
+    "name": "千珏 · 狼灵面具",
+    "origin": "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/profileicon/939.png",
+    "sha256": "590949793ac58b6053b79302c8608c878ddda7550b3056e36f430b47deeab83a",
+    "webpSha256": "51a4b45c600871ad2e7f2d6e2201421665e1c33cd933ee753677a8578d6ed688"
+  },
+  "dawnblade": {
+    "name": "黎明之刃",
+    "origin": "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/profileicon/1663.png",
+    "sha256": "34e7cc5df8d9cdd04cba9941563fec97fa5a879061cadb7502f82e5c5f61df38",
+    "webpSha256": "9ab498ba4a9c0d4823f77e108deff57131358b22fce226546861cb531cc1da8c"
+  },
+  "nightblade": {
+    "name": "黑夜之刃",
+    "origin": "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/profileicon/1664.png",
+    "sha256": "ef50af1df57876b355c9d8a44f960f49a2066f024839182bc15749ff0a151061",
+    "webpSha256": "82cc3b7ad772dea125ddead7c0928975d259699dcff9fa5538b2c90683f292c8"
+  },
+  "worlds": {
+    "name": "2018 全球总决赛徽章",
+    "origin": "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/profileicon/3632.png",
+    "sha256": "b25f19d7dd3d8a40e9feb73cbf579c111e29028694df7e39b37594d22f9fee0f",
+    "webpSha256": "c1a64957c4e8d5951b02c862b357be93399d39e4059bebe90af99f843e09afb4"
+  },
+  "hexcrystal": {
+    "name": "双城之战 2021 海克斯晶石",
+    "origin": "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/profileicon/5147.png",
+    "sha256": "6ae56478ada2bc4bbfd134c16d378907ed1eb2ceccce7e206108f7cc9f1eb3b3",
+    "webpSha256": "25b2befb11786b884f7d79913b7e60bbf7d37327722956f28519daced6db844a"
+  },
+  "essence": {
+    "name": "双城之战 神话精萃",
+    "origin": "https://ddragon.leagueoflegends.com/cdn/14.24.1/img/profileicon/6761.png",
+    "sha256": "ffd9efe3d3ebbd4bb2a300021923eb0d68bc6fc779c81eaccc5a3f3a8823fb64",
+    "webpSha256": "ee775eba3303fccaeedef1ca229cce9cc1d410c8336ee6a4c18068dfccc565dc"
+  },
+  "misfit-toy": {
+    "name": "爆爆 · 机械猴",
+    "origin": "https://raw.communitydragon.org/14.24/game/assets/characters/tft13_blue/hud/icons2d/blue_spell.tft_set13.png",
+    "sha256": "bfaa868a9b7df358b3b32240ff359a07acd7a2b33783946c6cf6df069bf5365d",
+    "webpSha256": "1739f60a9e56f4c10fb08abc96972f3df7c743975b7e0cbf71bc30dfa4ffb8c0"
+  },
+  "special-delivery": {
+    "name": "杰斯 · 锤形态",
+    "origin": "https://raw.communitydragon.org/14.24/game/assets/characters/tft13_jayce/hud/icons2d/jayce_melee.tft_set13.png",
+    "sha256": "404f8c4c241bf8c171a784d2619702ea20060dbde0b3299f2919cebba1bfd352",
+    "webpSha256": "38285280073e488d316ede56f9d6d022ff56810ead1ebbe5ed38760510190357"
+  },
+  "rank-challenger": {
+    "name": "最强王者段位徽章",
+    "origin": "https://raw.communitydragon.org/14.24/plugins/rcp-fe-lol-shared-components/global/default/images/challenger.png",
+    "sha256": "22c8f73c4621a5c1181bde75310c485f0245c36dce6603314e818a4592e89897",
+    "webpSha256": "01ad043af7cda5f322b8c29fa9630dd73d301967fc5811d209b8192bc552db61"
+  },
+  "mastery-ruby": {
+    "name": "紫翼红宝石成就徽章",
+    "origin": "https://raw.communitydragon.org/14.24/game/assets/ux/mastery/legendarychampionmastery/masterycrest_level_10_art.png",
+    "sha256": "2d3daf70b91f4aa2df965a01fba42e74a8330293e09042e9f0be749d1f918b00",
+    "webpSha256": "96e9fc808c41191d581bf149f97b8f6fac813fc16fd42f36dad69f70626ee1a6"
+  },
+  "unsealed-spellbook": {
+    "name": "启封的秘籍",
+    "origin": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Inspiration/UnsealedSpellbook/UnsealedSpellbook.png",
+    "sha256": "db2edc2719a68639c40955593975fc8fcc36ada206d9348ccb9db0b566a6f226",
+    "webpSha256": "8607cf28515a0edc8e59d9db15a3babc66e5d7f60d8946d796c5b07de94dd0a0"
+  },
+  "mastery-seven": {
+    "name": "端游经典七级英雄成就徽章（青色宝石）",
+    "origin": "https://raw.communitydragon.org/13.24/game/assets/ux/mastery/mastery_icon_7.png",
+    "sha256": "5345fd151a5a72aa672fa5259e1daf330baa78b7a07fc58b900e6669debae351",
+    "webpSha256": "575a2ad6967b34d47a855ca694d572407d8e6938f17c1229bb200b74310203e7"
+  }
+}

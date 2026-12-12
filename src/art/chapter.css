@@ -1,0 +1,69 @@
+.workspace.chapter-view {
+  --chapter-height:calc(100svh - 67px);
+  --chapter-compact:clamp(120px,9.2vw,177px);
+  --chapter-ease:cubic-bezier(.22,.67,.21,1);
+  position:relative;
+}
+.workspace.chapter-view>.chapter-mast {
+  box-sizing:border-box;overflow:hidden;isolation:isolate;
+  height:var(--chapter-height);min-height:0;margin:0;
+  transition:height .72s var(--chapter-ease);
+}
+.workspace.chapter-view[data-phase=expanded]>.chapter-mast {height:var(--chapter-compact)}
+.chapter-view>.chapter-mast :is(.page-crumb,.mast-account){transition:opacity .25s ease}
+.chapter-view[data-phase=intro]>.chapter-mast :is(.page-crumb,.mast-account){
+  opacity:0;visibility:hidden;pointer-events:none;
+}
+.chapter-view[data-phase=intro]{padding-bottom:0;overflow:clip}
+body:has(.chapter-view[data-phase=intro]) #footer{display:none}
+/* One native button covers the opening, leaving the site navigation outside
+   its hit area. The same control returns to the mast when content opens. */
+.chapter-view>.chapter-mast .chapter-toggle {
+  position:absolute;z-index:8;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--chapter-control,#fff3e6);gap:9px;cursor:pointer;
+  font:600 12px/1.4 var(--body);letter-spacing:.09em;
+}
+.chapter-view>.chapter-mast .chapter-toggle:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.chapter-arrows {position:relative;display:block;width:15px;height:13px;flex:none;color:var(--chapter-edge,inherit)}
+.chapter-arrows i {position:absolute;top:0;left:3px;width:8px;height:8px;
+  border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.chapter-arrows i+i{top:4px;opacity:.7}
+.chapter-view[data-phase=intro]>.chapter-mast .chapter-toggle {
+  inset:0;width:100%;height:100%;border:0;border-radius:0;outline-offset:-5px;
+  padding:0 0 clamp(28px,5svh,72px);background:none;box-shadow:none;color:white;
+  align-items:flex-end;user-select:none;
+}
+.chapter-view[data-phase=intro] .chapter-control-label {display:none}
+.chapter-view[data-phase=intro] .chapter-arrows {
+  width:36px;height:26px;color:white;
+  filter:drop-shadow(0 1px 2px #070c24e6) drop-shadow(0 0 7px #0f1a39b8);
+  animation:chapter-invite 2.4s ease-in-out infinite;
+}
+.chapter-view[data-phase=intro] .chapter-arrows i {
+  top:-3px;left:9px;width:18px;height:18px;border-width:0 2.5px 2.5px 0;
+}
+.chapter-view[data-phase=intro] .chapter-arrows i+i {top:7px;opacity:1}
+@keyframes chapter-invite{0%,100%{translate:0 -2px}50%{translate:0 3px}}
+.chapter-view[data-phase=expanded]>.chapter-mast .chapter-toggle{
+  right:clamp(22px,4.1vw,90px);bottom:12px;min-width:44px;min-height:38px;padding:8px 17px;
+  border:1px solid #b7c4d453;border-radius:2px;background:#101725bc;box-shadow:0 3px 14px #070e1d40;
+  transition:color .18s,background-color .18s,border-color .18s,box-shadow .18s;
+}
+.chapter-view[data-phase=expanded]>.chapter-mast.arena-opening .chapter-toggle {
+  --chapter-edge:var(--ao-light);color:#fff7ec;background:color-mix(in srgb,var(--ao-ink) 87%,transparent);
+}
+.chapter-view[data-phase=expanded]>.chapter-mast .chapter-toggle:is(:hover,:focus-visible){
+  border-color:currentColor;box-shadow:0 0 0 2px #09111ba1,0 0 18px color-mix(in srgb,var(--chapter-edge,#becfe8) 30%,transparent);
+  background:#15253b;
+}
+.chapter-view[data-phase=expanded] .chapter-arrows{transform:rotate(180deg)}
+.chapter-view>.workspace-body{opacity:1;transition:opacity .43s ease-out .12s,transform .58s var(--chapter-ease)}
+.chapter-view[data-phase=intro]>.workspace-body{
+  position:absolute;top:100%;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(20px);
+}
+.chapter-view[data-phase=expanded]>.workspace-body{padding-top:clamp(14px,2vh,28px)}
+.chapter-load-status{padding:24px;text-align:center;color:var(--muted)}
+.chapter-load-status button{margin-inline-start:1em}
+html[data-motion=reduced] .chapter-view *,html[data-motion=reduced] .chapter-view *::before,
+html[data-motion=reduced] .chapter-view *::after {transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.chapter-view *,.chapter-view *::before,.chapter-view *::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}}

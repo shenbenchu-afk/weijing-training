@@ -1,0 +1,8 @@
+# Generate three different random values, minimum 32 random bytes as 64 hex digits.
+BOOTSTRAP_TOKEN=
+PASSWORD_PEPPER=
+ARCHIVE_SECRET=
+# Optional pre-registered OAuth client. Keep secrets in Worker secrets.
+MCP_CLIENT_ID=
+MCP_REDIRECT_URI=
+MCP_CLIENT_SECRET=

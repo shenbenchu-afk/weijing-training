@@ -1,0 +1,180 @@
+/* Mobile record sheets. The active cycle remains next to a half-portrait.
+   A full row is one link, including time, result and review status. */
+#main .pf-records .pf-record-layout {grid-template-areas:"cycle" "history";grid-template-columns:minmax(0,1fr)}
+#main .pf-match .pf-detail-layout {grid-template-areas:"head" "related" "score"}
+#main .pf-record-layout .arena-stage {grid-area:cycle}
+#main .pf-detail-layout .arena-stage {grid-area:head}
+#main :is(.pf-records,.pf-match) .pf-panel {padding:var(--pf-pad)}
+#main :is(.pf-records,.pf-match)[data-skin^=minimal] .pf-panel {padding-block:16px}
+#main :is(.pf-records,.pf-match) .pf-heading {margin:0 0 12px}
+#main :is(.pf-records,.pf-match) :is(.arena-stage-matches,.dream-counter) {
+  display:block;min-height:0;padding:0;position:relative;isolation:isolate;
+}
+#main .pf-records .arena-stage-matches::before {background:linear-gradient(125deg,#182534e6,#132636f5);clip-path:none}
+#main .pf-records .arena-stage-matches::after {background:linear-gradient(90deg,var(--arena-accent),transparent) top/100% 2px no-repeat}
+#main :is(.pf-records,.pf-match) :is(.arena-stage-matches,.dream-counter) .section-scene {
+  position:absolute;inset:-16px 0 auto auto;
+  z-index:1;pointer-events:none;width:44%;height:142px;
+}
+#main :is(.pf-records,.pf-match) :is(.arena-stage-matches,.dream-counter) .section-scene .paint {
+  position:absolute;inset:0;object-fit:contain;object-position:bottom center;width:100%;height:100%;
+}
+#main .arena-stage-matches .section-scene::before {display:none}
+#main .pf-records .arena-stage-matches .section-scene {
+  max-width:158px;mask-image:linear-gradient(to right,transparent,#000 13% 91%,transparent);
+}
+#main .pf-records .arena-stage-matches .section-scene .paint {
+  mask-image:linear-gradient(black 75%,transparent);object-position:bottom;
+}
+#main .pf-records :is(.arena-stage-matches:has(.paint),.dream-counter) .pf-heading {
+  display:grid;gap:4px;justify-items:start;max-width:59%;margin-bottom:5px;
+}
+#main .pf-records .pf-cycle-progress {font-size:13px;gap:10px;line-height:1.55}
+#main .pf-records :is(.arena-stage-matches:has(.paint),.dream-counter) .pf-cycle-progress {
+  min-height:42px;max-width:56%;gap:0 6px;
+}
+#main .pf-records .pf-cycle-slots {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#main .pf-records .pf-cycle-slots :is(a,.pf-cycle-vacant) {
+  padding:11px 3px;gap:6px;display:flex;flex-flow:column;justify-content:center;align-items:center;
+  text-align:center;overflow-wrap:anywhere;
+}
+#main .pf-records .pf-cycle-vacant {line-height:1.5}
+#main .pf-records .pf-cycle-vacant strong {font-size:14px}
+#main .pf-records .pf-cycle-caption {justify-items:center}
+#main .pf-records .pf-cycle-caption strong {font-size:14px}
+#main .pf-records .pf-cycle-link .pf-row-arrow,
+#main .pf-records .pf-cycle-link::before {display:none}
+#main .pf-records .pf-cycle-link img {width:100%;height:100%}
+#main .pf-history {scroll-margin-top:8px;outline-offset:0}
+#main .pf-history .pf-tabs {display:flex;gap:3px}
+#main .pf-history .pf-tabs button {flex:1;min-height:44px;padding:6px 5px;font-size:15px}
+#main .pf-history .pf-history-head {display:none}
+#main .pf-history .pf-history-row {
+  grid-template-columns:minmax(0,1fr) auto auto;
+  grid-template-areas:"hero result status" "hero kda kda" "hero time duration";
+  gap:3px 10px;
+  padding:14px 0;line-height:1.4;
+}
+#main .pf-history-row:active {background:var(--archive-hover)}
+#main .pf-history-row .pf-hero-cell {grid-area:hero;gap:8px}
+#main .pf-hero-cell .pf-cell-name strong {font-size:15px;overflow-wrap:anywhere}
+#main .pf-hero-cell .pf-cell-name small {font-size:12px}
+#main .pf-history-row .pf-result {grid-area:result;justify-self:end;font-size:14px}
+#main .pf-history-row .pf-status {grid-area:status;justify-self:end}
+#main .pf-history-row .pf-kda {grid-area:kda;justify-self:end;font-size:17px;line-height:1.5}
+#main .pf-history-row .pf-row-arrow {display:none}
+#main .pf-history-row .pf-start-time {grid-area:time;justify-self:end;font-size:12px}
+#main .pf-history-row .pf-game-duration {grid-area:duration;justify-self:end;font-size:12px;color:var(--muted)}
+#main .pf-history .pf-pagination button {min-height:44px;min-width:42px}
+#main .pf-history .pf-pagination {gap:5px}
+#main .pf-match .pf-back {min-height:44px;padding-block:8px;margin:0 0 10px;font-size:14px}
+#main .pf-match .pf-match-head .pf-result {font-size:16px}
+#main .pf-match .pf-match-head .pf-heading {justify-content:start}
+#main .pf-match :is(.arena-stage-matches:has(.paint),.dream-counter) .pf-match-head :is(.pf-heading,.pf-match-lead) {
+  width:59%;gap:8px;
+}
+#main .pf-match :is(.arena-stage-matches:has(.paint),.dream-counter) .pf-match-lead .pf-portrait {
+  width:46px;height:46px;
+}
+#main .pf-match :is(.arena-stage-matches,.dream-counter) .pf-lead-score strong {
+  font-size:clamp(20px,5.8vw,28px);
+}
+#main .pf-match .pf-match-lead {min-height:64px}
+#main .pf-match .pf-meta {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;border-top:1px solid var(--pf-edge);padding-top:15px;
+}
+#main .pf-match .pf-meta dd {line-height:1.55;font-size:14px}
+#main .pf-match .pf-meta dt {font-size:13px}
+#main .pf-match .pf-meta>div:last-child {color:var(--accent)}
+#main .pf-match .pf-note {font-size:13px}
+#main .pf-match .pf-related {padding:0}
+#main .pf-match .pf-review-list a {display:block;overflow-wrap:anywhere;min-height:44px}
+#main .pf-match .pf-sides {display:none}
+#main .pf-match .pf-lane-links {
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:3;
+  padding-block:4px;background:var(--pf-paper);
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;
+}
+#main .pf-lane-links button {
+  border:0;background:var(--archive-hover);padding:6px 1px;
+  color:var(--archive-accent);font-size:14px;min-height:44px;
+}
+#main .pf-match[data-skin=star] .pf-lane-links {background:var(--sky-paper)}
+#main .pf-match[data-skin=arena] .pf-lane-links {background:#182836}
+#main .pf-lane-links button:active {background:var(--archive-accent);color:var(--accent-ink)}
+#main .pf-match .pf-lane-pair :is(.pf-lane,.pf-icon) {scroll-margin-top:calc(52px + env(safe-area-inset-top,0px))}
+#main .pf-match .pf-lane-pair {display:block;padding:0;border-bottom:0}
+#main .pf-match .pf-lane {
+  display:flex;justify-content:center;align-items:center;gap:13px;
+  padding:12px 0;font-size:16px;line-height:1.45;color:var(--ink);
+}
+#main .pf-match .pf-lane-pair .pf-lane::before,#main .pf-match .pf-lane-pair .pf-lane::after {
+  content:"";height:1px;flex:1;background:var(--archive-rule);
+}
+#main .pf-match .pf-player {padding-bottom:10px;position:relative;--team-color:var(--team-blue)}
+#main .pf-match .pf-player[data-team=red] {--team-color:var(--team-red)}
+#main .pf-match .pf-player+.pf-player {padding-top:15px;margin-top:7px;border-top:1px dashed var(--archive-rule)}
+#main .pf-match .pf-player-title {gap:8px;display:grid;grid-template-columns:auto 1fr auto;align-items:center}
+#main .pf-match .pf-team-label {color:var(--team-color)}
+#main .pf-match .pf-player-kda {font-size:16px;grid-area:1/3}
+#main .pf-match .pf-player-title:has(.pf-marker) {row-gap:2px}
+#main .pf-player-title:has(.pf-marker) :is(.pf-player-name,.pf-portrait) {grid-row:1/3}
+#main .pf-match .pf-marker {grid-area:2/3;justify-self:end;font-size:12px}
+#main .pf-match .pf-player-name strong {font-size:15px}
+#main .pf-match .pf-player-name small {font-size:13px}
+#main .pf-match .pf-player-stats {display:grid;grid-template-columns:1.12fr 1fr .7fr;gap:7px;padding-block:12px}
+#main .pf-match .pf-player-stats>div {display:block;line-height:1.5}
+#main .pf-match .pf-player-stats dt {font-size:13px}
+#main .pf-match .pf-player-stats dd {font-size:16px}
+#main .pf-match .pf-player-stats .pf-share-ratio {display:block;font-size:12px;padding-bottom:4px}
+#main .pf-match .pf-loadout {gap:6px}
+#main .pf-match :is(.pf-gear,.pf-perks) {
+  display:grid;width:min(100%,352px);
+  grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;
+}
+#main .pf-match .pf-loadout :is(.pf-icon,.pf-empty-slot) {
+  margin:0;width:100%;aspect-ratio:1;height:auto;position:relative;
+}
+#main .pf-match .pf-loadout .pf-icon img {position:absolute;inset:0}
+/* Include the space between icons in the tap area. */
+#main .pf-match .pf-loadout .pf-icon {border:2px solid transparent;background-clip:padding-box}
+#main .pf-match .pf-loadout .pf-empty-slot {margin:2px;width:calc(100% - 4px)}
+#main .pf-match .pf-loadout [data-asset-preview] {cursor:pointer;touch-action:manipulation}
+#main .pf-match .pf-loadout [data-asset-preview]:active {outline:2px solid var(--archive-accent);outline-offset:-2px}
+#main .pf-match .pf-loadout .pf-trinket {outline:1px solid var(--team-color);outline-offset:-3px}
+#main .pf-match .pf-perks .pf-icon:nth-child(-n+2) {border-radius:50%;background:#15212b padding-box}
+#main .pf-match .pf-perks img {border-radius:inherit}
+
+@container performance (max-width:340px) {
+  #main .pf-records .pf-cycle-progress {font-size:12px}
+  #main .pf-records .pf-history-row {gap:4px 8px}
+  #main .pf-records .pf-start-time {font-size:11px}
+  #main .pf-history-row .pf-hero-cell {display:grid;gap:5px}
+  #main .pf-history-row .pf-cell-name {gap:1px}
+  #main .pf-match .pf-player-stats .pf-share-ratio {font-size:11px}
+  #main .pf-match :is(.pf-gear,.pf-perks) {gap:0}
+  #main .pf-match :is(.arena-stage-matches:has(.paint),.dream-counter) .pf-match-lead {display:grid}
+}
+@container performance (min-width:470px) {
+  #main .pf-history .pf-history-row {
+    grid-template-columns:1fr auto 115px auto;
+    grid-template-areas:"hero result kda status" "hero time time duration";gap:7px 15px;
+  }
+  #main .pf-records .pf-cycle-slots .pf-cycle-link {flex-direction:row;gap:9px}
+  #main .pf-records .arena-stage-matches .section-scene {right:6%}
+  #main .pf-match .pf-meta {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #main .pf-match .pf-loadout {flex-wrap:nowrap}
+  #main .pf-match .pf-perks {width:36%;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #main .pf-match .pf-gear {width:62%}
+  #main .pf-match .pf-player-stats>div {display:flex;flex-wrap:wrap}
+  #main .pf-match .pf-player-stats .pf-share-ratio {width:100%}
+}
+
+#main .pf-records .pf-cycle.is-managed .cycle-tools{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;width:100%;margin:12px 0 0;
+}
+#main .pf-records .pf-cycle.is-managed .cycle-tools button{min-height:42px;padding:5px 9px;justify-content:center;flex:1;white-space:nowrap}
+#main .pf-records .pf-cycle.is-managed .pf-heading{flex-wrap:wrap}
+#main .pf-records .pf-cycle.is-managed .pf-cycle-progress{min-height:0}
+

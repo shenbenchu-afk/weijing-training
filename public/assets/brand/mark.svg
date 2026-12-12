@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="sky" cx=".5" cy=".35" r=".72">
+      <stop stop-color="#1b4457"/><stop offset=".7" stop-color="#0b1929"/><stop offset="1" stop-color="#050c18"/>
+    </radialGradient>
+    <linearGradient id="ice" x2=".25" y2="1">
+      <stop stop-color="#f1fffb"/><stop offset=".43" stop-color="#77eddb"/><stop offset="1" stop-color="#1d8796"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0ca"/><stop offset="1" stop-color="#cf9254"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#sky)"/>
+  <g stroke="url(#gold)" transform="translate(256 256)">
+    <circle r="205" opacity=".43" stroke-width="2"/>
+    <circle r="186" opacity=".4" stroke-width="5" stroke-dasharray="2 16.26"/>
+    <path stroke-width="6" d="M-167-120A206 206 0 0 1 -75-192 M75-192A206 206 0 0 1 167-120 M-167 120A206 206 0 0 0 -75 192 M75 192A206 206 0 0 0 167 120"/>
+  </g>
+  <g transform="translate(56 76) scale(10)">
+    <path fill="url(#ice)" d="M1 6 9 9 14 21 20 10 26 21 31 9 39 6 27 31 20 20 13 31Z"/>
+    <path fill="#cefdf6" opacity=".68" d="M1 6 9 9 14 21 13 31ZM39 6 31 9 26 21 27 31Z"/>
+    <path fill="url(#gold)" d="M15 6 20 1 25 6 20 8.5ZM17 29 20 25 23 29 20 35Z"/>
+  </g>
+</svg>

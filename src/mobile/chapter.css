@@ -1,0 +1,123 @@
+/* In a reading view the breadcrumb and current account share the first
+   line. The title has its own row even for long player names. */
+#main .workspace .section-mast {
+  --mast-h:124px;
+  min-height:0;height:var(--mast-h);margin:0 0 14px;
+  padding:27px var(--edge) 0;display:grid;place-items:center;
+}
+#main .workspace .section-mast.detail-mast {--mast-h:111px}
+#main .workspace .section-mast :is(.page-crumb,.mast-account) {
+  transform:none;inset:6px auto auto var(--edge);
+  padding:0;gap:6px;line-height:1.4;height:34px;white-space:nowrap;
+  box-shadow:none;border:0;background:none;letter-spacing:0;
+}
+#main .workspace .page-crumb {font-size:13px}
+#main .page-crumb a {display:inline-flex;align-items:center;height:44px}
+#main .workspace .section-mast .mast-account {
+  display:block;inset:6px var(--edge) auto auto;max-width:calc(100% - 2 * var(--edge) - 115px);
+  font-size:12px;text-align:right;line-height:34px;overflow:hidden;text-overflow:ellipsis;
+}
+#main .workspace .section-mast .mast-account b {margin-right:6px;font-weight:500}
+#main .workspace:not([data-phase=intro]) .section-motto {
+  inset:auto;position:relative;width:auto;height:auto;margin:0;padding:0;
+  text-align:center;transform:none;align-items:center;max-width:100%;gap:0;
+}
+#main .workspace:not([data-phase=intro]) .section-motto .motto-cn {font-size:27px;line-height:1.25;letter-spacing:.07em}
+#main .workspace:not([data-phase=intro]) .section-motto .motto-en {font-size:11px;letter-spacing:.16em;margin:5px 0 0}
+#main .workspace:not([data-phase=intro]) .detail-mast .section-motto .motto-cn {font-size:23px}
+#main .workspace[data-phase=expanded]>.workspace-body {padding-top:0}
+#main .workspace[data-phase=expanded] .chapter-toggle {
+  display:flex;right:var(--edge);bottom:16px;width:44px;height:44px;padding:0;border-radius:50%;
+  border:1px solid #c7ddf43b;color:#f8e9cb;background:#0a162c99;box-shadow:none;
+}
+#main .workspace[data-phase=expanded] .chapter-control-label {display:none}
+#main .workspace[data-phase=expanded] .ao-figure {display:none}
+#main .dream-interior .dream-garden-backdrop {
+  width:100%;inset:0;object-fit:cover;transform:none;max-width:none;
+}
+#main .dream-interior .section-mast::after {bottom:1px}
+#main .dream-interior .section-mast .page-crumb a {color:inherit}
+#main .dream-interior .section-mast :is(.page-crumb,.mast-account) {
+  padding-inline:8px;background:color-mix(in srgb,var(--surface) 91%,transparent);
+  color:var(--ink);border-radius:11px 2px;
+}
+#main .dream-interior .section-mast .mast-account b {color:inherit}
+#main .dream-interior:is(.workspace-reviews,.dream-route-hero) .section-mast :is(.page-crumb,.mast-account) {
+  background:#231833db;color:#fff6ea;
+}
+#main .workspace[data-phase=intro] {padding:0}
+#main .chapter-view .chapter-toggle::after {display:none}
+#main .workspace[data-phase=intro] .chapter-mast {
+  touch-action:pinch-zoom; height:calc(100dvh - var(--top) - var(--dock));
+  -webkit-user-select:none;user-select:none;
+  min-height:260px;padding:0;margin:0;
+}
+#main .workspace[data-phase=intro] .chapter-toggle {
+  display:flex;flex-direction:column;gap:7px;font-size:14px;letter-spacing:.15em;
+  bottom:2.3%;padding:12px 22px;min-height:56px;border:0;border-radius:0;
+  color:white;background:none;text-shadow:0 1px 3px #000,0 0 10px #0a0c24;box-shadow:none;
+}
+#main .workspace[data-phase=intro] .chapter-arrows {transform:none;color:#fff;width:20px;height:16px}
+#main .workspace[data-phase=intro] .chapter-arrows i {left:5px}
+#main .workspace[data-phase=intro] .chapter-arrows i {width:10px;height:10px}
+#main .workspace[data-phase=intro] .chapter-mast .section-motto {
+  padding:0;align-items:center;text-align:center;left:50%;top:73%;
+  width:max-content;height:auto;max-width:96%;transform:translate(-50%,-50%);
+  gap:0;line-height:1.3;
+}
+#main .workspace[data-phase=intro] .chapter-mast .motto-cn {font-size:clamp(37px,min(11.8vw,6.3svh),65px)}
+#main .workspace[data-phase=intro] .chapter-mast .motto-en {font-size:clamp(11px,3vw,15px);letter-spacing:.17em;margin-top:10px}
+#main .workspace[data-phase=intro] .arena-opening {
+  --ao-figure-x:50%;--ao-figure-width:min(98cqw,47cqh);--ao-shelf:64%;--ao-letter-x:50%;
+  --ao-lens:linear-gradient(0deg,var(--ao-ink),transparent 58%);
+}
+#main .workspace[data-phase=intro] .ao-matches {--ao-figure-width:min(113cqw,60cqh);--ao-figure-x:49%}
+#main .workspace[data-phase=intro] .ao-reviews {--ao-figure-width:min(109cqw,67cqh)}
+#main .workspace[data-phase=intro] .ao-heroes {--ao-figure-width:min(105cqw,51cqh)}
+#main .workspace[data-phase=intro] .arena-opening .motto-en::before,
+#main .workspace[data-phase=intro] .arena-opening .motto-en::after {display:block;width:26px}
+#main .workspace .chapter-mast {transition:height .46s var(--chapter-ease)}
+#main .workspace .chapter-mast .section-motto {transition:none}
+#main .chapter-view>.workspace-body {transition:opacity .25s ease-out .08s,transform .32s var(--chapter-ease)}
+
+/* Each mobile sky is one portrait, with no mirrored edges or filters that
+   need to be repainted on scroll. Keep the point of light clear of the type. */
+#main .star-workspace>.scene-star {position:fixed;inset:0;container-type:normal;pointer-events:none}
+#main .star-workspace[data-phase=intro]>.scene-star {inset:var(--top) 0 var(--dock)}
+#main .star-workspace .scene-star .star-exposure {
+  inset:0;width:100%;height:100%;transform:none;filter:none;aspect-ratio:auto;mask:none;
+}
+#main .star-workspace .scene-star .star-exposure img.paint {object-fit:cover;object-position:50% 50%;transform:none}
+#main .star-workspace .star-exposure::before,#main .star-workspace .star-exposure::after,
+#main .star-workspace .scene-star::before {display:none}
+#main .star-workspace .scene-star::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(#080d20c9,#0a142777 24%,#0a152ac9 67%);opacity:1;transform:none;filter:none;
+}
+#main .star-workspace[data-phase=intro]>.scene-star::after {
+  background:linear-gradient(180deg,transparent 67%,#080d248f 97%);
+}
+#main .star-workspace[data-phase=intro] .chapter-mast .section-motto {
+  top:var(--portrait-y,19%);left:var(--portrait-x,50%);color:#fff2d9;
+  text-shadow:0 2px 6px #0b1022,0 0 22px #101120;
+}
+#main .star-workspace[data-phase=intro] .chapter-mast .section-motto::before {
+  opacity:1;inset:-50% -55%;background:radial-gradient(ellipse,#0c132995,transparent 71%);
+}
+#main .star-workspace[data-phase=intro] .chapter-mast .section-motto::after {display:none}
+#main .star-workspace[data-chapter=training] {--portrait-y:66%}
+#main .star-workspace[data-chapter=reviews] {--portrait-y:14%}
+#main .star-workspace[data-chapter=matches] {--portrait-y:29%;--portrait-x:55%}
+#main .star-workspace:not([data-phase=intro]) .section-motto::after {bottom:-9px}
+#main .star-workspace .section-mast {color:#fff8e8;text-shadow:0 1px 6px #000}
+@media(max-width:359px) {
+  #main .workspace .section-mast .mast-account b {display:none}
+}
+@media (orientation:landscape) and (max-height:540px) {
+  #main .workspace[data-phase=intro] .arena-opening {--ao-figure-x:26%;--ao-shelf:94%;--ao-figure-width:min(47cqw,68cqh)}
+  #main .workspace[data-phase=intro] .chapter-mast .section-motto {left:73%;top:40%}
+  #main .workspace[data-phase=intro] .chapter-mast .chapter-toggle {left:73%;bottom:11%}
+  #main .star-workspace[data-phase=intro] .chapter-mast .section-motto {left:23%}
+  #main .star-workspace[data-phase=intro] .chapter-mast .chapter-toggle {left:23%}
+  #main .star-workspace[data-phase=intro] .scene-star .star-exposure img.paint {object-position:center 48%}
+}

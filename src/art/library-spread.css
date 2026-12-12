@@ -1,0 +1,271 @@
+/* The archive keeps its paired margins. On detail pages the text remains on
+   the reading axis, with a little optical allowance for a single portrait
+   on tighter displays. The allowance reaches zero on wide screens. */
+.workspace:has(.illustrated-library:not([data-painted=none]))>.workspace-body {
+  container-type:inline-size;
+  width:min(calc(100% - clamp(14px,2vw,44px)),2320px);max-width:none;margin-inline:auto;
+}
+.workspace .illustrated-library {
+  --leaf-width:min(59cqw,990px);--optical-shift:0px;--art-floor:86svh;--wing-lip:clamp(7px,1.1vw,18px);
+  --ink-height:min(82svh,850px);--start-wing:1fr;--end-wing:1fr;
+  position:relative;isolation:isolate;display:grid;align-items:start;
+  grid-template-columns:minmax(0,var(--start-wing)) minmax(0,var(--leaf-width)) minmax(0,var(--end-wing));
+  padding:clamp(9px,1.05vw,18px) 0 clamp(16px,1.8vw,32px);
+}
+.workspace .illustrated-library:is([data-view=review],[data-view=hero]) {
+  --ink-height:min(56svh,770px);
+  --wing-lip:clamp(10px,1.35vw,20px);
+}
+.workspace .illustrated-library:is([data-view=review],[data-view=hero])[data-painted=left] {
+  --optical-shift:clamp(0px,calc(151px - 11vw),40px);
+  --start-wing:calc((100% - var(--leaf-width)) / 2 + var(--optical-shift));
+}
+.workspace .illustrated-library:is([data-view=review],[data-view=hero])[data-painted=right] {
+  --end-wing:calc((100% - var(--leaf-width)) / 2 + var(--optical-shift));
+}
+@media(max-width:975px) {
+  .workspace .illustrated-library[data-view=hero][data-painted=left] {
+    --optical-shift:clamp(40px,calc(274px - 24vw),58px);
+  }
+}
+.workspace .illustrated-library[data-view=review],
+.workspace .illustrated-library:has(.lib-single-reading){--leaf-width:clamp(510px,53vw,812px)}
+.workspace .illustrated-library[data-view=hero]:not(:has(.lib-single-reading)){--leaf-width:clamp(555px,56vw,1020px)}
+.workspace .illustrated-library[data-view=heroes] {--leaf-width:clamp(426px,50cqw,820px);--start-wing:1fr;--end-wing:1fr}
+.workspace .illustrated-library[data-painted=none] {width:min(100%,1120px);display:block;margin-inline:auto}
+.workspace .illustrated-library[data-painted=none]:is([data-view=review],:has(.lib-single-reading)){max-width:840px}
+.workspace .illustrated-library[data-painted=none][data-view=reviews]{max-width:990px}
+.workspace .illustrated-library>:is(.lib-review-index,.lib-read-layout,.lib-hero-detail,.lib-hero-pool,.lib-empty){grid-column:2;grid-row:1;position:relative;z-index:1;min-width:0;width:100%}
+/* The viewport holds the scenery, the document holds the text. Use the
+   actual spread width for the margins, including on screens with a gutter.
+   Only the artwork's edge can cross the page binding. */
+.workspace .illustrated-library>.library-margin-art[data-art] {
+  --side-room:calc((100cqw - var(--leaf-width)) / 2);
+  --reach:calc(var(--wing-lip) + var(--optical-shift));
+  --portrait-width:min(calc(var(--side-room) + var(--reach)),calc(var(--ink-height) * var(--image-aspect)));
+  position:fixed;inset:auto;bottom:calc(100svh - var(--art-floor));z-index:2;
+  display:block;pointer-events:none;user-select:none;margin:0;padding:0;border:0;
+  width:var(--portrait-width);max-width:none;height:auto;aspect-ratio:var(--image-aspect);
+  background:none;overflow:visible;
+}
+.workspace .illustrated-library>.library-margin-art.margin-left {right:calc(50% + var(--leaf-width) / 2 - var(--reach))}
+.workspace .illustrated-library>.library-margin-art.margin-right {left:calc(50% + var(--leaf-width) / 2 - var(--reach))}
+.workspace .illustrated-library>.library-margin-art::before {display:none}
+.workspace .illustrated-library>.library-margin-art[data-art]>img.paint {
+  position:absolute;display:block;inset:0;width:100%;max-width:none;height:100%;object-fit:contain;object-position:center;
+  pointer-events:none;user-select:none;
+}
+.workspace .illustrated-library:is([data-view=reviews],[data-view=heroes])>:is(.lib-review-index,.lib-hero-pool) {align-self:center}
+.workspace .lib-arena.illustrated-library>.library-margin-art img{filter:drop-shadow(0 4px 4px #070b1170)}
+.workspace .lib-dream.illustrated-library>.library-margin-art img{filter:drop-shadow(0 1px 1px #9c7b8980) drop-shadow(1px 5px 4px #61425150)}
+.workspace .illustrated-library .lib-review-index {
+  display:block;position:relative;min-height:0;max-width:none;padding:clamp(17px,2vw,36px);
+}
+.workspace .lib-arena.illustrated-library .lib-review-index {
+  background:linear-gradient(115deg,#232c36,#1d232c 70%);border-block:1px solid #72777d;
+  border-top:3px solid #b4b7aa;
+}
+.workspace .lib-dream.illustrated-library .lib-review-index {
+  background:#fff5f3f5;border:1px solid #cb9ba9;border-radius:8px 27px 8px 27px;
+  box-shadow:0 3px 0 #dcafbc;
+}
+.workspace .illustrated-library .lib-review-index>.lib-index-bar {justify-content:center;margin:0 0 12px;gap:8px;border:0;background:none;padding:0}
+.workspace .illustrated-library .lib-review-index .lib-archive {padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+.workspace .lib-arena.illustrated-library .lib-index-bar a[aria-current]{background:#3b4752;box-shadow:inset 0 -2px #b5cbc2;color:#f0f2ec}
+.workspace .lib-arena.illustrated-library .lib-date{color:#bed5d1}
+.workspace .lib-dream.illustrated-library .lib-list-label{color:#77576b}
+.workspace .illustrated-library .lib-article-list{display:block;margin-top:0}
+.workspace .illustrated-library .lib-review-index .lib-article-link {
+  display:grid;grid-template-columns:max-content minmax(0,1fr) auto 15px;grid-template-rows:auto;
+  align-items:center;gap:8px clamp(12px,1.6vw,27px);padding:14px 4px;min-height:78px;border:0;border-bottom:1px solid var(--line);
+}
+.workspace .lib-dream.illustrated-library .lib-review-index .lib-article-link{border-bottom-style:dashed}
+.workspace .illustrated-library .lib-review-index .lib-article-link .lib-date{grid-column:1;grid-row:1;white-space:nowrap;font-size:clamp(13px,1.14vw,18px);font-variant-numeric:tabular-nums}
+.workspace .illustrated-library .lib-review-index .lib-row-copy{grid-column:2;grid-row:1;gap:4px}
+.workspace .illustrated-library .lib-review-index .lib-row-copy strong{font-size:clamp(17px,1.25vw,23px)}
+.workspace .illustrated-library .lib-review-index .lib-relation-count{grid-column:3;grid-row:1}
+.workspace .illustrated-library .lib-review-index .lib-arrow{grid-column:4;grid-row:1}
+.workspace .illustrated-library .lib-review-index .lib-empty{min-height:140px}
+.workspace .illustrated-library .lib-read-layout {display:block;max-width:none}
+.workspace .illustrated-library :is(.lib-single-reading,.lib-reading){margin:0 auto;width:100%;max-width:840px;padding:clamp(22px,3vw,48px)}
+.workspace .lib-arena.illustrated-library :is(.lib-reading,.lib-lane-note) {
+  background:#202832;border:1px solid #414b55;border-top-color:#7a8790;color:#f1f2ed;box-shadow:none;
+}
+.workspace .lib-arena.illustrated-library .lib-related {background:transparent;color:var(--ink);border-color:#4b5663;box-shadow:none}
+.workspace .illustrated-library .lib-reading {
+  display:grid;grid-template-columns:minmax(0,min(100%,43rem));justify-content:center;align-content:start;
+}
+.workspace .illustrated-library .lib-reading>:is(.lib-back,.lib-note-bar,.lib-read-title,.lib-metadata,.lib-prose,.lib-related) {
+  grid-column:1;width:100%;max-width:none;margin-inline:0;
+}
+.workspace .illustrated-library .lib-reading>.lib-back {width:fit-content;justify-self:start}
+.workspace .illustrated-library .lib-hero-head {
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  grid-template-areas:"identity tabs back";align-items:center;gap:8px;margin:0 0 14px;
+  padding:9px clamp(10px,1.1vw,22px);border-bottom:1px solid var(--line);
+}
+.workspace .illustrated-library .lib-hero-head>.lib-hero-identity {grid-area:identity;gap:8px;min-width:0}
+.workspace .illustrated-library .lib-hero-head>.lib-back {grid-area:back;justify-self:end;align-self:center;min-height:26px}
+.workspace .illustrated-library .lib-hero-head>.lib-hero-tabs {grid-area:tabs;justify-self:center;justify-content:center;flex-wrap:nowrap;gap:2px}
+.workspace .illustrated-library .lib-hero-identity>img{width:clamp(34px,3.1vw,49px);height:auto;aspect-ratio:1}
+.workspace .illustrated-library .lib-hero-identity h1{font-size:clamp(18px,1.4vw,25px)}
+.workspace .illustrated-library .lib-hero-head .lib-tab{padding-inline:clamp(8px,1vw,18px)}
+.workspace .lib-dream.illustrated-library .lib-hero-head {background:#fbeaf0ed;border:1px solid #ce9fad;border-radius:13px 4px 13px 4px}
+.workspace .lib-arena.illustrated-library .lib-hero-head {background:#1c2630ed;border-top:2px solid #9baeb0}
+.workspace .illustrated-library .lib-lane-layout{grid-template-columns:minmax(145px, .72fr) minmax(0, 2.3fr)}
+.workspace .illustrated-library:is([data-painted=left],[data-painted=right]) .lib-lane-layout {
+  grid-template-columns:clamp(156px,28%,218px) minmax(0,1fr);
+}
+.workspace .illustrated-library:is([data-painted=left],[data-painted=right]) .lib-lane-index {padding-inline:clamp(10px,1.1vw,17px)}
+.workspace .illustrated-library:is([data-painted=left],[data-painted=right]) .lib-lane-index .lib-section-head {gap:6px}
+.workspace .illustrated-library:is([data-painted=left],[data-painted=right]) .lib-opponent {gap:7px}
+.workspace .illustrated-library:is([data-painted=left],[data-painted=right]) .lib-opponent img {width:30px;height:30px}
+.workspace .illustrated-library .lib-lane-layout>.lib-lane-index{grid-area:1/1}
+.workspace .illustrated-library .lib-lane-layout>.lib-lane-note{grid-area:1/2}
+@media(max-width:1120px){
+
+  .workspace .illustrated-library .lib-hero-head .lib-tab{padding-inline:8px}
+}
+
+
+/* Cold enamel and narrow champagne bevels continue the uniforms and metal
+   in the arena paintings. The cyan edge identifies the current action. */
+.workspace .library-page.lib-arena {
+  --reading-key:#a4eadf;--reading-rule:#697e8d69;
+  --folio-ink:#f0f4f4;--folio-muted:#bac8d0;--folio-brass:#dfc7a2;
+  --folio-panel:linear-gradient(120deg,#203448f7 0%,#172b3cf7 38%,#13232ffb 86%);
+  --ink:var(--folio-ink);--muted:var(--folio-muted);--line:#435663;--accent:var(--reading-key);
+}
+.workspace .library-page.lib-arena.illustrated-library :is(.lib-review-index,.lib-hero-head,.lib-lane-index,.lib-lane-note,.lib-reading,.lib-build) {
+  background:var(--folio-panel);border:1px solid #465b68;border-top-color:#a69b86;
+  border-radius:0;box-shadow:0 8px 24px #03101b24;
+}
+.workspace .library-page.lib-arena.illustrated-library :is(.lib-lane-index,.lib-lane-note) {
+  padding:clamp(17px,1.7vw,32px);
+}
+.workspace .library-page.lib-arena.illustrated-library .lib-section-head {
+  padding-bottom:12px;border-bottom:1px solid var(--reading-rule);margin-bottom:13px;
+}
+.workspace .library-page.lib-arena :is(.lib-section-head h2,.lib-build h3) {color:#eff5f5;font-weight:400}
+.workspace .library-page.lib-arena.illustrated-library .lib-review-index {
+  position:relative;border-top:0;padding:clamp(20px,2.05vw,35px);
+  background:linear-gradient(100deg,#112433f7,#1d3346f8 48%,#142432f7);
+}
+.workspace .library-page.lib-arena.illustrated-library .lib-review-index::before {
+  content:"";position:absolute;top:0;height:3px;inset-inline:0;
+  background:linear-gradient(112deg,var(--folio-brass) 0 12%,transparent 12% calc(12% + 4px),#99abb2 calc(12% + 4px) 18%,transparent 18% calc(18% + 4px),#516573 calc(18% + 4px) 100%);
+}
+.workspace .library-page.lib-arena.illustrated-library .lib-review-index>.lib-index-bar {margin-bottom:17px}
+.workspace .library-page.lib-arena .lib-index-bar .lib-tab {padding-inline:20px;font-weight:600}
+.workspace .library-page.lib-arena .lib-index-bar a[aria-current],
+.workspace .library-page.lib-arena .lib-hero-tabs .lib-tab[aria-current],
+.workspace .library-page.lib-arena .lib-build-roles .lib-tab[aria-current],
+.workspace .library-page.lib-arena .lib-build-configs .lib-tab[aria-current] {
+  background:#a4eadf;color:#112e32;border:0;border-radius:0;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%);box-shadow:none;
+}
+.workspace .library-page.lib-arena .lib-review-index .lib-list-label {border-bottom:1px solid #6d7a7e;color:var(--folio-muted)}
+.workspace .library-page.lib-arena.illustrated-library .lib-article-link.review {
+  grid-template-columns:clamp(59px,5.4vw,85px) minmax(0,1fr) auto 15px;
+  padding:17px 4px;gap:8px clamp(11px,1.25vw,23px);min-height:93px;
+}
+.workspace .library-page.lib-arena.illustrated-library .lib-article-link.review .lib-date {
+  display:grid;gap:5px;align-content:center;border-right:1px solid var(--reading-rule);color:var(--folio-brass);
+}
+.workspace .library-page.lib-arena .lib-archive .lib-date-divider {display:none}
+.workspace .library-page.lib-arena .lib-archive .lib-date-year {font:550 11px/1 var(--body);color:var(--folio-muted)}
+.workspace .library-page.lib-arena .lib-archive .lib-date-day {font:560 clamp(18px,1.55vw,26px)/1.1 'Segoe UI',sans-serif;letter-spacing:-.025em}
+.workspace .library-page.lib-arena .lib-archive .lib-row-copy strong {font:650 clamp(17px,1.3vw,24px)/1.45 var(--body)}
+.workspace .library-page.lib-arena :is(.lib-article-link,.lib-opponent):is(:hover,:focus-visible) {background:linear-gradient(95deg,#86e2d910,transparent)}
+.workspace .library-page.lib-arena .lib-build-sheet .lib-asset-button {background:#10202c;border-color:#566b77}
+.workspace .library-page.lib-arena .lib-build .lib-icon-group h4 {color:var(--folio-brass)}
+.workspace .library-page.lib-arena .lib-prose blockquote {border-color:var(--reading-key);background:#a4eadf0c}
+.workspace .library-page.lib-arena.illustrated-library .lib-reading>.lib-back {margin-inline:0!important;color:var(--reading-key)}
+.workspace .library-page.lib-arena :is(.lib-lane-dl,.lib-attrs) dt {color:var(--folio-brass)}
+.workspace .library-page.lib-arena .lib-hero-identity>img {border:1px solid #8e9c9d}
+.workspace .library-page.lib-arena .lib-hero-tabs {
+  border-inline-start:1px solid var(--reading-rule);border-inline-end:1px solid var(--reading-rule);padding-inline:5px;
+}
+.workspace.arena-heroes .library-page.lib-arena .arena-stage .lib-section-head {
+  padding-bottom:13px;margin-bottom:12px;border-bottom:1px solid #a39b7e92;
+}
+.workspace.arena-heroes .library-page.lib-arena .arena-stage .lib-roster {gap:7px}
+/* The portraits form the image band of the selection card. The name and
+   champion title stay on a solid strip below the artwork at every width. */
+.workspace.arena-heroes .library-page.lib-arena .arena-stage .lib-hero-link:nth-child(n) {
+  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:clamp(64px,5.8vw,94px) auto;
+  position:relative;display:grid;align-items:center;align-content:stretch;gap:0;padding:0;overflow:hidden;
+  min-height:clamp(123px,10vw,163px);border:1px solid #62717c;border-bottom:2px solid #b8a17d;
+  background:linear-gradient(130deg,#31485a,#182a39);color:#eef4f5;
+}
+.workspace.arena-heroes .library-page.lib-arena .arena-stage .lib-hero-link .lib-portrait {
+  grid-area:1/1/2/-1;width:100%;height:100%;min-height:0;clip-path:none;border-radius:0;
+  object-fit:cover;object-position:50% 40%;
+}
+.workspace.arena-heroes .library-page.lib-arena .arena-stage .lib-hero-link::before {
+  content:"";grid-area:1/1/2/-1;position:relative;z-index:1;align-self:stretch;pointer-events:none;
+  background:linear-gradient(0deg,#152b3a60,transparent 48%);box-shadow:inset 0 -1px #e3d4bb55;
+}
+.workspace.arena-heroes .library-page.lib-arena .arena-stage .lib-hero-link .lib-hero-label {
+  display:grid;gap:1px;grid-area:2/1;align-self:center;padding:8px 3px 10px clamp(8px,1vw,15px);
+}
+.workspace.arena-heroes .library-page.lib-arena .arena-stage .lib-hero-link .lib-arrow {
+  grid-area:2/2;align-self:center;color:var(--folio-brass);padding-right:clamp(8px,.8vw,13px);
+}
+
+.workspace.arena-heroes .library-page.lib-arena .arena-stage .lib-hero-link .lib-hero-label strong {font-size:clamp(16px,1.35vw,22px);line-height:1.24}
+.workspace.arena-heroes .library-page.lib-arena .arena-stage .lib-hero-link .lib-hero-label small {font-size:12px;color:#cbd2cf}
+.workspace.arena-heroes .library-page.lib-arena .arena-stage .lib-hero-link:is(:hover,:focus-visible) {
+  background:linear-gradient(130deg,#35596a,#1e363e);border-color:var(--reading-key);
+}
+
+/* Width and alignment are shared. The paper, ink and binding belong to
+   the individual rooms in dream-academy.css and dream-moonlight.css. */
+.workspace .library-page.lib-dream.illustrated-library .lib-reading>.lib-back {margin-inline:0!important;color:var(--reading-key)}
+.workspace .library-page.lib-dream.illustrated-library :is(.lib-lane-index,.lib-lane-note) {
+  padding:clamp(17px,1.65vw,30px);
+}
+.workspace .library-page.lib-dream.illustrated-library .lib-review-index>.lib-index-bar {justify-content:start;margin:0}
+.workspace .library-page.lib-dream.illustrated-library .lib-review-index .lib-article-link {
+  grid-template-columns:53px minmax(0,1fr) auto 16px;gap:9px clamp(10px,1.4vw,23px);
+}
+.workspace .library-page.lib-dream.illustrated-library .lib-archive .lib-date {
+  align-self:center;justify-self:start;display:grid;justify-items:center;gap:4px;
+  padding:7px 1px;border:1px solid var(--line);border-radius:18px 18px 3px 3px;
+}
+.workspace .library-page.lib-dream .lib-archive .lib-date-divider {display:none}
+.workspace .library-page.lib-dream.illustrated-library .lib-archive .lib-row-copy strong {font:630 clamp(18px,1.5vw,24px)/1.4 var(--display)}
+@media(max-width:1050px) {
+  .workspace .library-page:is(.lib-arena,.lib-dream).illustrated-library .lib-article-link.review {
+    grid-template-columns:48px minmax(0,1fr) 16px;grid-template-rows:auto auto;
+    gap:4px 10px;padding-block:12px;
+  }
+  .workspace .library-page:is(.lib-arena,.lib-dream).illustrated-library .lib-article-link.review .lib-date {grid-column:1;grid-row:1/3;width:45px}
+  .workspace .library-page:is(.lib-arena,.lib-dream).illustrated-library .lib-article-link.review .lib-row-copy {grid-column:2;grid-row:1}
+  .workspace .library-page:is(.lib-arena,.lib-dream).illustrated-library .lib-article-link.review .lib-relation-count {grid-column:2;grid-row:2}
+  .workspace .library-page:is(.lib-arena,.lib-dream).illustrated-library .lib-article-link.review .lib-arrow {grid-column:3;grid-row:1/3}
+}
+
+/* The tab changes only the list. Keep the players standing at one height
+   even when the tab has no entries or the records grow past the fold. */
+.workspace.arena-reviews.chapter-view>.workspace-body {transform:none;transition-property:opacity}
+.workspace.arena-reviews .illustrated-library[data-painted=both] {
+  --column-share:0.54;
+  --leaf-width:min(calc(var(--column-share) * 100cqw),990px);
+  --portrait-lip:clamp(21px,2.6vw,46px);
+  --art-floor:86.5svh;
+  --ink-height:min(37.7vw,calc(86.5svh - 73px - clamp(120px,9.2vw,177px)),824px);
+}
+.workspace.arena-reviews .illustrated-library[data-painted=both]>.margin-right {--wing-lip:clamp(4px,.65vw,12px)}
+.workspace.arena-reviews .illustrated-library[data-painted=both]>.margin-left {--wing-lip:calc(.9 * var(--portrait-lip))}
+.workspace.arena-reviews .illustrated-library[data-painted=both]>.lib-review-index {
+  padding-inline:clamp(25px,3.25vw,54px);
+}
+.workspace:is(.arena-review,.arena-reviews) .illustrated-library>.library-margin-art[data-art]::after {
+  content:"";position:absolute;left:7%;right:5%;bottom:-2%;height:5%;pointer-events:none;
+  background:radial-gradient(ellipse closest-side,#04091bee,transparent);z-index:-1;
+}
+@media(max-width:1100px){
+  .workspace.arena-reviews .illustrated-library[data-painted=both]{--column-share:.55;--portrait-lip:2.2vw}
+  .workspace.arena-reviews .illustrated-library[data-painted=both]>.lib-review-index{padding-inline:clamp(21px,2.65vw,30px)}
+}

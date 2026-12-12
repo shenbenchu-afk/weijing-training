@@ -1,0 +1,52 @@
+/* The small launch surface has no remote image or font dependency. */
+#wj-start{
+  --deep:#050b16;--sky:#102c43;--shadow:#24768c;--lit:#80ebda;--shine:#f4fff5;--jewel:#ffd798;
+  --hair:color-mix(in srgb,var(--lit) 33%,transparent);
+  background:radial-gradient(ellipse at 50% 42%, var(--sky),var(--deep) 73%);
+  font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  color:var(--shine);overflow:hidden;isolation:isolate;transition:opacity .38s ease-in-out;
+}
+[data-theme=star] #wj-start{--deep:#0a101f;--sky:#29274b;--shadow:#ab7375;--lit:#f1c587;--shine:#fff6dc;--jewel:#8ceeff}
+[data-theme=dream] #wj-start{--deep:#191733;--sky:#48395e;--shadow:#c57db5;--lit:#ffbcda;--shine:#fffaf1;--jewel:#9df8f8}
+[data-theme=minimal-dark] #wj-start{--deep:#131619;--sky:#1b2326;--shadow:#609190;--lit:#c6dfdd;--jewel:#e0edee}
+[data-theme=minimal-light] #wj-start{--deep:#f3f4ee;--sky:#fff;--shadow:#1c6557;--lit:#468779;--shine:#1a3431;--jewel:#67847d}
+#wj-start::before,#wj-start::after{content:"";position:absolute;z-index:-1;inset:-24%;border-radius:50%;pointer-events:none}
+#wj-start::before{background:repeating-radial-gradient(ellipse at 50% 48%,transparent 0,transparent 9.4%,var(--hair) 9.49%,transparent 9.6%,transparent 17%);transform:scaleY(.7) rotate(-25deg);opacity:.26;mask-image:linear-gradient(90deg,#000,transparent 40% 60%,#000)}
+#wj-start::after{background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--lit) 14%,transparent),transparent 85%);inset:8% 12% 28%;opacity:.65}
+.wj-prelude{width:min(80vw,370px);position:relative;transform:translateY(-1.8svh);transition:opacity .24s ease,transform .45s ease}
+.wj-medal{color:var(--lit);position:relative}
+.wj-medal::before{content:"";position:absolute;height:1px;top:50%;left:50%;width:min(97vw,980px);transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--hair) 38%,transparent 41% 59%,var(--hair) 62%,transparent);z-index:-1}
+#wj-start .wj-medal svg{width:clamp(139px,min(45vw,23svh),219px);overflow:visible}
+.wj-orbit{transform-origin:100px 100px;animation:wj-turn 10s infinite linear}
+.wj-seal{animation:wj-breathe 3.2s infinite ease-in-out;filter:drop-shadow(0 1px 11px var(--hair))}
+.wj-name{font:600 clamp(26px,4.2svh,37px)/1.42 "Songti SC","SimSun",serif;letter-spacing:.23em;padding-left:.23em;margin:clamp(10px,2.7svh,29px) 0 7px}
+.wj-tag{font:500 10px/1.4 Georgia,serif;color:var(--lit);letter-spacing:.32em;padding-left:.32em}
+.wj-track{margin:clamp(30px,6.5svh,66px) auto 20px;position:relative;width:96%;height:2px;background:var(--hair);color:var(--lit)}
+.wj-track i{display:block;width:var(--fraction,0%);height:100%;background:linear-gradient(90deg,var(--shadow),var(--lit),var(--shine));box-shadow:0 0 13px var(--hair);position:relative;transition:width .18s ease-out}
+.wj-track i::after{content:"";position:absolute;width:6px;height:6px;right:-3px;top:-2px;transform:rotate(45deg);background:var(--shine);box-shadow:0 0 12px var(--lit)}
+.wj-status{display:grid;gap:7px;justify-items:center;min-height:58px;align-content:start}
+.wj-status strong{font-size:15px;font-weight:500;letter-spacing:.08em}
+.wj-status span{font-size:13px;color:color-mix(in srgb,var(--shine) 78%,var(--deep));letter-spacing:.02em}
+#wj-again{display:inline-block;margin-top:12px;padding:10px 29px;border:1px solid var(--lit);color:var(--lit);font-size:14px;letter-spacing:.09em;border-radius:3px}
+#wj-again:is(:hover,:focus-visible){background:var(--lit);color:var(--deep)}
+#wj-start[data-mode=error] .wj-orbit{animation-play-state:paused}
+html[data-boot=ready] #wj-start{opacity:0;pointer-events:none}
+html[data-boot=ready] .wj-prelude{opacity:0;transform:translateY(-2.5svh) scale(1.035)}
+html[data-boot=loading] :is(main,header,footer) *{transition-duration:0s!important;animation-delay:0s!important}
+@media(max-height:520px){
+  #wj-start .wj-medal svg{width:min(27svh,115px)}
+  .wj-track{margin:18px auto 10px}.wj-name{margin:7px auto 1px;font-size:23px}.wj-status{min-height:46px;gap:2px}
+}
+@keyframes wj-turn{to{transform:rotate(360deg)}}
+@keyframes wj-breathe{50%{opacity:.8;filter:drop-shadow(0 0 5px var(--hair))}}
+[data-motion=reduced] #wj-start,[data-motion=reduced] #wj-start *{animation:none;transition:none}
+@media(prefers-reduced-motion:reduce){#wj-start,#wj-start *{animation:none;transition:none}}
+
+#wj-home{font-size:14px;padding:11px 17px}
+#wj-start a{text-decoration:none}
+#wj-start a:focus-visible{outline:2px solid var(--lit);outline-offset:2px}
+#wj-start[data-mode=error] .wj-status{min-height:0}
+#wj-start[data-mode=error] .wj-status strong{color:var(--jewel)}
+@media(max-height:385px){
+  #wj-start[data-mode=error] .wj-medal,#wj-start[data-mode=error] .wj-tag{display:none}
+}

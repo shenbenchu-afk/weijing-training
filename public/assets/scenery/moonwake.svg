@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 605" fill="none">
+  <defs>
+    <linearGradient id="light" x1=".05" y1="1" x2=".52" y2=".15">
+      <stop stop-color="#8ea7fd" stop-opacity="0"/><stop offset=".29" stop-color="#78f5ff" stop-opacity=".63"/>
+      <stop offset=".56" stop-color="#dcfaff"/><stop offset=".76" stop-color="#9a96f9" stop-opacity=".67"/><stop offset="1" stop-color="#c8ccff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tide" x1="0" x2="1"><stop stop-color="#c9ffff" stop-opacity="0"/><stop offset=".35" stop-color="#c9ffff"/><stop offset=".75" stop-color="#85c9ff"/><stop offset="1" stop-color="#b8bfff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="star"><stop stop-color="white"/><stop offset=".15" stop-color="#bffff9" stop-opacity=".86"/><stop offset="1" stop-color="#4cbeeb" stop-opacity="0"/></radialGradient>
+    <g id="glint">
+      <circle r="14" fill="url(#star)"/>
+      <path d="M0 -13Q.8 -.6 6 0Q.5 .7 0 13Q-.4 1 -6 0Q-.4 -.6 0 -13Z" fill="#eefffe"/>
+    </g>
+  </defs>
+  <path d="M55 466C-10 416 55 328 121 237S285 69 295 106C326 179 177 386 93 466" stroke="url(#light)"/>
+  <path d="M27 388C110 214 210 78 289 95C246 75 118 193 27 388Z" fill="url(#light)"/>
+  <path d="M108 155C55 195 30 243 31 298C32 350 71 396 146 411C67 402 20 351 20 294C20 244 54 187 108 155Z" fill="url(#light)" opacity=".62"/>
+  <path d="M17 285C18 206 110 132 200 141C255 145 303 188 309 240" stroke="url(#light)" stroke-width="1.5"/>
+  <path d="M44 439C37 343 256 231 320 260C352 275 254 361 157 407" stroke="url(#tide)"/>
+  <path d="M43 322C16 276 33 244 80 200C26 271 47 309 66 335Z" fill="#98e1ff" opacity=".39"/>
+  <path d="M147 511C222 474 315 392 304 351C326 388 259 464 147 511Z" fill="url(#light)"/>
+  <path d="M7 559C84 574 191 541 253 487C196 547 91 575 7 559Z" fill="url(#tide)"/>
+  <path d="M19 535C68 519 164 563 207 562C263 562 309 524 317 494" stroke="url(#tide)" stroke-width="1.6"/>
+  <g fill="#bff9ff"><circle cx="50" cy="457" r="2"/><circle cx="31" cy="407" r="2.5"/><circle cx="295" cy="359" r="2"/><circle cx="266" cy="467" r="2"/><circle cx="17" cy="281" r="2.5"/><circle cx="55" cy="167" r="1.8"/><circle cx="51" cy="496" r="2"/><circle cx="295" cy="202" r="1.5"/><circle cx="284" cy="200" r="2"/></g>
+  <use href="#glint" x="42" y="215"/><use href="#glint" x="284" y="408"/><use href="#glint" x="48" y="377"/><use href="#glint" x="282" y="170"/>
+  <use href="#glint" transform="translate(21 530) scale(.7)"/><use href="#glint" transform="translate(298 461) scale(.7)"/>
+</svg>

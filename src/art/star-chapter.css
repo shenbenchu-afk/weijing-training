@@ -1,0 +1,520 @@
+/* A chapter and its reading view share a single full-bleed image.
+   Detail pages keep their own framing below the navigation. */
+.workspace.star-workspace {
+  --star-nav-height:67px;
+  --star-content-width:min(calc(100% - 2 * clamp(24px,4.1vw,100px)),2350px);
+}
+.workspace.star-workspace > .scene-star {
+  --frame-aspect:calc(1672 / 941);
+  --star-blur:clamp(1.5px,.16vw,3.6px);--star-lit:.91;--star-shade:.27;--star-saturation:1.04;
+  --star-veil:linear-gradient(180deg,#10172e9c,transparent 35%,#10182c75);
+}
+.workspace.star-workspace > .scene-star[data-art=star-training] {--frame-aspect:calc(1671 / 941)}
+/* Through the bronze arch the horizon is pale. Enough edge contrast keeps
+   the distant towers and the figure on the rock legible between the folios. */
+.workspace.star-workspace.chapter-view[data-chapter=training][data-phase=expanded] > .scene-star[data-art=star-training] {
+  --star-blur:clamp(1.8px,.19vw,4.1px);--star-lit:.9;--star-shade:.30;
+  --star-veil:linear-gradient(180deg,#191828aa 0%,transparent 34%,transparent 62%,#151625ad);
+}
+.workspace.star-workspace > .scene-star[data-art=star-matches] {
+  --star-blur:clamp(1.2px,.135vw,2.8px);--star-lit:.97;--star-shade:.21;--star-saturation:1.1;
+  --star-veil:radial-gradient(ellipse at 51% 53%,transparent 24%,#1611299c);
+}
+.workspace.star-workspace > .scene-star[data-art=star-reviews] {
+  --star-blur:clamp(1.5px,.16vw,3.1px);--star-lit:.91;--star-shade:.28;--star-saturation:1.045;
+  --star-veil:linear-gradient(155deg,#0a14297a,transparent 46%,#1016299c);
+}
+.workspace.star-workspace > .scene-star[data-art=star-heroes] {
+  --star-blur:clamp(2.3px,.23vw,4.4px);--star-lit:.85;--star-shade:.37;
+  --star-veil:radial-gradient(ellipse at 51% 53%,transparent 18%,#20172e9c),
+    linear-gradient(180deg,#19152a9c,transparent 36%,#181a2e73);
+}
+.workspace.star-workspace > .scene-star[data-art=star-match] {
+  --frame-aspect:calc(1200 / 509);--star-blur:clamp(1px,.11vw,2px);--star-lit:.97;--star-shade:.23;
+  --star-veil:linear-gradient(100deg,#12202391,transparent 43%,#1521286b);
+}
+.workspace.star-workspace.chapter-view[data-phase=intro] > .scene-star {
+  --star-blur:0px;
+  --star-lit:1;
+  --star-shade:0;
+  --star-saturation:1;
+}
+.workspace.star-workspace .scene-star::before {
+  inset:-22px;background:var(--scene-file) center/cover no-repeat;
+  filter:blur(24px) brightness(.61);
+}
+.workspace.star-workspace .scene-star .star-exposure {
+  inset:auto auto auto 50%;top:calc(50% + var(--star-nav-height) / 2);
+  width:min(100%, calc((100svh - var(--star-nav-height)) * var(--frame-aspect)));
+  height:auto;aspect-ratio:var(--frame-aspect);transform:translate(-50%,-50%);
+  mask-image:none;container-type:normal;
+  filter:blur(var(--star-blur)) brightness(var(--star-lit)) saturate(var(--star-saturation));
+  transition:filter .72s cubic-bezier(.22,.61,.36,1);
+}
+.workspace.star-workspace .star-exposure img.paint {
+  position:absolute;inset:0;width:100%;height:100%;max-width:100%;
+  object-fit:contain;object-position:center;transform:none;mask-image:none;
+}
+.workspace.star-workspace .star-exposure::before,
+.workspace.star-workspace .star-exposure::after {
+  inset:0;width:100%;height:100%;background:var(--scene-file) center / 100% 100% no-repeat;
+  filter:none;
+}
+.workspace.star-workspace .star-exposure::before {
+  mask-image:linear-gradient(90deg,black,#000d 2%,transparent 13%);
+  transform:translateX(-100%) scaleX(-1)
+}
+.workspace.star-workspace .star-exposure::after {
+  mask-image:linear-gradient(270deg,black,#000d 2%,transparent 13%);
+  transform:translateX(100%) scaleX(-1)
+}
+/* Sample a narrow strip from the edge that actually meets the empty margin.
+   The centre painting stays at its native aspect. A slow stretch at the rim
+   carries its colour into the surrounding sky without doubling landmarks. */
+.workspace.star-workspace > .scene-star:not([data-art=star-hero]) {
+  container:star-viewport / size;box-sizing:border-box;padding-top:var(--star-nav-height);
+}
+.workspace.star-workspace .scene-star:not([data-art=star-hero]) .star-exposure {
+  container:star-frame / size;
+  --rim-width:max(1px,calc((100vw - 100cqw) / 2 + 1px));--rim-height:100%;
+  --rim-size:900cqw 100%;--rim-flip:scaleX(-1);
+  --rim-first:0 calc(100% - .5px) auto auto;--rim-last:0 auto auto calc(100% - .5px);
+  --first-edge:left center;--last-edge:right center;--first-angle:90deg;--last-angle:270deg;
+}
+.workspace.star-workspace .scene-star:not([data-art=star-hero]) .star-exposure::before,
+.workspace.star-workspace .scene-star:not([data-art=star-hero]) .star-exposure::after {
+  width:var(--rim-width);height:var(--rim-height);background-size:var(--rim-size);transform:var(--rim-flip);
+}
+.workspace.star-workspace .scene-star:not([data-art=star-hero]) .star-exposure::before {
+  inset:var(--rim-first);background-position:var(--first-edge);
+  mask-image:linear-gradient(var(--first-angle),black 8%,#000c 56%,#0002);
+}
+.workspace.star-workspace .scene-star:not([data-art=star-hero]) .star-exposure::after {
+  inset:var(--rim-last);background-position:var(--last-edge);
+  mask-image:linear-gradient(var(--last-angle),black 8%,#000c 56%,#0002);
+}
+@container star-viewport (aspect-ratio < 1672 / 941) {
+  .workspace.star-workspace .scene-star:not([data-art=star-hero]) .star-exposure {
+    --rim-width:100%;--rim-height:max(1px,calc((100svh - var(--star-nav-height) - 100cqh) / 2 + 1px));
+    --rim-size:100% 900cqh;--rim-flip:scaleY(-1);
+    --rim-first:auto 0 calc(100% - .5px);--rim-last:calc(100% - .5px) 0 auto;
+    --first-edge:center top;--last-edge:center bottom;--first-angle:180deg;--last-angle:0deg;
+  }
+}
+@container star-viewport (aspect-ratio < 1200 / 509) {
+  .workspace.star-workspace .scene-star[data-art=star-match] .star-exposure {
+    --rim-width:100%;--rim-height:max(1px,calc((100svh - var(--star-nav-height) - 100cqh) / 2 + 1px));
+    --rim-size:100% 900cqh;--rim-flip:scaleY(-1);
+    --rim-first:auto 0 calc(100% - .5px);--rim-last:calc(100% - .5px) 0 auto;
+    --first-edge:center top;--last-edge:center bottom;--first-angle:180deg;--last-angle:0deg;
+  }
+}
+.workspace.star-workspace .scene-star::after {
+  inset:0;background:var(--star-veil);
+  opacity:var(--star-shade);transition:opacity .72s ease;
+}
+
+/* No edge samples or blurred reflections in a chapter. A single crop also
+   prevents a jump in the painting as the reader slides into place. */
+.workspace.star-workspace.chapter-view > .scene-star::before,
+.workspace.star-workspace.chapter-view > .scene-star .star-exposure::before,
+.workspace.star-workspace.chapter-view > .scene-star .star-exposure::after {content:none}
+.workspace.star-workspace.chapter-view > .scene-star .star-exposure {
+  inset:var(--star-nav-height) 0 0;transform:none;width:100%;height:auto;
+  aspect-ratio:auto;container:none;
+}
+.workspace.star-workspace.chapter-view .star-exposure img.paint {
+  object-fit:cover;object-position:var(--scene-anchor,50% 50%);
+}
+.workspace.star-workspace.chapter-view[data-chapter=training]{--scene-anchor:32% 72%}
+.workspace.star-workspace.chapter-view[data-chapter=matches]{--scene-anchor:50% 63%}
+.workspace.star-workspace.chapter-view[data-chapter=reviews]{--scene-anchor:52% 48%}
+
+/* Page titles sit in the negative space of the original. The small title in
+   the reading position uses the very same element and never covers a panel. */
+.workspace.star-workspace.chapter-view {
+  --chapter-compact:clamp(174px,22vh,275px);
+  --star-title-x:50%;--star-title-y:50%;--star-title-color:#fff5e4;
+  --pale-letter-shadow:0 2px 5px #100f21c9, 0 2px 20px #070e20c9;
+}
+.workspace.star-workspace.chapter-view[data-phase=intro][data-chapter=training] {
+  --star-title-x:76%;--star-title-y:18%;--star-title-color:#fff1d7;--bearing:-24deg
+}
+.workspace.star-workspace.chapter-view[data-phase=intro][data-chapter=matches] {
+  --star-title-x:60%;--star-title-y:22%;--star-title-color:#f8f2ff;--bearing:-53deg
+}
+.workspace.star-workspace.chapter-view[data-phase=intro][data-chapter=reviews] {
+  --star-title-x:79%;--star-title-y:34%;--star-title-color:#e7fbff;--bearing:-13deg
+}
+.workspace.star-workspace.chapter-view[data-phase=intro][data-chapter=heroes] {
+  --star-title-x:80%;--star-title-y:68%;--star-title-color:#fff5ec;--bearing:21deg;
+  --pale-letter-shadow:0 1px 4px #171229,0 3px 15px #1b143c
+}
+.workspace.star-workspace.chapter-view .chapter-mast {
+  position:relative;isolation:isolate;overflow:hidden;min-height:0;margin:0;
+  background:transparent;border:0;
+}
+.workspace.star-workspace.chapter-view .chapter-mast .section-motto {
+  position:absolute;inset:auto;left:var(--star-title-x);top:var(--star-title-y);
+  width:max-content;max-width:90%;margin:0;padding:0;
+  text-align:center;
+  border:0;background:none;box-shadow:none;
+  transform:translate(-50%,-50%);
+  transition:left .65s ease,top .65s ease,color .5s,text-shadow .5s;
+}
+.workspace.star-workspace.chapter-view[data-phase=intro] .chapter-mast .section-motto {
+  color:var(--star-title-color);text-shadow:var(--pale-letter-shadow);
+}
+.workspace.star-workspace.chapter-view .chapter-mast .section-motto {isolation:isolate}
+.workspace.star-workspace.chapter-view .chapter-mast .section-motto::before {
+  content:"";position:absolute;z-index:-1;inset:-14px clamp(-76px,-3.8vw,-38px);
+  width:auto;height:auto;transform:none;pointer-events:none;
+  background:radial-gradient(ellipse at center,#0b152bd6,transparent 73%);
+  opacity:1;transition:opacity .55s ease .08s;
+}
+.workspace.star-workspace.chapter-view .chapter-mast .section-motto::after {
+  content:"";position:absolute;z-index:-1;inset:auto 11% -14px;
+  width:auto;height:1px;transform:none;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--sky-accent) 45%,#fff3df 50%,var(--sky-accent) 55%,transparent);
+  opacity:.85;transition:opacity .55s ease .08s;
+}
+.workspace.star-workspace.chapter-view[data-phase=intro] .chapter-mast .section-motto::before,
+.workspace.star-workspace.chapter-view[data-phase=intro] .chapter-mast .section-motto::after {transition-delay:0s}
+.workspace.star-workspace.chapter-view[data-phase=intro] .chapter-mast .section-motto::before {opacity:0}
+.workspace.star-workspace.chapter-view[data-phase=intro] .chapter-mast .section-motto::after {
+  inset:42% calc(100% + clamp(8px,1.15vw,24px)) auto auto;
+  width:clamp(29px,5.8vw,114px);height:8px;opacity:.88;
+  transform-origin:100% 50%;transform:rotate(var(--bearing));
+  background:radial-gradient(circle,#f6f1ff 1px,var(--sky-accent) 1.5px,transparent 2.7px) left center/7px 7px no-repeat,
+    linear-gradient(90deg,var(--sky-accent),color-mix(in srgb,var(--sky-accent) 72%,transparent) 45%,transparent) center/96% 1px no-repeat;
+}
+.workspace.star-workspace.chapter-view .chapter-mast :is(.motto-cn,.motto-en) {
+  transition:font-size .65s ease,letter-spacing .65s ease,margin .65s ease,color .5s;
+}
+.workspace.star-workspace.chapter-view[data-phase=intro] .chapter-mast .motto-cn {
+  color:inherit;font-size:clamp(45px,4.75vw,92px);letter-spacing:.065em;
+}
+.workspace.star-workspace.chapter-view[data-phase=intro] .chapter-mast .motto-en {
+  color:inherit;font-size:clamp(13px,1.12vw,21px);margin-top:clamp(8px,.85vw,15px);
+}
+.workspace.star-workspace.chapter-view .chapter-mast :is(.page-crumb,.mast-account) {
+  left:max(clamp(24px,4.1vw,100px),calc((100% - 2350px) / 2));
+}
+.workspace.star-workspace.chapter-view[data-phase=intro] .chapter-mast .page-crumb {
+  padding:4px 10px;border-radius:2px;background:#10182980;color:#f3efe7;
+}
+
+/* Once the chapter opens, both sides of the viewport belong to its records.
+   Articles retain a comfortable line length inside the broader work area. */
+.workspace.star-workspace > .workspace-body,
+.workspace.star-workspace.workspace-training > .workspace-body {
+  width:var(--star-content-width);max-width:none;margin-inline:auto;
+}
+.workspace.star-workspace:not(.chapter-view) .detail-mast {
+  min-height:clamp(108px,14vh,178px);margin-bottom:clamp(14px,1.5vw,24px);
+}
+.workspace.star-workspace .pf-root {
+  --pf-gap:clamp(14px,1.28vw,28px);--pf-pad:clamp(16px,1.6vw,35px);
+}
+.workspace.star-workspace .pf-root .pf-panel,
+.workspace.star-workspace .lib-panel {
+  background:var(--sky-plane);box-shadow:0 5px 24px #050b171c;
+}
+/* The navigator and the short indexes admit reflected light. Long-form text
+   has a denser paper colour, even where the jewel catches the brightest light. */
+.workspace.star-workspace > .workspace-body .library-page.lib-star :is(.lib-archive,.lib-hero-pool) {
+  background:var(--sky-plane);
+}
+.workspace.star-workspace.workspace-training .dt-work[data-skin=star] .dt-cover {
+  background:radial-gradient(ellipse at 91% 1%,#d4ab8b22,transparent 48%),
+    linear-gradient(104deg,#202332e8,#2b293bdf 48%,#3b3447c8);
+}
+.workspace.star-workspace.workspace-training .dt-work[data-skin=star] :is(.dt-folio,.dt-account) {
+  background:linear-gradient(110deg,#282638f0,#1d2232e8 55%,#252535db);
+}
+.workspace.star-workspace .pf-root[data-skin=star] .pf-training-layout {
+  grid-template-areas:"radar overview" "radar trend" "detail snap";
+  grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+}
+.workspace.star-workspace .pf-root[data-skin=star] .pf-record-layout {
+  grid-template-columns:minmax(0,2.8fr) minmax(277px,1fr);
+  grid-template-areas:"history cycle";
+}
+.workspace.star-workspace .pf-root[data-skin=star] .pf-cycle-slots {grid-template-columns:1fr}
+.workspace.star-workspace .pf-root[data-skin=star] .pf-cycle-link {
+  flex-wrap:nowrap;border-radius:0;padding:9px 13px;
+}
+.workspace.star-workspace .lib-star .lib-review-index {
+  grid-template-columns:minmax(230px,.7fr) minmax(0,2.85fr);align-items:start;
+}
+.workspace.star-workspace .lib-star .lib-index-bar {
+  display:grid;padding:clamp(16px,1.45vw,31px);gap:18px;border-top:2px solid var(--sky-accent);
+}
+.workspace.star-workspace .lib-star .lib-index-bar .lib-tabs {display:grid;gap:4px}
+.workspace.star-workspace .lib-star .lib-index-bar .lib-search {width:100%}
+.workspace.star-workspace .lib-star .lib-read-layout {
+  display:block;max-width:840px;margin-inline:auto;
+}
+.workspace.star-workspace .lib-star .lib-roster {grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(18px,2vw,48px)}
+.workspace.star-workspace .lib-star .lib-hero-link {min-height:clamp(85px,7vw,128px)}
+.workspace.star-workspace .lib-star .lib-build {
+  grid-template-columns:minmax(0,1fr);
+}
+.workspace.star-workspace .lib-star .lib-single-reading {max-width:840px;margin-inline:auto}
+@media(min-width:1580px) {
+  .workspace.star-workspace .pf-root[data-skin=star] .pf-training-layout {
+    grid-template-areas:"radar overview overview" "radar trend snap" "detail detail detail";
+    grid-template-columns:minmax(0,1.04fr) minmax(0,1fr) minmax(0,.86fr);
+  }
+  .workspace.star-workspace .pf-root .pf-radar {width:100%;max-height:380px;max-width:570px}
+  .workspace.star-workspace .lib-star .lib-portrait {width:60px;height:60px}
+}
+@media(max-width:1150px) {
+  .workspace.star-workspace .pf-root[data-skin=star] .pf-record-layout {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"cycle" "history";
+  }
+  .workspace.star-workspace .pf-root[data-skin=star] .pf-cycle-slots {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .workspace.star-workspace .lib-star .lib-roster {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workspace.star-workspace .lib-star .lib-review-index {grid-template-columns:minmax(195px,.7fr) minmax(0,2fr)}
+}
+@media(max-aspect-ratio:8/5) {
+  .workspace.star-workspace .star-exposure::before {transform:translateY(-100%) scaleY(-1);mask-image:linear-gradient(180deg,black,#000d 2%,transparent 22%)}
+  .workspace.star-workspace .star-exposure::after {transform:translateY(100%) scaleY(-1);mask-image:linear-gradient(0deg,black,#000d 2%,transparent 22%)}
+}
+
+/* Hero dossiers use the daylight orb at its original exposure. Keep the
+   whole painting below the navigation and extend its exact edge pixels into
+   the unused space. The available canvas decides which pair of edges meets. */
+.workspace.star-workspace > .scene-star[data-art=star-hero] {
+  --frame-aspect:calc(1671 / 941);
+  --star-shade:0;
+  inset:var(--star-nav-height) 0 0;
+  container:hero-orb / size;
+}
+.workspace.star-workspace > .scene-star[data-art=star-hero]::before,
+.workspace.star-workspace > .scene-star[data-art=star-hero]::after {
+  content:none;
+  filter:none;
+}
+.workspace.star-workspace .scene-star[data-art=star-hero] .star-exposure {
+  top:50%;
+  filter:none;
+}
+.workspace.star-workspace .scene-star[data-art=star-hero] .star-exposure::before,
+.workspace.star-workspace .scene-star[data-art=star-hero] .star-exposure::after {
+  mask-image:none;
+}
+.workspace.star-workspace .scene-star[data-art=star-hero] .star-exposure::before {
+  transform:translateX(calc(-100% + 1px)) scaleX(-1);
+}
+.workspace.star-workspace .scene-star[data-art=star-hero] .star-exposure::after {
+  transform:translateX(calc(100% - 1px)) scaleX(-1);
+}
+@container hero-orb (aspect-ratio < 1671 / 941) {
+  .workspace.star-workspace .scene-star[data-art=star-hero] .star-exposure::before {
+    transform:translateY(calc(-100% + 1px)) scaleY(-1);
+  }
+  .workspace.star-workspace .scene-star[data-art=star-hero] .star-exposure::after {
+    transform:translateY(calc(100% - 1px)) scaleY(-1);
+  }
+}
+.workspace.star-workspace:has(> .scene-star[data-art=star-hero]) .page-crumb {
+  color:#edf0f8;
+  background:#1e2034e8;
+  box-shadow:0 0 0 3px #1e2034e8;
+}
+.workspace.star-workspace:has(> .scene-star[data-art=star-hero]) .lib-hero-detail > .lib-empty {
+  background:var(--sky-plane);
+  border:1px solid var(--sky-line);
+}
+@media(prefers-reduced-motion:reduce) {
+  .workspace.star-workspace .scene-star :is(.star-exposure,.paint),
+  .workspace.star-workspace .scene-star::after,.workspace.star-workspace.chapter-view .chapter-mast .section-motto {transition:none}
+}
+html[data-motion=reduced] .workspace.star-workspace .scene-star :is(.star-exposure,.paint),
+html[data-motion=reduced] .workspace.star-workspace .scene-star::after,
+html[data-motion=reduced] .workspace.star-workspace.chapter-view .chapter-mast .section-motto {transition:none}
+
+
+/* Brass fittings are attached to the reading instruments. Pigment in the
+   open field still comes from the assigned illustration on each page. */
+.workspace.star-workspace {
+  --cast-brass:#ba9867;--brass-light:#ebcc95;--brass-shadow:#66513e;
+  --enamel-light:#32494b;--enamel-dark:#1b2c35;--crystal:#9fded9;
+  --brass-joint:url('./star-brass-joint.svg');
+}
+.workspace.star-workspace .section-motto {
+  text-shadow:0 1px 1px #2d1b27,0 3px 7px #211b29,0 1px 14px #192331;
+}
+.workspace.star-workspace.chapter-view[data-phase=expanded] .chapter-mast .section-motto::after {
+  height:6px;inset:auto 14% -14px;opacity:.88;
+  background:var(--brass-joint) right center/49px 5.5px no-repeat,
+    linear-gradient(90deg,transparent,#987e5e 25%,#c7a576 68%,transparent) left 38%/100% 1px no-repeat;
+}
+.workspace.star-workspace.chapter-view[data-phase=intro] .chapter-mast .section-motto::after {
+  background:var(--brass-joint) left center/contain no-repeat;
+}
+.workspace.star-workspace:not(.chapter-view) .section-motto::before,
+.workspace.star-workspace:not(.chapter-view) .section-motto::after {
+  height:6px;background:var(--brass-joint) center/100% 100% no-repeat;
+}
+.workspace.star-workspace.chapter-view[data-phase=expanded] .chapter-mast .chapter-toggle {
+  --chapter-edge:var(--brass-light);border:1px solid #b89b72;border-radius:2px 8px 2px 5px;
+  color:#fff1db;background:linear-gradient(112deg,#263d40,#1a2d35 61%,#29363b);
+  box-shadow:inset 1px 1px #ecce962e,inset 0 -2px #101e27,2px 2px #473b32,0 4px 9px #10142040;
+}
+.workspace.star-workspace.chapter-view[data-phase=expanded] .chapter-mast .chapter-toggle::after {
+  content:"";position:absolute;inset:auto 2px 1px auto;width:16px;height:3px;pointer-events:none;
+  background:linear-gradient(122deg,transparent 15%,#9f8763 16% 35%,transparent 36% 43%,#bfac87 44%);
+}
+.workspace.star-workspace.chapter-view[data-phase=expanded] .chapter-mast .chapter-toggle:is(:hover,:focus-visible) {
+  background:linear-gradient(112deg,#355358,#263d44 66%,#34444a);border-color:#f3d397;
+}
+.workspace.star-workspace.chapter-view[data-phase=expanded] .chapter-mast .chapter-toggle:active {
+  box-shadow:inset 0 2px 4px #0f2029,0 1px #a89070;
+}
+.workspace.star-workspace[data-phase=expanded] .chapter-arrows i:first-child {
+  top:-1px;left:5px;width:7px;height:7px;border:1px solid #cab083;
+  background:linear-gradient(130deg,#d3eee2,#68a4aa 46%,#315866 48%,#4d777a);
+}
+.workspace.star-workspace[data-phase=expanded] .chapter-arrows i+i {top:4px;opacity:1;border-color:#e0c593}
+.workspace.star-workspace > .workspace-body :is(a,button,select,summary,input):focus-visible,
+.workspace.star-workspace.chapter-view[data-phase=expanded] .chapter-mast .chapter-toggle:focus-visible {
+  outline:2px solid #f2d59e;outline-offset:2px;box-shadow:0 0 0 2px #253439;
+}
+.workspace.star-workspace :is(.library-page,.pf-root) :is(a,button,summary):not(:disabled):active {
+  text-decoration-color:var(--cast-brass);
+}
+.workspace.star-workspace .pf-root select,
+.workspace.star-workspace.workspace-training .dt-work[data-skin=star] .pf-choice select {
+  appearance:none;padding-inline-end:23px;border-bottom-color:#a28b6a;color:#eee7d5;
+  background:
+    linear-gradient(45deg,transparent 43%,#cfb486 45% 68%,transparent 71%) right 11px center/6px 6px no-repeat,
+    linear-gradient(-45deg,transparent 43%,#cfb486 45% 68%,transparent 71%) right 7px center/6px 6px no-repeat,
+    linear-gradient(95deg,#223039,#202931);
+}
+.workspace.star-workspace .library-page .lib-arrow {
+  display:inline-grid;place-items:center;width:16px;height:18px;font-size:0;
+}
+.workspace.star-workspace .library-page .lib-arrow::after {
+  content:"";width:15px;height:9px;
+  background:linear-gradient(135deg,#e6cc9a 0 40%,#ad916c 42% 72%,#c4d9cc 74%);
+  clip-path:polygon(0 44%,56% 44%,56% 8%,82% 14%,100% 47%,75% 95%,62% 90%,79% 58%,0 58%);
+}
+.workspace.star-workspace .library-page .lib-hero-link:is(:hover,:focus-visible) .lib-arrow::after,
+.workspace.star-workspace .library-page .lib-article-link:is(:hover,:focus-visible) .lib-arrow::after {
+  background:var(--brass-light);
+}
+.workspace.star-workspace > .workspace-body .library-page.lib-star :is(.lib-archive,.lib-hero-pool,.lib-lane-note,.lib-build),
+.workspace.star-workspace > .workspace-body .pf-root[data-skin=star] :is(.pf-history,.pf-cycle,.pf-match-head,.pf-scoreboard) {
+  border-top-color:color-mix(in srgb,var(--cast-brass) 74%,var(--sky-line));
+  background:var(--brass-joint) right top/clamp(48px,4.7vw,84px) 8px no-repeat,var(--sky-plane);
+}
+
+/* Both layers use the same 250 x 128 dial coordinates. The centre of
+   the original Arcane crystal is set at the hub, (188, 61). */
+.workspace.star-workspace.workspace-training .dt-work[data-skin=star] .dt-cover::before,
+.workspace.star-workspace.workspace-training .dt-work[data-skin=star] .dt-cover::after {
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:2% 0 2% auto;width:auto;height:96%;aspect-ratio:250/128;opacity:1;
+  border:0;background:url('./star-escapement.svg') center / contain no-repeat;
+  mask-image:linear-gradient(90deg,transparent 22%,black 53%);
+}
+.workspace.star-workspace.workspace-training .dt-work[data-skin=star] .dt-cover::after {
+  background:url('/public/assets/relics/hexcrystal.webp') 84.8% 45% / 28% auto no-repeat;
+  border-radius:inherit;clip-path:circle(15.8% at 75.2% 47.66%);
+}
+.workspace.star-workspace.workspace-training .dt-work[data-skin=star] :is(.dt-cover,.dt-account,.dt-folio) {
+  border-radius:2px 12px 2px 3px;border-top-color:#b39471;
+}
+.workspace.star-workspace.workspace-training .dt-work[data-skin=star] .dt-folio::before {
+  inset:0 0 auto auto;width:clamp(54px,6vw,95px);height:9px;
+  background:var(--brass-joint) right top/100% 100% no-repeat;
+}
+.workspace.star-workspace.workspace-training .dt-work[data-skin=star] .dt-toolbar {
+  background:linear-gradient(105deg,#283c40ed,#253038ed 64%,#393637ed);border-bottom-color:#776a57;
+}
+.workspace.star-workspace .dt-work .dt-grid-wash {fill:#263c42}
+.workspace.star-workspace .dt-work .dt-rings {stroke:#82908b;stroke-opacity:.47}
+.workspace.star-workspace .dt-work .dt-rim {stroke:#bf9f74;stroke-opacity:.86}
+.workspace.star-workspace .dt-work .dt-spoke {stroke:#948575;stroke-opacity:.55}
+@media(forced-colors:active){
+  .workspace.star-workspace .pf-root select,.workspace.star-workspace.workspace-training .dt-work[data-skin=star] .pf-choice select {appearance:auto}
+  .workspace.star-workspace .library-page .lib-arrow::after {background:LinkText;forced-color-adjust:none}
+}
+
+/* The academy window belongs to the book. Independent, natural-ratio
+   paintings of the jambs stay in its inner margins at any reading width. */
+.workspace.star-workspace .lib-star :is(.lib-read-layout,.lib-single-reading,.lib-hero-detail:has(.lib-single-reading)) {
+  max-width:958px;margin-inline:auto;
+}
+.workspace.star-workspace > .workspace-body .library-page.lib-star .lib-reading {
+  --loggia-height:clamp(226px,18vw,286px);
+  position:relative;isolation:isolate;
+  padding-inline:calc(var(--loggia-height) * .238 + 19px);
+  border:1px solid #9a815d;border-radius:3px 3px 12px 12px;
+  background:
+    radial-gradient(ellipse 68% 235px at 75% 0,#50888938,transparent),
+    radial-gradient(ellipse 36% 200px at 18% 0,#b17c4830,transparent),
+    linear-gradient(90deg,#08121855,transparent 8% 92%,#08121855),
+    linear-gradient(110deg,color-mix(in srgb,var(--sky-paper) 98%,#12181f),var(--sky-paper));
+  box-shadow:inset 0 0 0 4px #0818248c,inset 0 0 0 5px #ddc47740,0 10px 36px #060d194d;
+}
+.lib-star .lib-reading::before,.lib-star .lib-reading::after {
+  content:"";position:absolute;top:0;z-index:-1;pointer-events:none;
+  height:var(--loggia-height);width:calc(var(--loggia-height) * .44);
+  --architecture:image-set(url('/public/assets/scenery/star-piltover-960.webp') 1x,url('/public/assets/scenery/star-piltover.webp') 2x);
+  mask-image:linear-gradient(180deg,black 48%,transparent 81%);
+}
+.lib-star .lib-reading::before {
+  left:0;
+  background:radial-gradient(ellipse 52px 45px at calc(.208 * var(--loggia-height)) 36%,#4bf8fe4a,transparent),
+    var(--architecture) left top / auto 100% no-repeat;
+}
+.lib-star .lib-reading::after {
+  right:0;
+  background:radial-gradient(ellipse 44px 44px at right calc(.2 * var(--loggia-height)) top 47%,#4bf8fe42,transparent),
+    var(--architecture) right top / auto 100% no-repeat;
+}
+.workspace.star-workspace .lib-star .lib-reading>.lib-metadata {
+  border-image:linear-gradient(90deg,#b29a75,#73604b 50%,transparent 95%) 1;
+  background:var(--brass-joint) right bottom/78px auto no-repeat;
+}
+.workspace.star-workspace .lib-star .lib-prose blockquote {
+  color:#f5ecdc;border-inline-start:2px solid #c89c69;
+  background:linear-gradient(108deg,#dda5621c,#b4dbd40d);
+}
+/* The left index has its own little view over the rooftops. */
+.workspace.star-workspace .lib-star .lib-review-index>.lib-index-bar {
+  background:
+    linear-gradient(180deg,#0e1d2bd4 0%,#1127399c 53%,transparent 88%),
+    url('/public/assets/scenery/star-piltover-960.webp') center bottom/100% auto no-repeat,
+    radial-gradient(ellipse at 40% 100%,#598488,#152b3a 76%);
+  padding:16px 18px clamp(26px,2.2vw,42px);border-color:#a28d67;
+}
+.workspace.star-workspace .lib-star .lib-index-bar .lib-tabs {
+  gap:6px;background:none;
+}
+.workspace.star-workspace .library-page.lib-star .lib-index-bar .lib-tab {
+  --badge:url('/public/assets/relics/essence.webp');
+  gap:11px;min-height:49px;padding:5px 12px;color:#f0e6d3;
+  background:#142730db;border:1px solid #907a595c;border-radius:2px;
+}
+.workspace.star-workspace .library-page.lib-star .lib-index-bar .lib-tab:last-child {
+  --badge:url('/public/assets/relics/misfit-toy.webp');
+}
+.workspace.star-workspace .library-page.lib-star .lib-index-bar .lib-tab::before {
+  content:"";position:static;display:block;transform:none;border-radius:50%;border:1px solid #b79c72;
+  width:32px;height:32px;background:var(--badge) center / cover;box-shadow:0 0 0 2px #0d1c25;
+}
+.workspace.star-workspace .library-page.lib-star .lib-index-bar .lib-tab:is(:hover,:focus-visible,[aria-current]) {
+  background:linear-gradient(90deg,#274c54,#273741f7);color:#ffe6ba;border-color:#cfb683;
+}
+.workspace.star-workspace .library-page.lib-star .lib-lane-note>.lib-section-head h2 {
+  display:flex;align-items:center;gap:12px;
+}
+.workspace.star-workspace .library-page.lib-star .lib-lane-note>.lib-section-head h2::before {
+  content:"";display:inline-block;width:34px;height:34px;border-radius:50%;border:1px solid #cfb683;
+  background:url('/public/assets/relics/special-delivery.webp') center/cover;
+}

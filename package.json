@@ -1,0 +1,21 @@
+{
+  "name": "weijing-training-site",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "未境之事 · 国服单双排训练档案 · PC、手机与 Cloudflare Worker",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "build": "node scripts/build-site.mjs",
+    "test": "node --test \"tests/*.test.*\"",
+    "test:browser": "node tests/browser/integration.mjs",
+    "test:all": "node tests/browser/suite.mjs"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "devDependencies": {
+    "playwright": "1.62.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

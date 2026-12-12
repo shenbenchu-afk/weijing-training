@@ -1,0 +1,124 @@
+/* The academy above the woods at blue hour. Ink and controls use the same dim
+   palette on the reading surface, in the header and in the top layer. */
+html[data-theme=dream]:has(body[data-route=hero]) {background:#131c40}
+[data-theme=dream] body[data-route=hero] {
+  --asset-paper:#292748;--asset-ink:#fff1fa;--asset-muted:#ddd8f1;
+  --asset-accent:#ffdfb0;--asset-edge:#90739e;--asset-radius:17px;
+}
+[data-theme=dream] body[data-route=hero] :is(#header,#footer) {
+  --ink:#fdf0fd;--muted:#e5dbf6;--accent:#ffdda6;--accent-ink:#312246;--line:#79688d;
+  --mark-color:#ffe2bc;--mark-glint:#ec95c4;--surface:#242549;
+  background:linear-gradient(109deg,#191d41,#313360 47%,#2a204a);
+  color:var(--ink);border-color:#c19aae80;
+}
+[data-theme=dream] body[data-route=hero] :is(.nav-link[aria-current],.footer-word) {color:#ffdda3}
+[data-theme=dream] body[data-route=hero] .nav-link[aria-current]::after {
+  background:radial-gradient(circle,#ffe8b0 0 2px,transparent 3px),
+    linear-gradient(90deg,transparent,#f7bcac 38%,transparent 39% 61%,#f7bcac 62%,transparent) center/100% 1px no-repeat;
+  filter:drop-shadow(0 0 5px #eb9bb4a3);
+}
+[data-theme=dream] body[data-route=hero] :is(.theme-trigger,.header-popover,#notice,.shell-tools [data-hint]::after) {
+  color:#ffeacc;background:#29244a;border-color:#a78aa6;box-shadow:inset 0 0 0 3px #211f41,0 8px 18px #0a103a3d;
+}
+[data-theme=dream] body[data-route=hero] .header-popover .theme-option[aria-pressed=true] {
+  background:#58436d;color:#ffe3c5;
+}
+[data-theme=dream] body[data-route=hero] :is(.lib-asset-preview,.lib-dream .lib-dialog) {
+  border-color:#c8a2ba;box-shadow:0 12px 44px #070e35a3,inset 0 0 0 4px #3c3869;
+}
+[data-theme=dream] body[data-route=hero] .lib-dream .lib-dialog::backdrop {background:#100e37ae;backdrop-filter:blur(4px)}
+.dream-interior.workspace-heroes.workspace.dream-route-hero {
+  --ink:#fbf3ff;--muted:#d1cde9;--accent:#ffdda8;--raspberry:#ffddb7;
+  --line:#a2a3ce5e;--gold:#f5cd8b;--surface:#24234a;
+  --night-rim:#e1b4bfab;--night-shadow:inset 0 1px 0 #fff2fb1a,0 9px 24px #0a124e42;
+  background:#101d43;overflow:clip;
+}
+.workspace-heroes.dream-route-hero.dream-interior::before {
+  background:linear-gradient(180deg,#1215392e,transparent 33%,#11174233 73%,#16133d50);
+}
+.workspace-heroes.dream-route-hero.dream-interior .dream-garden-backdrop {
+  display:block;position:fixed;inset:0;height:100svh;width:100%;margin:0;
+  object-position:83% 70%;
+}
+.workspace-heroes.dream-route-hero.dream-interior .section-mast {
+  color:#fff4e1;background:radial-gradient(ellipse 25% 73% at 50% 45%,#25225c9e,transparent);
+}
+.workspace-heroes.dream-route-hero.dream-interior .motto-cn {color:#fff6ea;text-shadow:0 2px 5px #0d163f,0 0 19px #fba3de77}
+.workspace-heroes.dream-route-hero.dream-interior .motto-en {color:#ffdeb4;text-shadow:0 1px 4px #142153}
+.workspace-heroes.dream-route-hero.dream-interior .section-motto::before,
+.workspace-heroes.dream-route-hero.dream-interior .section-motto::after {background:#ffda9c}
+.workspace-heroes.dream-route-hero.dream-interior :is(.page-crumb,.mast-account) {
+  background:linear-gradient(127deg,#1f2048de,#252451ce);color:#f9f2ff;
+  border-radius:15px;border:1px solid #dfb49988;box-shadow:0 2px 10px #15154128;
+}
+.workspace-heroes.dream-route-hero.dream-interior .page-crumb :is(a,span,b,strong) {color:inherit}
+.workspace-heroes.dream-route-hero .library-page.lib-dream.illustrated-library {
+  --reading-key:#ffdead;--reading-rule:#b8b0d861;--folio-brass:#ffd99e;
+  --folio-paper:linear-gradient(128deg,#222959de,#362a58da 66%,#342348df);
+  --library-gap:clamp(13px,1.3vw,22px);
+}
+.dream-interior.workspace-heroes.dream-route-hero .lib-dream.illustrated-library .library-margin-art img {
+  filter:drop-shadow(1px 0 1px #fff6fb40) drop-shadow(0 6px 8px #0c0c3c52) drop-shadow(0 -1px 16px #f698fb24);
+}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream.illustrated-library :is(.lib-panel,.lib-hero-head) {
+  background:var(--folio-paper);color:var(--ink);border:1px solid var(--night-rim);
+  border-radius:22px;box-shadow:var(--night-shadow);backdrop-filter:blur(12px);
+}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream.illustrated-library .lib-hero-head {
+  position:relative;
+  border-color:#efc6b4ad;border-radius:36px;
+  background:linear-gradient(108deg,#2b2b56ef,#363463df 57%,#372951f0);
+  padding:9px clamp(12px,1.35vw,22px);
+}
+.workspace-heroes.dream-route-hero.dream-interior .lib-hero-identity img {
+  border:1px solid #ffdeb5;box-shadow:0 0 0 3px #fbbe941f;
+}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream .lib-tab[aria-current] {
+  color:#3c2549;border-color:#ffe8c9;
+  background:linear-gradient(116deg,#ffdfb8,#ffc7d7 75%,#f6bedd);
+  box-shadow:inset 0 -2px 0 #efabc736,0 1px 12px #eeacb71f;
+}
+.workspace-heroes.dream-route-hero .lib-dream .lib-tab:not([aria-current]):hover {background:#d6beee24}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream :is(.lib-section-head h2,.lib-build h3,.lib-read-title,.lib-prose h2,.lib-prose h3) {
+  color:#ffe5bf;
+}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream .lib-section-head {border-color:var(--reading-rule)}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream .lib-prose blockquote {
+  background:linear-gradient(120deg,#a893ec2e,#fb9abb14);color:#f5deef;border-color:#e9a6c5;border-radius:0 14px 14px 0;
+}
+.workspace-heroes.dream-route-hero .lib-dream .lib-prose li::marker {color:#ffd19f}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream :is(.lib-article-link,.lib-opponent):is(:hover,:focus-visible) {
+  background:linear-gradient(90deg,#ecbdf112,transparent);
+}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream :is(.lib-zoom,.lib-asset-button) {
+  background:#10163073;border:1px solid #aaa5dc80;border-radius:8px;
+}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream :is(.lib-zoom,.lib-asset-button):is(:hover,:focus-visible) {
+  background:#514379;border-color:#ffddaf;
+}
+.workspace-heroes.dream-route-hero .lib-dream :is(.lib-icon-group h4,.lib-lane-dl dt,.lib-back) {color:#ffddbf}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream.illustrated-library :is(.lib-single-reading,.lib-build) {
+  position:relative;border-radius:21px 28px;
+  box-shadow:inset 0 0 0 5px #2420453d,inset 0 0 0 6px #ffd3ef30,0 13px 34px #0a0b3747;
+}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream .lib-hero-head:has(+ :is(.lib-single-reading,.lib-build)) {
+  margin-bottom:22px;
+}
+.workspace-heroes.dream-route-hero.dream-interior .lib-dream :is(.lib-single-reading,.lib-build)::before {
+  content:"";position:absolute;top:3px;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+  width:clamp(150px,29%,225px);aspect-ratio:300/44;
+  background:url('/public/assets/scenery/dream-starlace.svg') center/contain no-repeat;
+  filter:drop-shadow(0 2px 4px #3b143e9c);
+}
+.workspace-heroes.dream-route-hero .lib-note-label::before {
+  content:"";display:inline-block;margin-right:9px;width:9px;height:9px;
+  background:#ffd296;transform:rotate(45deg);box-shadow:0 0 7px #ff92c7ab;vertical-align:1px;
+}
+.workspace-heroes.dream-route-hero .lib-dream .lib-build .lib-rune-groups {border-color:var(--line)}
+.workspace-heroes.dream-route-hero .lib-dream .lib-build .lib-priority-step .lib-asset-button {border:0;background:none}
+@media(max-aspect-ratio:8/5){
+  .workspace-heroes.dream-route-hero.dream-interior .dream-garden-backdrop {object-position:88% center}
+}
+@media(max-width:1080px){
+  .workspace-heroes.dream-route-hero.dream-interior .lib-dream.illustrated-library .lib-hero-head {padding-inline:10px}
+}

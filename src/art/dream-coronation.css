@@ -1,0 +1,94 @@
+/* The rose and the crescent belong to a single painted hall. The frames
+   are centred above the two queens and the royal seal sits above the notes. */
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] {
+  --floor:90svh;
+  background:linear-gradient(100deg,#200e20,#1e1428 40%,#161330) fixed;
+  --line:#d3a9bf59;--muted:#e5d4de;--ink:#fff5f2;
+}
+[data-theme=dream] body:has(.dream-route-hero[data-backdrop=dream-coronation]) :is(#header,#footer) {
+  --surface:#2c1d38;--line:#8f6575;--mark-color:#ffd7a3;--mark-glint:#ed92b3;
+  background:linear-gradient(107deg,#45172c,#221931 46%,#302051);border-color:#be936b;
+}
+.workspace.dream-route-hero[data-backdrop=dream-coronation] .section-mast {
+  background:radial-gradient(ellipse 28% 56% at 50% 44%,#19152efe 10%,#19152e99 52%,transparent);
+}
+.workspace.dream-route-hero[data-backdrop=dream-coronation] .section-mast :is(.page-crumb,.mast-account) {
+  background:#20172ce8;border-color:#f2cc9ba6;color:#fff3e3;
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] .dream-garden-backdrop {
+  position:fixed;inset:0 auto auto -4%;width:108%;max-width:none;
+  margin:0;height:100svh;object-fit:cover;object-position:50% 38%;
+}
+@media (max-aspect-ratio:3/2) {
+  .workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] .dream-garden-backdrop {
+    inset:auto 0 0;width:100%;height:min(100svh,82vw);object-position:50% 62%;
+  }
+}
+@media (max-aspect-ratio:5/4) {
+  .workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] .dream-garden-backdrop {
+    mask-image:linear-gradient(transparent,black 14%);
+  }
+}
+@media (min-aspect-ratio:2/1) {
+  .workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] .dream-garden-backdrop {
+    inset:0;width:min(100%,260svh);margin-inline:auto;
+  }
+}
+@media (min-aspect-ratio:13/5) {
+  .workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] .dream-garden-backdrop {
+    mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);
+  }
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation]::before {
+  background:linear-gradient(180deg,#1309272b,transparent 27%,#1307272e 74%,#25102e1a),
+    radial-gradient(ellipse 22% 31% at 11% 62%,#2109209e,transparent),
+    radial-gradient(ellipse 22% 31% at 89% 62%,#191137ae,transparent);
+}
+.dream-route-hero[data-backdrop=dream-coronation] .lib-dream.illustrated-library[data-detail=article] {
+  --optical-shift:0px;--start-wing:1fr;--end-wing:1fr;
+  --leaf-width:clamp(510px,53vw,812px);
+  --wing-lip:clamp(12px,1.7vw,28px);
+  --reading-key:#ffdbad;--reading-rule:#ecc09f52;
+  --folio-paper:radial-gradient(ellipse 60% 42% at 0 0,#972e523d,transparent),
+    radial-gradient(ellipse 55% 60% at 100% 90%,#7252ab36,transparent),
+    linear-gradient(110deg,#381b32f0,#22192ff1 50%,#2d2146f2);
+  --night-rim:#f7d5aaa6;
+}
+.workspace.dream-route-hero[data-backdrop=dream-coronation] .illustrated-library[data-painted=both]>.library-margin-art[data-art] {
+  --portrait-width:min(calc(var(--side-room) + var(--wing-lip)),39svh,548px);
+  --art-floor:var(--floor);
+}
+.workspace.dream-route-hero[data-backdrop=dream-coronation] .illustrated-library>.library-margin-art[data-art] img.paint {
+  filter:drop-shadow(0 2px 2px #270d41af) drop-shadow(0 8px 15px #1807286b);
+  transform:scaleX(-1);
+}
+.workspace.dream-route-hero[data-backdrop=dream-coronation] .illustrated-library>.library-margin-art[data-art]::after {
+  content:"";position:absolute;inset:auto 0 -2%;height:8%;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 23% 25% at 59% 66%,#19081df5,#17093261 62%,transparent);
+}
+.workspace.dream-route-hero[data-backdrop=dream-coronation] .illustrated-library>.library-margin-art[data-art=dream-diana]::after {
+  background:radial-gradient(ellipse 18% 20% at 33% 68%,#170932ec,transparent),
+    radial-gradient(ellipse 15% 18% at 48% 9%,#170932db,transparent);
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] .lib-dream.illustrated-library .lib-hero-head {
+  border-color:#e3b38eaa;
+  background:linear-gradient(106deg,#4c203bf2,#2c1c38fa 50%,#372650f5);
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] .lib-dream.illustrated-library .lib-single-reading {
+  border-radius:9px 9px 23px 23px;
+  box-shadow:inset 0 0 0 4px #28172f70,inset 0 0 0 5px #edc8914f,0 16px 40px #1405275c;
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] .lib-dream .lib-single-reading::before {
+  top:4px;width:clamp(205px,38%,352px);aspect-ratio:320/52;
+  background-image:url('/public/assets/scenery/dream-diadem.svg');
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] .lib-dream .lib-tab[aria-current] {
+  color:#37172c;background:linear-gradient(110deg,#f8c19c,#ffe0c6 39%,#f6bce4);
+  border-color:#ffebcd;box-shadow:inset 0 0 0 2px #ffeac245,0 0 14px #f8889d2b;
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] .lib-dream .lib-prose blockquote {
+  color:#fff0f5;border-color:#f9c695;background:linear-gradient(90deg,#d46c8926,#af90f218);
+}
+.workspace.dream-interior.dream-route-hero[data-backdrop=dream-coronation] .lib-note-label::before {
+  background:#ffce95;box-shadow:0 0 7px #ff7c97;
+}

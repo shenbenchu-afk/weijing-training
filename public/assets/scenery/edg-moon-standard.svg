@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <!-- Silk suspended from the aqueduct, in the source painting's coordinates. -->
+  <defs>
+    <linearGradient id="satin" x1="0" y1=".3" x2="1" y2=".35">
+      <stop stop-color="#324c84"/><stop offset=".14" stop-color="#2b4673"/>
+      <stop offset=".32" stop-color="#131f46"/><stop offset=".54" stop-color="#182d55"/>
+      <stop offset=".76" stop-color="#34497c"/><stop offset="1" stop-color="#171d43"/>
+    </linearGradient>
+    <linearGradient id="silver" x2=".7" y2="1">
+      <stop stop-color="#dafafa"/><stop offset=".43" stop-color="#83dcf3"/><stop offset="1" stop-color="#859df0"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset=".5" stop-color="#f5faff"/><stop offset="1" stop-color="#686dae"/>
+    </linearGradient>
+    <mask id="silk"><path d="M820 208H925V389H820Z" fill="url(#mist)"/></mask>
+  </defs>
+  <g mask="url(#silk)" transform="translate(905 214) scale(.87) translate(-905 -214)">
+    <path d="M847 237L902 219Q896 252 900 267T894 319L866 353L850 316Q857 281 847 237Z" fill="#102047" opacity=".48"/>
+    <path d="M848 233L898 217C894 243 900 253 896 273C892 292 887 301 889 322L859 350L840 324C844 305 851 297 851 276C851 261 845 249 848 233Z" fill="url(#satin)" stroke="#4a6d9c" stroke-width=".8"/>
+    <path d="M850 234C848 251 855 259 853 279S848 299 843 323L859 346L886 321C886 297 894 284 895 266C896 248 893 237 896 220M848 235L898 219" stroke="url(#silver)" stroke-width=".75"/>
+    <path d="M850 237L895 223M853 239L893 226M852 290L859 327L891 284M850 306L858 337L886 306" stroke="#78a0d5" stroke-width=".6"/>
+    <path d="M859 296L862 300L873 294L862 307ZM865 308L861 322L860 311Z" fill="url(#silver)"/>
+    <g transform="matrix(.314 -.066 -.019 .347 858 260)" color="#d1f7ff">
+      <g fill="currentColor" fill-rule="evenodd">
+      <path d="M0 0H31V8H10V13H30V21H10V26H31V34H0Z M35 0H54Q68 0 68 13V21Q68 34 54 34H35Z M45 8V26H53Q58 26 58 21V13Q58 8 53 8Z M84 0H103V8H86Q81 8 81 13V21Q81 26 86 26H94V21H87V14H104V34H84Q71 34 71 21V13Q71 0 84 0Z"/>
+    </g>
+      <path d="M-7 -6C17 -37 86 -39 111 -6M-7 41C18 73 85 73 111 41" stroke="#a3e7fb" stroke-width="3"/>
+      <path d="M52 -63L57 -49L72 -49L60 -40L64 -26L52 -34L40 -26L44 -40L32 -49L47 -49Z" fill="#f8edca"/>
+      <path d="M4 45H100" stroke="#9cbfe6" stroke-width="2"/>
+    </g>
+    <path d="M848 235Q858 257 854 281L851 308L851 269L847 247Z M884 223C879 243 889 261 882 281L878 290C883 260 874 247 884 223Z" fill="#c1f5ff" opacity=".11"/>
+    <path d="M845 234L901 216" stroke="#1b2e57" stroke-width="3"/>
+    <path d="M844 233L901 215L896 219" stroke="url(#silver)" stroke-width="1.2"/>
+    <path d="M845 230L847 233L844 237L842 234ZM901 212L904 214L901 218L899 216Z" fill="#b2ebed"/>
+  </g>
+</svg>

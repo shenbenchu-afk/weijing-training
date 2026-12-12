@@ -1,0 +1,165 @@
+/* Keep a comfortable line width inside each illustrated book. */
+#main .lib-reading {
+  --loggia-height: 80px;
+  padding: 14px clamp(16px,4.6vw,27px) 21px;
+}
+#main .lib-dream .lib-reading { padding-top: 18px }
+#main .lib-reading > .lib-back { width: fit-content; margin-inline: 0 !important; font-size: 14px }
+#main .lib-reading .lib-read-title {
+  font-size: clamp(22px,5.9vw,30px) !important;
+  line-height: 1.38 !important;
+}
+#main .lib-reading > .lib-metadata { padding-bottom: 16px; line-height: 1.7 }
+#main .lib-reading > .lib-prose { margin-top: 21px !important; font-size: 16px; line-height: 1.82 }
+#main .lib-reading .lib-prose :is(h1,h2) { font-size: 19px; line-height: 1.54 }
+#main .lib-reading .lib-prose h3 { font-size: 17px; margin-top: 1.45em }
+#main .lib-reading .lib-prose > :first-child { margin-top: 0 }
+#main .lib-reading .lib-prose blockquote { padding: 10px 14px; margin-block: 1.18em }
+#main .lib-prose :is(ol,ul) { padding-inline-start: 1.42em }
+#main .lib-prose :is(pre,.lib-table-scroll) {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+#main .lib-prose table { font-size: 14px; line-height: 1.7 }
+#main .lib-prose :is(td,th) { padding: 10px 7px; min-width: 6.5em; vertical-align: top }
+#main .lib-prose :is(td,th):first-child { padding-inline-start: 4px; min-width: 5em }
+#main .lib-note-bar { display: grid; grid-template-columns: auto auto minmax(0,1fr); gap: 8px; align-items: center }
+#main .lib-note-label { font-size: 13px; letter-spacing: .03em }
+#main .lib-note-link { display: flex; align-items: center; min-height: 43px; white-space: normal; line-height: 1.6; text-wrap: balance }
+#main .lib-note-switch { gap: 8px; margin-inline-start: 0; justify-content: end }
+#main .lib-related-match { gap: 10px }
+#main .lib-related-match > span:nth-child(2) { line-height: 1.5 }
+#main .lib-related-match :is(.lib-result,.lib-arrow) { flex: none }
+#main .lib-zoom {
+  position: relative;
+  padding: 6px;
+  grid-template-columns: minmax(0,1fr);
+  min-height: 52px;
+}
+#main .lib-zoom > img { object-fit: contain }
+#main :is(.lib-zoom,.lib-figure-view:not(.magnified)) .lib-small-chart text { font-size: 26px }
+#main .lib-figure figcaption { font-size: 13px }
+#main .lib-figure figcaption::after {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  vertical-align: -.12em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15L21 21M10 7V13M7 10H13'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* Both the match details and the build sheet can open this native dialog,
+   even when the desktop reader stylesheet has not yet been requested. */
+html:has(.lib-dialog[open]) { overflow: hidden }
+#main .lib-dialog {
+  --sheet-inset: clamp(15px,4.6vw,22px);
+  margin: auto auto 0;
+  inset: auto 0 0;
+  position: fixed;
+  min-width: 0;
+  width: min(100%, 580px);
+  max-width: 100%;
+  max-height: calc(92dvh - env(safe-area-inset-top));
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  border-radius: 20px 20px 0 0;
+  padding: 0 max(var(--sheet-inset),var(--edge)) calc(18px + env(safe-area-inset-bottom));
+  border: 1px solid var(--asset-edge);
+  background: var(--asset-paper);
+  color: var(--asset-ink);
+  box-shadow: 0 -8px 28px #0b132728;
+}
+#main .lib-dialog::backdrop { background: #07091eaf }
+[data-theme=arena] #main .lib-dialog { border-radius: 3px 19px 0 0; border-top: 2px solid var(--asset-accent) }
+[data-theme=star] #main .lib-dialog { border-radius: 10px 10px 0 0; border-top: 3px double var(--asset-edge) }
+#main .lib-dialog .lib-dialog-bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 15px 0 12px;
+  background: var(--asset-paper);
+  border-bottom: 1px solid var(--asset-edge);
+}
+#main .lib-dialog-identity { display: flex; align-items: center; gap: 12px; min-width: 0 }
+#main .lib-dialog-identity small { font-size: 12px; color: var(--asset-muted) }
+#main .lib-dialog-identity img { width: 44px; height: 44px; border: 1px solid var(--asset-edge) }
+#main .lib-dialog-bar h2 {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  font: 600 18px/1.4 var(--display);
+  overflow: auto;
+  max-height: 24dvh;
+}
+#main .lib-dialog-bar > h2 { font-size: 16px; text-wrap: balance }
+#main .lib-dialog-bar button {
+  flex: none;
+  border: 1px solid var(--asset-edge);
+  border-radius: var(--asset-radius);
+  background: transparent;
+  color: var(--asset-ink);
+  padding: 5px 12px;
+  font: 500 14px/1.4 var(--body);
+  min-height: 44px;
+}
+#main .lib-dialog .lib-item-detail { display: grid; grid-template-columns: minmax(0,1fr); gap: 15px }
+#main .lib-item-detail .lib-asset-description {
+  white-space: pre-line;
+  margin: 0;
+  font: 400 15px/1.75 var(--body);
+}
+#main .lib-item-detail .lib-attrs {
+  display: grid;
+  grid-template-columns: minmax(0,max-content) minmax(0,1fr);
+  gap: 4px 15px;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  background: color-mix(in srgb,var(--asset-accent) 6%,transparent);
+  border-inline-start: 2px solid var(--asset-edge);
+}
+#main .lib-dialog .lib-attrs:empty { display: none }
+#main .lib-dialog .lib-attrs dd { margin: 0 }
+#main .lib-dialog .lib-attrs dt { color: var(--asset-muted) }
+#main .lib-dialog .lib-metadata { margin: 0; font: 12px/1.6 var(--body); color: var(--asset-muted) }
+#main .pf-match [data-asset-preview] { cursor: pointer; touch-action: manipulation }
+#main .lib-figure-view {
+  width: 100%;
+  max-height: 58dvh;
+  overflow: auto;
+  color: var(--asset-accent);
+  cursor: zoom-in;
+  overscroll-behavior: contain;
+}
+#main .lib-figure-view > :is(.lib-rift,img,svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+#main .lib-figure-view > img[src^="data:image/svg"] { background: #f7f7f4; padding: 8px }
+#main .lib-figure-view.magnified { cursor: zoom-out }
+#main .lib-figure-view.magnified > :is(.lib-rift,img,svg) { width: 220% }
+#main .lib-figure-facts {
+  padding: 0;
+  margin: 14px 0 0;
+  list-style: none;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+#main .lib-figure-facts li { padding: 9px 0; border-top: 1px solid var(--asset-edge) }
+@media (min-width: 600px) and (min-height: 640px) {
+  #main .lib-dialog { margin: auto; inset: 0; border-radius: var(--asset-radius) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion=full] #main .lib-dialog[open] { animation: lib-reveal .2s ease-out }
+  @keyframes lib-reveal { from { opacity: 0; translate: 0 18px } }
+}

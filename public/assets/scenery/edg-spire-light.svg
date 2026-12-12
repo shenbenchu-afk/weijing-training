@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1440" fill="none">
+  <!-- Project the luminous lettering along the glass mullions of arena-spire. -->
+  <defs>
+    <linearGradient id="glass" x2=".2" y2="1">
+      <stop stop-color="#121d3a"/><stop offset=".38" stop-color="#0e3460"/>
+      <stop offset=".68" stop-color="#142644"/><stop offset="1" stop-color="#283762"/>
+    </linearGradient>
+    <linearGradient id="glint" x2=".85" y2=".55">
+      <stop stop-color="#a389ff"/><stop offset=".5" stop-color="#e1fbff"/><stop offset="1" stop-color="#71d4ff"/>
+    </linearGradient>
+    <filter id="bloom" x="-.3" y="-.4" width="1.6" height="1.8"><feGaussianBlur stdDeviation="3"/></filter>
+    <g id="mark">
+      <g fill="currentColor" fill-rule="evenodd">
+      <path d="M0 0H31V8H10V13H30V21H10V26H31V34H0Z M35 0H54Q68 0 68 13V21Q68 34 54 34H35Z M45 8V26H53Q58 26 58 21V13Q58 8 53 8Z M84 0H103V8H86Q81 8 81 13V21Q81 26 86 26H94V21H87V14H104V34H84Q71 34 71 21V13Q71 0 84 0Z"/>
+    </g>
+      <path d="M-3 -4Q51 -45 107 -4Q52 -35 -3 -4ZM-3 38Q51 79 107 38Q52 69 -3 38Z" fill="currentColor"/>
+      <path d="M-5 42C-21 28 -21 7 -5 -8C21 -33 83 -33 109 -8C125 7 125 28 109 42C83 67 21 67 -5 42Z" stroke="currentColor" stroke-width="2.6"/>
+    </g>
+  </defs>
+  <g transform="matrix(1.38 .52 .52 1.57 382 610)">
+    <path d="M-24 -30H127L118 69H-18Z" fill="url(#glass)" opacity=".85" stroke="#091127" stroke-width="3"/>
+    <path d="M-22 -28H125M-17 67H117" stroke="#64a6dc" opacity=".58" stroke-width="2"/>
+    <path d="M-20 -26H17L-12 60Z M58 -26H73L39 65H23Z" fill="#9899ff" opacity=".095"/>
+    <use href="#mark" color="#50d6ff" filter="url(#bloom)"/>
+    <use href="#mark" color="#c5efff"/>
+    <path d="M-22 -29H-3M105 -29H126M-17 67H-6M107 67H118" stroke="url(#glint)" stroke-width="3"/>
+  </g>
+</svg>

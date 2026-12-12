@@ -1,0 +1,56 @@
+/* The controls keep native type-ahead, option groups and form semantics.
+   Browsers with customizable select can also paint the open top layer. */
+@supports (appearance:base-select) and selector(select::picker(select)) {
+  :is(.workspace-training .dt-work,.global-settings .pref-field) select {
+    --menu-paper:var(--dt-page,var(--field-paper));
+    --menu-ink:var(--dt-ink,var(--ink));
+    --menu-muted:var(--dt-muted,var(--muted));
+    --menu-key:var(--dt-rose,var(--accent));
+    --menu-rule:var(--dt-edge,var(--control-line));
+    --menu-active:var(--dt-active,var(--selected-bg));
+    --menu-radius:3px;
+    --menu-hover:color-mix(in srgb,var(--menu-key) 9%,var(--menu-paper));
+  }
+  [data-theme=dream] :is(.workspace-training .dt-work,.global-settings .pref-field) select {
+    --menu-paper:#fffaf0;--menu-ink:#593545;--menu-muted:#775965;--menu-key:#883c59;
+    --menu-active:#f3dfdd;--menu-rule:#c6a3a1;--menu-radius:3px 12px 4px 8px;
+  }
+  [data-theme=star] :is(.workspace-training .dt-work,.global-settings .pref-field) select {
+    --menu-paper:#1b2c32;--menu-ink:#f4ead8;--menu-muted:#cdbeaa;
+    --menu-key:#a4dce0;--menu-active:#2c474c;--menu-rule:#a28b66;--menu-radius:2px 8px 2px 4px;
+  }
+  html[data-theme] .workspace.workspace-training .dt-work[data-skin] .pf-choice select,
+  html[data-theme] .global-settings .pref-field select {appearance:base-select;align-items:center}
+  .workspace-training .dt-work .pf-choice select:has(optgroup) {min-inline-size:clamp(115px,11.8vw,152px)}
+  .workspace-training .dt-track .pf-choice select {min-inline-size:94px}
+  :is(.workspace-training .dt-work,.global-settings .pref-field) select::picker(select) {
+    appearance:base-select;box-sizing:border-box;max-block-size:min(294px,40dvh);
+    min-inline-size:anchor-size(width);margin-block:3px;padding:4px;
+    color:var(--menu-ink);background:var(--menu-paper);border:1px solid var(--menu-rule);
+    border-radius:var(--menu-radius);box-shadow:0 6px 18px #08101b26;
+    scrollbar-width:thin;scrollbar-color:var(--menu-rule) var(--menu-paper);overscroll-behavior:contain;
+    font:500 13px/1.5 var(--body);
+  }
+  :is(.workspace-training .dt-work,.global-settings .pref-field) select::picker-icon {color:var(--menu-key);font-size:10px}
+  /* The star trigger already carries its own engraved brass arrow. */
+  html[data-theme=star] .workspace-training .dt-work select::picker-icon {display:none}
+  :is(.workspace-training .dt-work[data-skin],.global-settings .pref-field) select option {
+    display:flex;align-items:center;gap:8px;min-height:30px;padding:4px 9px;
+    color:var(--menu-ink);background:var(--menu-paper);border-radius:2px;font-weight:400;
+    cursor:pointer;
+  }
+  :is(.workspace-training .dt-work[data-skin],.global-settings .pref-field) select option:is(:hover,:focus-visible) {
+    color:var(--menu-ink);background:var(--menu-hover);outline:1px solid var(--menu-rule);outline-offset:-1px;
+  }
+  :is(.workspace-training .dt-work[data-skin],.global-settings .pref-field) select option:checked {
+    color:var(--menu-key);background:var(--menu-active);font-weight:650;
+  }
+  :is(.workspace-training .dt-work,.global-settings .pref-field) select option::checkmark {order:1;margin-inline-start:auto;color:var(--menu-key)}
+  .workspace-training .dt-work select optgroup {padding:4px;border-top:1px solid var(--menu-rule);color:var(--menu-muted);font-weight:600}
+  .workspace-training .dt-work select optgroup option {margin-inline:0}
+}
+@media (forced-colors:active) {
+  html[data-theme] .workspace.workspace-training .dt-work[data-skin] .pf-choice select,
+  html[data-theme] .global-settings .pref-field select {appearance:auto}
+  :is(.workspace-training .dt-work,.global-settings .pref-field) select::picker(select) {appearance:auto}
+}

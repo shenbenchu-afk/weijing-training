@@ -1,0 +1,102 @@
+name: Weijing website and MCP
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: weijing-production
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: node --test "tests/*.test.*"
+        working-directory: .
+      - run: node scripts/build-site.mjs
+        working-directory: .
+      - run: pnpm test
+      - run: pnpm run build
+      - run: pnpm run smoke
+      - name: Check installation, PC, mobile and local data flows
+        working-directory: .
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          pnpm install --frozen-lockfile
+          node tests/browser/suite.mjs --skip-build
+  verify-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+        working-directory: backend
+      - run: ./helper/Package.ps1
+      - run: node helper/verify-site.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WJSync-win-x64
+          path: helper/dist/WJSync-win-x64.zip
+          if-no-files-found: error
+          retention-days: 7
+  deploy:
+    needs: [verify, verify-windows]
+    if: github.ref == 'refs/heads/main' && vars.WJ_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      WORKER_NAME: ${{ vars.WORKER_NAME }}
+      D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
+      D1_DATABASE_NAME: ${{ vars.D1_DATABASE_NAME }}
+      R2_BUCKET: ${{ vars.R2_BUCKET }}
+      PUBLIC_HOST: ${{ vars.PUBLIC_HOST }}
+      ZONE_NAME: ${{ vars.ZONE_NAME }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: WJSync-win-x64
+          path: helper/dist
+      - run: unzip -o ../helper/dist/WJSync-win-x64.zip WJSync.exe -d ../helper/dist
+      - run: node ../scripts/build-site.mjs
+      - run: node configure.mjs
+      - run: pnpm run release
+      - name: Verify release contents and restore into an isolated empty site
+        run: |
+          node publish.mjs --check
+          WJ_TEST_RELEASE="$PWD/.local/release" pnpm run smoke
+      - run: pnpm exec wrangler deploy --dry-run --config wrangler.generated.json
+      - name: Publish immutable source and migrate before switching traffic
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          node publish.mjs
+          pnpm exec wrangler d1 migrations apply DB --remote --config wrangler.generated.json
+          pnpm exec wrangler deploy --config wrangler.generated.json

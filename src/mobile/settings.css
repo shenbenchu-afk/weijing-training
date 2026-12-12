@@ -1,0 +1,300 @@
+/* The settings form survives an in-place theme switch. Keep its grid and
+   hit targets stable, even when the skin's borders or typeface change. */
+#main .global-settings {
+  --settings-width: min(660px, calc(100% - 2 * var(--edge)));
+  min-height: calc(100svh - var(--dock) - var(--top) - var(--foot));
+  padding-bottom: 22px;
+}
+#main .settings-mast {
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: 14px 0;
+}
+#main .settings-mast h1 {
+  font-size: clamp(24px, 6.8vw, 30px);
+  letter-spacing: .06em;
+}
+#main .settings-mast .crumb-back {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: 44px;
+  gap: 5px;
+  font-size: 14px;
+}
+#main .pref-layout { display: block; padding-top: 12px; }
+#main .pref-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.46fr);
+  position: static;
+  padding: 0;
+  gap: 3px;
+  border: 0;
+  margin-bottom: 12px;
+}
+#main .pref-tab {
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 0;
+  min-height: 60px;
+  font-size: clamp(12px, 3.6vw, 15px);
+  line-height: 1.35;
+}
+#main .pref-tab svg { width: 20px; height: 20px; }
+#main .global-settings :is(button, a, summary):active { opacity: .76; }
+#main .pref-sheet { padding: clamp(14px, 4vw, 22px); }
+#main .pref-title { margin-bottom: 14px; }
+#main .pref-title h2 { font-size: 21px; }
+#main .skin-groups { gap: 14px; }
+#main .skin-group { gap: 6px; }
+#main .skin-grid { gap: 7px; }
+#main .skin-choice {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  text-align: center;
+  padding: 4px 4px 6px;
+  font-size: 14px;
+}
+#main .skin-swatch { min-height: 36px; }
+#main .skin-choice svg {
+  position: absolute;
+  right: 6px;
+  bottom: 8px;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  stroke-width: 2.5;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #17162336;
+}
+#main .music-controls,
+#main .motion-row {
+  margin-top: 16px;
+  padding-top: 16px;
+}
+#main .music-controls {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 46px;
+  gap: 8px 12px;
+}
+#main .music-track {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+}
+#main .music-status { margin: 0; }
+#main .music-controls .pref-icon,
+#main .music-controls input[type=range] {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+}
+#main .music-controls .pref-icon svg { width: 21px; height: 21px; }
+#main .music-controls input[type=range] { touch-action: pan-y; }
+#main .music-controls input[type=range]::-webkit-slider-thumb {
+  width: 21px;
+  height: 21px;
+  margin-top: -8.5px;
+}
+#main .music-controls input[type=range]::-moz-range-thumb { width: 17px; height: 17px; }
+#main .volume-number { width: auto; }
+@media (max-width: 440px) {
+  #main .motion-row small { max-width: 16.5em; }
+  #main .pref-title p { max-width: 14.5em; }
+}
+#main .motion-row input { width: 46px; height: 28px; }
+#main .motion-row input::after { width: 20px; height: 20px; transition: transform .16s; }
+#main .motion-row input:checked::after { transform: translateX(18px); }
+
+#main .profile-picker {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+#main .profile-pick { padding: 10px 12px; min-height: 46px; }
+#main .profile-pick span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#main .profile-pick b { min-width: 0; font-size: 14px; }
+#main .profile-pick small { flex: none; }
+#main .profile-form { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+#main .pref-field {
+  grid-template-columns: 6em minmax(0, 1fr);
+  align-items: center;
+}
+#main .pref-field :is(input,select) {
+  height: 44px;
+  max-width: 100%;
+  padding-inline: 9px;
+  font-size: 16px;
+}
+#main .pref-field select option { min-height: 44px; font-size: 16px; }
+#main .pref-actions button {
+  min-height: 44px;
+  flex: 1;
+  padding-inline: 4px;
+}
+#main .pref-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding-top: 16px;
+}
+#main .pref-value p { font-size: 15px; line-height: 1.7; }
+#main .pref-value .quiet-action,
+#main .sync-instructions summary { min-height: 44px; padding-block: 10px; }
+@media (max-width: 359px) {
+  #main .pref-field { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+}
+
+[data-theme=arena] #main .settings-mast {
+  background: linear-gradient(116deg, transparent 69%, #2a44536b 69% 74%, transparent 74% 76%, #344c5d69 76% 86%, #223a4a55 86%);
+}
+[data-theme=arena] #main .music-controls input[type=range]::-webkit-slider-thumb { width: 14px; }
+[data-theme=arena] #main .skin-choice[aria-pressed=true] { box-shadow: inset 0 -2px var(--accent); }
+[data-theme=arena] #main .skin-choice svg { border-radius: 1px; }
+[data-theme=dream] #main .settings-mast {
+  background: url('/public/assets/dream-art/rose-embroidery.svg') right center / 32% auto no-repeat;
+}
+[data-theme=dream] #main .pref-nav { margin-bottom: 0; }
+[data-theme=dream] #main .pref-sheet { border-radius: 0 0 14px 4px; }
+
+[data-theme=star] #main .global-settings {
+  /* Keep the nebula in the mast regardless of the form's length. */
+  background: linear-gradient(#0c162433, #11172a66 90px, var(--bg) 180px),
+    var(--star-wall) center -57vw / 100% auto no-repeat var(--bg);
+}
+[data-theme=star] #main .settings-mast { border: 0; text-shadow: 0 2px 6px #000; }
+[data-theme=star] #main .settings-mast .crumb-back { color: var(--ink); }
+[data-theme=star] #main .settings-mast h1 { padding-inline: calc(clamp(18px, 7vw, 44px) + 9px); }
+[data-theme=star] #main .settings-mast h1::before,
+[data-theme=star] #main .settings-mast h1::after {
+  width: clamp(18px, 7vw, 44px);
+  background: var(--accent);
+}
+[data-theme=star] #main .settings-mast h1::before { left: 0; right: auto; }
+[data-theme=star] #main .settings-mast h1::after { right: 0; left: auto; }
+[data-theme=star] #main .music-controls input[type=range]::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -6px; }
+[data-theme=star] #main .pref-nav { background: #111c2cbb; }
+[data-theme=star] #main .pref-tab::before { left: calc(50% - 3px); bottom: -3px; }
+
+[data-theme^=minimal] #main .pref-sheet { background: none; border: 0; padding: 12px 0; }
+[data-theme^=minimal] #main .pref-nav { border-bottom: 1px solid var(--line); }
+[data-theme^=minimal] #main .pref-tab { border: 0; }
+[data-theme^=minimal] #main .pref-tab[aria-current] { box-shadow: inset 0 -2px var(--accent); }
+
+/* Short landscape displays fit the main controls above the bottom dock. */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  #main .settings-mast { min-height: 54px; padding-block: 8px; }
+  [data-theme=dream] #main .settings-mast { background-size: auto 95%; }
+  #main .settings-mast h1 { font-size: 24px; }
+  #main .pref-tab { min-height: 44px; flex-direction: row; font-size: 14px; }
+  #main .pref-tab svg { width: 18px; height: 18px; }
+  #main .pref-layout { padding-top: 8px; }
+  #main .pref-sheet { padding-block: 12px; }
+  #main .pref-title { margin-bottom: 8px; }
+  #main .skin-groups { grid-template-columns: 2fr 3fr; gap: 12px; }
+  #main .profile-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main .profile-pick { padding-inline: 7px; gap: 6px; }
+}
+
+/* Management is an account-level operation. Guest navigation has three equal tabs. */
+#main .global-settings .session-controls{top:50%;bottom:auto;transform:translateY(-50%);gap:0;max-width:none}
+#main .session-controls .session-label{display:none}
+#main .global-settings .session-controls .quiet-action{min-height:42px;padding:5px 8px;font-size:13px;gap:4px}
+#main .pref-nav{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:5px}
+#main .pref-nav:has(>.pref-tab:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+#main .pref-layout .pref-nav .pref-tab{width:100%;min-width:0;align-items:center;text-align:center;white-space:nowrap;font-size:clamp(12px,3.45vw,15px);padding-inline:1px;letter-spacing:0}
+#main .pref-title p{max-width:none}
+#main .archive-choice{grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:18px 0}
+#main .archive-choice>svg{display:none}
+#main .archive-choice>div h3{font-size:15px}
+#main .archive-choice .quiet-action{min-width:62px;min-height:44px;padding:6px 11px}
+#main .archive-choice .quiet-action svg{display:none}
+#main .mcp-key{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;padding:9px 0}
+#main .mcp-key strong{padding:0;grid-column:1/3}
+#main .mcp-key code{grid-row:2}
+#main .mcp-key .key-scope{grid-column:2;grid-row:2}
+#main .mcp-key time{grid-column:3;grid-row:1;font-size:12px;text-align:end}
+#main .mcp-key .manage-text{grid-row:2;grid-column:3;justify-self:end;min-height:35px}
+#main .mcp-heading{gap:8px}
+#main .mcp-heading .solid-action,.manage-copy .quiet-action,#main .manage-copy .quiet-action{min-height:44px;padding-inline:11px;font-size:14px;gap:5px}
+#main .mcp-settings .manage-copy{margin-bottom:18px}
+#main .pref-actions{flex-wrap:wrap;gap:12px}
+#main .profile-pick b{overflow-wrap:anywhere}
+body .manage-dialog,body .manage-dialog.plan-editor{--dialog-pad:clamp(13px,4vw,24px);width:min(94vw,540px);max-height:calc(100dvh - 24px)}
+body .manage-dialog .manage-form{max-height:calc(100dvh - 26px)}
+body .manage-dialog .manage-head{padding-block:14px 4px}
+body .manage-dialog .manage-head h2{font-size:21px}
+body .manage-dialog .manage-close{height:40px;width:40px}
+body .manage-dialog .manage-content{padding-block:16px 19px;gap:13px}
+body .manage-dialog .manage-actions{padding-block:11px;gap:8px}
+body .manage-dialog .manage-actions button:not(.plan-icon){min-height:43px;padding:6px 13px}
+body .manage-dialog :is(.manage-field input,.manage-copy input,select){font-size:16px;min-height:43px}
+body .manage-scopes{min-inline-size:0}
+body .manage-scopes label{padding-block:9px}
+body .manage-dialog.plan-editor{width:min(97vw,600px)}
+body .manage-dialog.plan-editor .manage-form{height:min(870px,calc(100dvh - 26px));min-height:0}
+body .plan-editor .manage-head{padding-block:8px}
+body .plan-editor .manage-head>div{display:flex;align-items:baseline;gap:7px;flex-direction:row-reverse;min-width:0}
+body .plan-editor .manage-head h2{flex:none}
+body .plan-editor .manage-head small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .plan-editor .manage-content{padding-block:9px 0;gap:8px}
+body .plan-top{gap:4px;flex-wrap:wrap}
+body .plan-top .manage-field{width:auto;gap:7px}
+body .plan-top .manage-field input{width:78px;min-height:36px}
+body .plan-top .plan-summary{font-size:12px;margin:0}
+body .manage-dialog .plan-top .manage-text{font-size:12px;min-height:36px}
+body .plan-editor .plan-slots{gap:6px}
+body .plan-editor .plan-slot{display:flex;flex-direction:column-reverse;justify-content:space-between;padding:6px 3px 3px;min-width:0}
+body .plan-pick{flex-direction:column;gap:3px;align-items:center;justify-content:center;flex:1;margin:0;text-align:center}
+body .plan-pick strong{font-size:13px}
+body .plan-pick small{font-size:11px;white-space:normal}
+body .plan-pick>span:last-child{width:100%}
+body .plan-slot-tools{height:33px;justify-content:space-around}
+body .plan-slot-tools:has(button)>span{display:none}
+body .plan-slot-tools>span{margin:0}
+body .plan-slot-tools .plan-icon{height:33px;width:33.33%;flex-shrink:1}
+body .plan-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:6px}
+body .plan-tools .plan-hint{grid-column:1/-1;grid-row:1;color:var(--accent)}
+body .plan-tools h3{display:none}
+body .plan-editor .plan-tools select{max-width:none;width:100%;min-height:38px;padding-block:4px}
+body .plan-list{scrollbar-gutter:auto}
+body .plan-option{grid-template-columns:36px 1fr auto auto;grid-template-rows:auto auto;gap:2px 9px;padding:9px 0;font-size:12px;min-height:63px}
+body .plan-option .pf-portrait{grid-column:1;grid-row:1/3}
+body .plan-option .plan-who{grid-column:2;grid-row:1;display:flex;gap:7px;align-items:center}
+body .plan-who small{white-space:nowrap}
+body .plan-option time{grid-column:2;grid-row:2;font-size:11px}
+body .plan-option span:nth-child(4){grid-column:3;grid-row:1;text-align:right}
+body .plan-option .plan-score{grid-column:3;grid-row:2;text-align:right}
+body .plan-option span:nth-child(6){display:none}
+body .plan-option .plan-assign{grid-column:4;grid-row:1/3;gap:3px}
+body .plan-option .plan-assign svg{display:none}
+body .plan-page{gap:5px;font-size:12px}
+body .plan-page span:first-child{display:none}
+@media (max-width:374px){
+  #main .session-controls .quiet-action svg,#main .archive-choice .quiet-action svg{display:none}
+  #main .settings-mast h1{font-size:22px}
+  body .plan-summary{order:3;width:100%}
+  body .plan-editor .manage-actions{flex-wrap:wrap;gap:4px}
+  body .plan-editor .manage-actions button:not(.plan-icon){padding-inline:8px;font-size:13px}
+  body .plan-option{gap:2px 6px}
+  body .plan-option .plan-who small{display:none}
+}
+@media (max-height:620px){
+  body .plan-editor .manage-content{overflow:auto}
+  body .plan-editor .plan-list{flex:none;overflow:visible}
+  body .plan-editor .plan-pick :is(.pf-portrait,.plan-add){display:none}
+}
+
+body .plan-pick small{white-space:pre-line;text-wrap:balance;font-variant-numeric:tabular-nums}

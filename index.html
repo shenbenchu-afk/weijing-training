@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="arena" data-boot="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="wj-build" content="WJ_BUILD_VERSION">
+  <meta name="unfinished-version" content="4.0.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1726">
+  <meta name="description" content="未境之事，个人英雄联盟国服单双排训练档案。查看训练趋势、排位记录、对局复盘和英雄研究。">
+  <meta property="og:title" content="未境之事">
+  <meta property="og:description" content="个人英雄联盟国服单双排训练档案">
+  <title>未境之事 · 首页</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/public/assets/brand/mark.svg">
+  <link rel="apple-touch-icon" href="/public/assets/brand/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="未境之事">
+  <meta name="mobile-web-app-capable" content="yes">
+  <style>
+    html[data-boot]{background:#08131f;overflow:hidden}
+    #wj-start{position:fixed;z-index:2147483645;inset:0;display:grid;place-items:center;background:#08131f;color:#f2f5f7;text-align:center}
+    #wj-start svg{width:178px;display:block;margin:auto}
+    #wj-start a{color:inherit}
+    #wj-start[hidden],#wj-start [hidden]{display:none!important}
+  </style>
+  <link rel="stylesheet" href="/src/boot.css">
+  <script src="/src/boot.js"></script>
+  <link rel="stylesheet" href="/src/shell.css">
+  <link rel="stylesheet" data-href="/src/mobile/mobile.css" media="(max-width: 899.98px), (pointer: coarse) and (max-width: 1024px) and (max-height: 540px)" data-layer="mobile">
+  <script type="module" data-app src="/src/app.js"></script>
+</head>
+<body>
+  <div id="wj-start" aria-label="正在打开未境之事" role="region">
+    <div class="wj-prelude">
+      <div class="wj-medal" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none">
+          <defs>
+            <linearGradient id="wj-metal" x2=".3" y2="1"><stop stop-color="var(--shine)"/><stop offset=".5" stop-color="var(--lit)"/><stop offset="1" stop-color="var(--shadow)"/></linearGradient>
+            <path id="wj-point" d="M100 4 103 15 100 21 97 15Z"/>
+            <path id="wj-notch" d="M100 1V8M104 3V6M108 3V6M112 4V7M116 5V8"/>
+          </defs>
+          <g stroke="currentColor">
+            <circle cx="100" cy="100" r="84" opacity=".3"/>
+            <circle cx="100" cy="100" r="73" opacity=".35" stroke-width="2" stroke-dasharray="1 6.16"/>
+            <circle cx="100" cy="100" r="66" opacity=".28" stroke-width=".65"/>
+            <path d="M100 17 183 100 100 183 17 100Z" opacity=".3" stroke-width=".75"/>
+            <path d="M48 44H152V156H48Z" opacity=".08"/>
+            <path d="M25 56A87 87 0 0 1 81 15M119 15A87 87 0 0 1 175 56M25 144A87 87 0 0 0 81 185M119 185A87 87 0 0 0 175 144" opacity=".65"/>
+            <g class="wj-orbit"><circle cx="100" cy="100" r="94" stroke-dasharray="97 198.3" opacity=".42" stroke-width=".7"/><circle cx="194" cy="100" r="2" fill="currentColor"/><circle cx="6" cy="100" r="2" fill="currentColor"/></g>
+            <g opacity=".5"><use href="#wj-notch" transform="rotate(31 100 100)"/><use href="#wj-notch" transform="rotate(211 100 100)"/></g>
+          </g>
+          <g fill="currentColor"><use href="#wj-point"/><use href="#wj-point" transform="rotate(90 100 100)"/><use href="#wj-point" transform="rotate(180 100 100)"/><use href="#wj-point" transform="rotate(-90 100 100)"/></g>
+          <g class="wj-seal" transform="translate(55 59) scale(2.25)">
+            <path fill="url(#wj-metal)" d="M1 6 9 9 14 21 20 10 26 21 31 9 39 6 27 31 20 20 13 31Z"/>
+            <path fill="var(--shine)" opacity=".56" d="M1 6 9 9 14 21 13 31ZM39 6 31 9 26 21 27 31Z"/>
+            <path fill="var(--jewel)" d="M15 6 20 1 25 6 20 8.5ZM17 29 20 25 23 29 20 35Z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wj-name">未境之事</div>
+      <div class="wj-tag" aria-hidden="true">ROAD TO CHALLENGER</div>
+      <div class="wj-track" role="progressbar" aria-label="首屏加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <div class="wj-status" role="status" aria-live="polite">
+        <strong id="wj-state">首次加载中</strong>
+        <span id="wj-tip">首次加载可能耗时较长，请耐心等待。</span>
+      </div>
+      <a id="wj-again" href="/" hidden>重新加载</a>
+      <a id="wj-home" href="/" hidden>返回首页</a>
+      <noscript>请启用 JavaScript 以打开训练档案。</noscript>
+    </div>
+  </div>
+  <a class="skip" href="#main" inert>跳至正文</a>
+  <header id="header" inert></header>
+  <main id="main" tabindex="-1" inert></main>
+  <footer id="footer" inert></footer>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

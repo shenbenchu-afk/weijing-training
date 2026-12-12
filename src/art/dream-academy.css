@@ -1,0 +1,149 @@
+/* The sky terrace borrows its ink from the book and the enamel stars.
+   Styles are scoped to this section so leaving it also changes the toolbar. */
+html[data-theme=dream]:has(body[data-section=heroes]) {background:#dfedf6}
+html[data-theme=dream] body[data-section=heroes] {
+  --asset-paper:#f7fcfc;--asset-ink:#183c52;--asset-edge:#b4b7b4;
+  --asset-muted:#536a78;--asset-accent:#1e657a;
+}
+[data-theme=dream] body[data-section=heroes] :is(#header,#footer) {
+  --mark-color:#235071;--mark-glint:#bf8949;--line:#b7cbd0;
+  --ink:#203e59;--muted:#495d73;--surface:#fffdf3;--accent:#1e547d;
+  border-color:#bb995e;color:var(--ink);
+  background:linear-gradient(107deg,#fff9eb,#ebf6fe 48%,#fff9ee);
+}
+[data-theme=dream] body[data-section=heroes] :is(.nav-link[aria-current],.footer-word) {color:#1c5381}
+[data-theme=dream] body[data-section=heroes] .nav-link[aria-current] {background:linear-gradient(0deg,#77b8dc2b,transparent 60%)}
+[data-theme=dream] body[data-section=heroes] .nav-link[aria-current]::after {
+  background:radial-gradient(circle,#bc8a44 0 2px,transparent 3px),
+    linear-gradient(90deg,transparent,#aa843b 38%,transparent 39% 61%,#aa843b 62%,transparent) center/100% 1px no-repeat;
+}
+[data-theme=dream] body[data-section=heroes] .theme-trigger {background:#fffdf7}
+[data-theme=dream] body[data-section=heroes] .header-popover,
+[data-theme=dream] body[data-section=heroes] :is(#notice,.shell-tools [data-hint]::after) {
+  color:#24405e;border-color:#bd9e75;background:#f5faff;box-shadow:0 6px 22px #183b5a35,inset 0 0 0 3px #fffcef;
+}
+[data-theme=dream] body[data-section=heroes] .header-popover .theme-option[aria-pressed=true] {
+  background:linear-gradient(105deg,#dfedf4,#e5edf8);color:#154e73;
+}
+[data-theme=dream] body[data-section=heroes] :is(.lib-asset-preview,.lib-dream .lib-dialog) {
+  box-shadow:1px 3px 0 #849dad,0 11px 25px #1f44612b;
+}
+[data-theme=dream] body[data-section=heroes] .lib-dream .lib-dialog::backdrop {background:#182d49ad}
+
+.workspace.dream-interior.workspace-heroes {
+  --ink:#1e364c;--muted:#4a6077;--accent:#205d82;--raspberry:#1c627d;
+  --surface:#fffcf3;--line:#c2d1d8;--gold:#af824d;--academy-rule:#c99e5e;
+  background:#accad8;
+}
+.workspace.dream-interior.workspace-heroes::before {background:none}
+.dream-interior.workspace-heroes .section-mast {
+  color:#163d68;background:radial-gradient(ellipse 22% 60% at 50% 52%,#fff9edf5 4%,#f0f8ff8a 64%,transparent);
+}
+.dream-interior.workspace-heroes .section-mast::after {display:none}
+.dream-interior.workspace-heroes .motto-cn {text-shadow:0 1px 1px #fff8de,0 0 7px #fff7e3}
+.dream-interior.workspace-heroes .motto-en {color:#224978;text-shadow:0 0 5px #fff,0 0 4px #fff}
+.dream-interior.workspace-heroes .section-motto::before,
+.dream-interior.workspace-heroes .section-motto::after {
+  top:25%;height:16px;background:#a87a41;
+  clip-path:polygon(0 50%,8% 40%,13% 0,18% 40%,26% 50%,100% 50%,95% 56%,26% 56%,18% 65%,13% 100%,8% 65%);
+}
+.dream-interior.workspace-heroes :is(.page-crumb,.mast-account) {
+  background:linear-gradient(118deg,#fffcf4f7,#f3fbfff0);border-color:#c39d6b;
+  color:#274861;box-shadow:0 2px 5px #254b7121;
+}
+.dream-interior.workspace-heroes .lib-dream.illustrated-library .library-margin-art img {
+  filter:drop-shadow(1px 2px 1px #191b3954) drop-shadow(0 6px 6px #10243947);
+}
+.workspace-heroes.dream-route-hero .illustrated-library[data-painted=left]:not(:has(.lib-reading,.lib-build)) .lib-hero-detail {
+  margin-top:clamp(8px,calc(25svh - 178px),104px);
+}
+.workspace-heroes.dream-route-hero .illustrated-library[data-painted=left]>.library-margin-art::after {
+  content:"";position:absolute;left:18%;right:23%;bottom:-4%;height:5%;
+  background:radial-gradient(ellipse,#1a293566,transparent 69%);z-index:-1;pointer-events:none;
+}
+.dream-interior.workspace-heroes .lib-dream.illustrated-library {
+  --reading-key:#225e80;--reading-rule:#a4b9c780;--folio-brass:#ba8a4e;
+  --folio-paper:linear-gradient(125deg,#fffdf5fa,#fbfffffa 50%,#e8f3f9fb);
+}
+.dream-interior.workspace-heroes .lib-dream :is(.lib-panel,.lib-hero-head) {
+  color:var(--ink);border:1px solid #b5a47e;border-radius:6px 20px 6px 16px;
+  background:var(--folio-paper);box-shadow:0 2px 0 #a2b7c2,0 8px 20px #23436027;
+}
+.dream-interior.workspace-heroes .lib-dream .lib-section-head {
+  padding-bottom:11px;border-bottom:1px solid var(--reading-rule);margin-bottom:12px;
+}
+.dream-interior.workspace-heroes .lib-dream :is(.lib-section-head h2,.lib-build h3,.lib-read-title) {color:#214971}
+.dream-interior.workspace-heroes .lib-dream .lib-hero-head {background:linear-gradient(117deg,#fffbf1,#e1f3fc 60%,#f9fcff)}
+.dream-interior.workspace-heroes .lib-dream .lib-tab[aria-current] {
+  color:#fff9e9;background:linear-gradient(105deg,#213f6a,#2e6786);border-color:#34587d;
+  box-shadow:inset 0 -2px 0 #d8b47667;
+}
+.dream-interior.workspace-heroes .lib-dream .lib-prose blockquote {border-color:#6096aa;background:#e2f2f3;border-radius:0 9px 9px 0}
+.dream-interior.workspace-heroes .lib-dream :is(.lib-zoom,.lib-asset-button) {
+  background:#ffffffbc;border:1px solid #b8cdd6;border-radius:3px 10px;
+}
+.dream-interior.workspace-heroes .lib-dream :is(.lib-zoom,.lib-asset-button):is(:hover,:focus-visible) {
+  border-color:var(--reading-key);background:#e5f3fc;
+}
+.dream-interior.workspace-heroes .lib-dream :is(.lib-article-link,.lib-opponent):is(:hover,:focus-visible) {
+  background:linear-gradient(90deg,#d3eaf88c,transparent);
+}
+.dream-interior.workspace-heroes .lib-dream .lib-icon-group h4 {color:var(--muted)}
+
+/* Eight round portrait miniatures sit on facing pages. The bookmark is
+   painted on their central seam, outside the two interactive columns. */
+.workspace.dream-route-heroes .illustrated-library[data-view=heroes] {
+  --art-floor:min(86svh,calc(45svh + 31vw));--ink-height:min(66svh,845px,calc(86svh - 164px));padding-block:clamp(12px,3.6svh,48px) 0;
+}
+.workspace.dream-route-heroes .library-page.lib-dream .lib-hero-pool {
+  --pool-pad:clamp(16px,1.8vw,30px);position:relative;isolation:isolate;
+  padding:var(--pool-pad);border:1px solid #b99157;border-radius:7px 25px;
+  background:linear-gradient(95deg,#fffbef,#fffef8 39%,#f5f1e7 49%,#fcf8eb 51%,#fffef8 60%,#f3faff);
+  box-shadow:inset 0 0 0 4px #fffdf6,inset 0 0 0 5px #d5ba8878,0 3px 0 #f5e4c6,0 5px 0 #9b7746,0 9px 0 -1px #254e78,0 14px 25px #13274638;
+}
+.dream-route-heroes .lib-hero-pool .lib-section-head {align-items:baseline}
+.dream-route-heroes .lib-dream .lib-hero-pool .lib-section-head {border-color:#c7af80;margin-bottom:0;padding-bottom:13px}
+.dream-route-heroes .lib-hero-pool::after {
+  content:"";position:absolute;top:-4px;left:50%;translate:-50%;pointer-events:none;
+  width:clamp(22px,2.15vw,34px);height:clamp(43px,4.4vw,69px);
+  background:url('/public/assets/scenery/dream-bookmark.svg') top center/100% 100% no-repeat;
+  filter:drop-shadow(1px 2px 1px #40312144);
+}
+.dream-route-heroes .lib-dream .lib-roster {
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 clamp(14px,2.05vw,34px);align-items:stretch;
+}
+.dream-route-heroes .lib-roster::before {
+  content:"";position:absolute;inset:6px auto 0 50%;width:1px;pointer-events:none;
+  background:linear-gradient(#d3b8874f,#d3b887,#d3b8874f);
+}
+.dream-route-heroes .dream-roster-column {min-width:0;border-bottom:1px solid #c7af80}
+.dream-route-heroes .lib-roster .lib-hero-link:nth-child(n) {
+  display:flex;align-items:center;justify-content:start;min-width:0;flex-wrap:nowrap;
+  padding:8px clamp(5px,.7vw,12px);min-height:clamp(73px,5.85vw,100px);
+  gap:clamp(8px,1vw,17px);border:0;border-radius:0;background:none;box-shadow:none;
+}
+.dream-route-heroes .dream-roster-column .lib-hero-link+.lib-hero-link {border-top:1px solid #ddd6c6}
+.dream-route-heroes .lib-roster .lib-portrait {
+  width:clamp(37px,3.85vw,58px);height:auto;aspect-ratio:1;border-radius:50%;outline:1px solid #b6935a;
+  outline-offset:2px;border:2px solid #fff9e9;flex:none;transition:outline-color .2s,filter .2s;
+}
+.dream-route-heroes .lib-roster .lib-hero-label {display:grid;min-width:0;gap:3px}
+.dream-route-heroes .lib-roster .lib-hero-label strong {font:650 clamp(16px,1.4vw,24px)/1.3 var(--display);color:#244363}
+.dream-route-heroes .lib-roster .lib-hero-label small {font-size:12px;color:var(--muted);line-height:1.4}
+.dream-route-heroes .lib-roster .lib-arrow {font-size:16px;margin-left:auto;flex:none;color:#346487}
+.dream-route-heroes .lib-roster .lib-hero-link:is(:hover,:focus-visible) {
+  background:linear-gradient(90deg,#e9f6fd,#f4f9f9 70%,transparent);box-shadow:inset 2px 0 #5487a0;
+}
+.dream-route-heroes .lib-roster .lib-hero-link:is(:hover,:focus-visible) .lib-portrait {
+  outline-color:#486fa6;filter:brightness(1.08);
+}
+@media(max-aspect-ratio:8/5) {
+  .workspace.dream-route-heroes .illustrated-library[data-view=heroes] {
+    padding-top:clamp(21px,calc(28svh - 15vw),14svh);
+  }
+}
+@media(max-height:750px) {
+  .workspace.dream-route-heroes .illustrated-library[data-view=heroes]{padding-top:10px;--ink-height:min(63svh,calc(86svh - 154px))}
+}
+

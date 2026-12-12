@@ -1,0 +1,159 @@
+/* Reserve the horizon for the painting. The directory and titles have real
+   grid tracks even on short phones, so they never cover one another. */
+#main .art-home {
+  font-family:var(--body);
+  --floor:clamp(18px,3.6svh,42px);
+  --directory:clamp(236px,32svh,320px);
+  --gutter:max(4.6vw,var(--edge));
+  --hero:calc(100% - var(--directory) - var(--floor));
+  display:grid;grid-template-columns:100%;grid-template-rows:minmax(0,1fr) var(--directory);
+  padding:0 var(--gutter) var(--floor);gap:0;
+  height:calc(100svh - var(--top) - var(--foot));min-height:510px;
+}
+#main .art-home .home-links {
+  position:relative;inset:auto;transform:none;grid-area:2/1;align-self:stretch;justify-self:center;
+  width:min(100%,590px);height:auto;gap:clamp(9px,2.7vw,16px);padding:0;
+}
+#main .art-home .home-words {margin:0;max-width:100%;padding:0}
+#main .art-home .home-title {font-size:clamp(34px,10.6vw,56px);margin:7px 0 8px}
+#main .art-home .home-kicker {font-size:clamp(10.5px,2.9vw,13px);line-height:1.35;min-height:0}
+#main .art-home .home-subtitle {font-size:clamp(12px,3.25vw,15px)}
+#main .art-home .home-entry {min-width:0;transition:scale .14s ease,filter .18s}
+#main .art-home .home-entry:active {scale:.965;filter:brightness(1.12)}
+#main .art-home:not(.home-minimal) .home-entry {
+  display:grid;grid-template-columns:auto auto;place-content:center;justify-items:start;
+  padding:5px 0 2px;gap:5px clamp(5px,1.8vw,14px);align-items:center;top:auto;translate:none;
+}
+#main .art-home:not(.home-minimal) .entry-copy {display:contents}
+#main .art-home:not(.home-minimal) .entry-copy strong {
+  position:relative;font-size:clamp(16px,4.6vw,23px);letter-spacing:.035em;line-height:1.3;z-index:5;
+}
+#main .art-home:not(.home-minimal) .entry-copy>span {
+  grid-column:1/-1;justify-self:center;text-align:center;position:relative;z-index:5;
+  font-size:clamp(12px,3.16vw,14px);max-width:10em;line-height:1.5;text-wrap:balance;
+}
+#main .art-home:not(.home-minimal) .entry-arrow {display:none}
+#main .art-home:not(.home-minimal) .entry-art {justify-self:end;width:clamp(32px,9.7vw,48px);height:auto;aspect-ratio:1}
+#main .art-home .entry-copy::after {display:none}
+#main .home-entry .entry-emblem {transform:none}
+#main .home-arena {--cap:clamp(46px,7.5svh,78px);--floor:clamp(14px,2.7svh,38px)}
+#main .home-arena .home-words {
+  top:clamp(10px,calc((var(--hero) - 35svh) * .22),62px);left:50%;transform:translateX(-50%);
+  padding-top:var(--cap);
+}
+#main .home-arena .finals-cup {width:var(--cap);bottom:auto;top:-4px}
+#main .home-arena .home-title {font-size:clamp(34px,min(11vw,5.5svh),56px)}
+#main .home-arena .home-kicker {letter-spacing:.18em}
+#main .home-arena .home-kicker::before,#main .home-arena .home-kicker::after {margin-inline:9px}
+#main .arena-home-light {background:linear-gradient(0deg,#050f23f7 3%,#0a153765 41%,transparent 70%),radial-gradient(ellipse at 50% 8%,#06132d8c,transparent 62%)}
+#main .arena-environment {object-position:37% 43%}
+#main .arena-home-figure.paint {
+  right:auto;left:50%;translate:-48% 0;bottom:calc(var(--floor) + var(--directory) - 25px);
+  width:min(109%,640px);height:calc(var(--hero) - var(--cap) - 90px);object-position:center bottom;
+  mask-image:linear-gradient(0deg,transparent,#000 40px);
+}
+#main .home-arena .home-entry {--cut:13px}
+#main .home-arena .home-entry::after {background-size:2px 40%,16px 4px,auto,auto,auto;background-position:left center,right 11px top 9px,center,center,center}
+#main .home-arena .entry-art {filter:drop-shadow(0 0 8px color-mix(in srgb,var(--strip) 35%,transparent))}
+#main .home-arena .entry-emblem {width:120%;height:120%}
+#main .arena-home-trim {height:calc(.46 * var(--floor))}
+
+/* Gwen's original two clipped hands hold the upper-right corner of the
+   directory. The doll sits on the opposite edge of the same row. */
+#main .home-dream {--floor:clamp(22px,3.7svh,46px);--gutter:max(5.45vw,18px,var(--edge))}
+#main .home-dream .dream-game-title {align-self:start;top:clamp(48px,7svh,91px)}
+#main .home-dream .dream-title-crown {height:47px;width:217px;top:-39px}
+#main .home-dream .home-kicker {display:none}
+#main .home-dream .home-title {margin:0 0 4px}
+#main .home-dream .home-subtitle {letter-spacing:.19em;font-size:clamp(11px,2.8vw,14px)}
+#main .home-dream .dream-garden-backdrop {object-position:68% 42%}
+#main .home-dream .dream-garden-vignette {background:radial-gradient(ellipse at 50% 10%,#fff3e9e8,transparent 58%),linear-gradient(0deg,#a13b699e,transparent 44%)}
+#main .home-dream .home-links {container-type:normal;gap:12px 10px}
+#main .home-dream .home-entry {border-radius:27px 8px 27px 8px}
+#main .home-dream .home-entry::before {inset:5px;border-radius:23px 4px 23px 4px}
+#main .home-dream .home-entry::after {opacity:.24}
+#main .home-dream .entry-copy .entry-clause {white-space:normal}
+#main .home-dream .entry-matches {
+  --character-width:min(65vw,320px,calc((100svh - var(--top) - var(--foot) - var(--directory) - var(--floor) - clamp(133px,18.6svh,195px)) * .85));
+  --hand-inset:calc(.61 * var(--character-width) + 4%);
+}
+#main .home-dream .dream-menu-doll {width:clamp(78px,24vw,142px);left:13%}
+#main .home-dream .dream-card-face {border-radius:27px 8px 27px 8px}
+#main .home-dream .entry-matches :is(.entry-art, .entry-copy>*) {z-index:6}
+#main .home-dream .entry-matches::before {z-index:4}
+#main .home-dream .dream-card-ledge {left:17px}
+#main .home-dream .cherry-fall {height:100%}
+
+/* Leave the warm centre of the diagonal unobstructed. */
+#main .home-star {--directory:clamp(214px,30svh,300px);--floor:clamp(23px,4.6svh,64px)}
+#main .home-star .star-wallpaper {inset:0;width:100%;height:100%;transform:none;object-fit:cover;object-position:center}
+#main .home-star::before {background:linear-gradient(180deg,#060d2140 5%,transparent 34% 51%,#070f26bb 81%,#070e23c7)}
+#main .home-star::after {display:none}
+#main .home-star .star-heading {align-self:start;top:27%;translate:5% -50%}
+#main .home-star .home-words::before {inset:-25% -20%;background:radial-gradient(ellipse,#0b1531b3,transparent 72%)}
+#main .home-star .home-title {font-size:clamp(35px,9.8vw,50px);letter-spacing:.09em}
+#main .home-star .sky-motion {--stream-x:35%;--stream-y:38%}
+#main .home-star .sky-tail:nth-child(1) {left:22%;top:31%}
+#main .home-star .sky-tail:nth-child(2) {left:29%;top:30%}
+#main .home-star .sky-tail:nth-child(3) {left:31%;top:35%}
+#main .home-star .comet-train {width:clamp(90px,27vw,170px);height:8px}
+#main .home-star .home-links {gap:12px}
+#main .home-star .home-entry {background:linear-gradient(117deg,#081932ec,#121d3cbd 72%,#12214199)}
+#main .home-star .home-entry::after {
+  inset:0;width:100%;height:100%;opacity:.65;
+  background:linear-gradient(var(--starlight),transparent) left top / 1px 19px no-repeat,
+    linear-gradient(270deg,var(--starlight),transparent) right bottom / 22px 1px no-repeat,
+    linear-gradient(0deg,var(--starlight),transparent) right bottom / 1px 16px no-repeat;
+}
+#main .home-star .entry-copy strong {color:var(--starlight)}
+#main .home-star .entry-copy>span {color:#f0f3fc}
+
+#main .home-minimal {--directory:clamp(300px,48svh,470px);--floor:clamp(22px,5svh,72px);--min-inset:0px;--gutter:max(7vw,var(--edge))}
+#main .home-minimal .horizon-lines {width:158%;left:-29%;object-fit:contain}
+#main .home-minimal .home-title {font-family:var(--body);margin-top:0;letter-spacing:.1em}
+#main .home-minimal .home-links {grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:0}
+#main .home-minimal .home-entry {padding:0 4px;gap:clamp(12px,4vw,25px)}
+#main .home-minimal .entry-art {width:clamp(31px,8.5vw,46px)}
+#main .home-minimal .entry-copy {gap:4px}
+#main .home-minimal .entry-copy strong {font-size:clamp(17px,4.5vw,21px)}
+#main .home-minimal .entry-copy>span {font-size:clamp(12px,3.26vw,15px)}
+#main .home-minimal .home-entry .entry-arrow {transform:none}
+#main .home-minimal .home-entry:not(:active)::after {opacity:0}
+@media (max-height:660px) {
+  #main .art-home {--directory:210px;--floor:16px;min-height:466px}
+  #main .home-dream {--floor:20px;min-height:468px}
+  #main .home-dream .dream-game-title {top:39px}
+  #main .home-dream .dream-title-crown {top:-32px;height:39px}
+  #main .home-dream .entry-matches {--character-width:clamp(110px,calc(100svh - 462px),170px)}
+  #main .home-minimal {--directory:279px}
+  #main .art-home:not(.home-minimal) .entry-art {width:31px}
+  #main .art-home:not(.home-minimal) .home-entry {row-gap:3px}
+  #main .home-star .star-heading {top:34%}
+}
+@media (orientation:landscape) and (max-height:540px) and (min-width:540px) {
+  #main .art-home {
+    min-height:290px;--directory:auto;--floor:0px;--gutter:max(3vw,var(--edge));
+    grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);grid-template-rows:100%;column-gap:14px;
+  }
+  #main .art-home .home-links {grid-area:1/2;height:auto;align-self:center;min-height:232px;gap:10px}
+  #main .art-home .home-title {font-size:32px}
+  #main .home-arena .home-words {top:6%;left:24%;padding:0}
+  #main .home-arena .finals-cup {left:8%;top:100%}
+  #main .home-arena .arena-home-figure {width:46%;left:23%;bottom:-12px;height:67%}
+  #main .home-dream .dream-game-title {top:15%}
+  #main .home-dream .home-subtitle {font-size:11px}
+  #main .home-dream .dream-title-crown {height:35px;top:-28px}
+  #main .home-dream .dream-figure-plane {position:absolute;inset:calc(100% + 158px) auto auto -259%;width:100%}
+  #main .home-dream .dream-figure-plane :is(.dream-card-face,.dream-card-ledge,.dream-contact-shadow) {display:none}
+  #main .home-dream .dream-menu-doll {top:calc(100% + 135px);left:-156%;width:min(10vw,72px)}
+  #main .art-home:not(.home-minimal) .entry-copy>span {font-size:clamp(12px,1.65vw,14px)}
+  #main .home-minimal .home-links {gap:0;height:94%}
+  #main .art-home:not(.home-minimal) .entry-copy strong {font-size:clamp(16px,2.4vw,20px)}
+  #main .home-arena .home-subtitle {font-size:12px}
+  #main .home-star .home-kicker {letter-spacing:.08em;font-size:11px}
+  #main .home-star .home-kicker::before,#main .home-star .home-kicker::after {display:none}
+  #main .home-star .star-heading {align-self:center;top:auto;translate:none}
+  #main .home-star .home-subtitle {font-size:13px}
+  #main .home-star .star-wallpaper {object-position:50% 47%}
+  #main .home-dream .entry-matches {--character-width:clamp(119px,20vw,144px)}
+}

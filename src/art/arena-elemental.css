@@ -1,0 +1,102 @@
+/* Both players inhabit one painting. The fractured bars and elemental
+   current share a horizon, with the flagstones starting at 83% height. */
+.workspace.arena-interior.arena-review[data-art=arena-chain-full] {
+  --arena-landscape:url('/public/assets/scenery/arena-breach.webp');
+  --vault-top:clamp(0px,calc(42svh - 24vw),67px);
+  --vault-shade:linear-gradient(180deg,#0b1028ab,transparent 32%,transparent 75%,#1418353b);
+  background:#10192e;
+}
+.workspace.arena-interior.arena-review[data-art=arena-chain-full]::before {
+  background:var(--vault-shade),var(--arena-landscape) center bottom / 100% calc(100% - var(--vault-top)) no-repeat;
+}
+[data-theme=arena] body[data-route=review] :is(#header,#footer) {
+  --mark-glint:#b6a3ff;--mark-color:#f6e6ff;--surface:#1d233e;--ink:#f8f6ff;
+  --muted:#d1d3e9;--accent:#e0d4ff;--line:#625d8b;
+  background:linear-gradient(105deg,#211939,#131e36 45%,#19283e 78%,#34263a);border-color:#706b92;
+}
+[data-theme=arena] body[data-route=review] .nav-link[aria-current] {color:#ffebce}
+[data-theme=arena] body[data-route=review] .nav-link[aria-current]::after {
+  background:linear-gradient(90deg,#c59bff,#bae7ff,#ffbf83);
+}
+.arena-interior.arena-review .section-mast:not(.arena-opening) {
+  background:linear-gradient(180deg,#0c102864,transparent);border:0;
+}
+.arena-interior.arena-review .section-mast:not(.arena-opening)::after {display:none}
+.arena-interior.arena-review .section-mast :is(.page-crumb,.mast-account) {
+  width:fit-content;padding:4px 9px;background:#11152ecc;
+  color:#f8f5ff;border-inline-start:2px solid #ceb9ff;
+}
+.arena-interior.arena-review .section-mast .mast-account {
+  left:auto;right:max(4.1vw,calc((100% - 1640px)/2));top:15px;bottom:auto;border-inline-start-color:#ffbf80;
+}
+.arena-interior.arena-review .section-mast .mast-account b {color:#ffdcaf}
+.arena-interior.arena-review .motto-en {color:#dcd9ff}
+.arena-review .library-page.lib-arena.illustrated-library[data-painted=both] {
+  --leaf-width:clamp(510px,50vw,812px);--art-floor:89svh;
+  --ink-height:min(56svh,calc(var(--art-floor) - 183px),845px);
+  --folio-panel:radial-gradient(ellipse at 0 32%,#9e60d724,transparent 61%),
+    radial-gradient(ellipse at 100% 5%,#cb754021,transparent 45%),
+    linear-gradient(110deg,#252243f8,#151e36f7 50%,#162f43f5);
+  --reading-key:#e0ceff;--reading-rule:#a3b2dc5c;--folio-muted:#cdd5ee;--line:#656f94;
+  --folio-ink:#f3f5ff;--folio-brass:#ffdaa0;
+}
+.arena-interior.arena-review .library-page.lib-arena.illustrated-library .lib-reading {
+  background:var(--folio-panel);
+  border:1px solid #9d9fd27a;border-left-color:#c4a5fab5;border-right-color:#89cbecac;
+  box-shadow:inset 0 1px #ece5ff26,0 14px 36px #09092165;
+  backdrop-filter:blur(12px);
+}
+.arena-interior.arena-review .lib-reading::before {
+  content:"";position:absolute;inset:0 0 auto;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,#b390fe,#d4c9ff 30%,#94c5fa 73%,#ffd390);
+}
+.arena-interior.arena-review .lib-reading :is(.lib-read-title,.lib-prose h2,.lib-prose h3) {color:#fff1dc}
+.arena-interior.arena-review .lib-arena .lib-prose blockquote {
+  background:linear-gradient(98deg,#b384ff1c,#80dcff0e);color:#fff3e5;border-color:#bdadff;
+}
+.arena-interior.arena-review .lib-reading .lib-zoom {background:#161e37;border:1px solid #8c9aba99}
+.arena-interior.arena-review .lib-arena .lib-related {border-color:var(--reading-rule)}
+
+/* The light attached to each silhouette and the two contact shadows use
+   the transparent drawing's coordinates. Only the paper scrolls. */
+.workspace.arena-review .illustrated-library>.library-margin-art[data-art=arena-chain-full] {
+  --wing-lip:clamp(14px,1.6vw,24px);
+}
+.workspace.arena-review .illustrated-library>.library-margin-art[data-art=arena-chain-full] img.paint {
+  filter:drop-shadow(0 0 1px #dabdfd) drop-shadow(-3px 0 12px #cb95ef78);
+}
+.workspace.arena-review .illustrated-library>.library-margin-art[data-art=arena-chain-full]::before {
+  content:"";display:block;position:absolute;inset:-18.5745% 0 auto -40%;aspect-ratio:420/570;z-index:-1;
+  background:url('/public/assets/scenery/arena-fracture.svg') center/contain no-repeat;pointer-events:none;mask-image:none;
+}
+.workspace.arena-review .illustrated-library>.library-margin-art[data-art=arena-chain-full]::after {
+  bottom:-2%;left:-9%;width:114%;height:10%;
+  background:radial-gradient(ellipse 16% 28% at 16% 40%,#121122e8,transparent),
+    radial-gradient(ellipse 25% 39% at 74% 74%,#0f0c22ea,#252042ac 56%,transparent);
+}
+.workspace.arena-review .illustrated-library>.library-margin-art[data-art=arena-elements-full] {
+  --wing-lip:clamp(18px,2vw,30px);
+}
+.workspace.arena-review .illustrated-library>.library-margin-art[data-art=arena-elements-full] img.paint {
+  transform:scaleX(-1);filter:drop-shadow(0 1px 2px #101532bb) drop-shadow(0 0 12px #f7c58260);
+}
+.workspace.arena-review .illustrated-library>.library-margin-art[data-art=arena-elements-full]::after {
+  transform:scaleX(-1);inset:auto 0 -1.5%;height:12%;
+  background:radial-gradient(ellipse 25% 18% at 15% 84%,#09132afb,transparent),
+    radial-gradient(ellipse 16% 17% at 91% 32%,#0c141ff5,transparent);
+}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion=full]:not([data-hidden=true]) .arena-review .library-margin-art[data-art=arena-chain-full]::before {
+    animation:stone-flare 4.8s ease-in-out infinite;
+  }
+}
+@keyframes stone-flare {
+  0%,100% {opacity:.82}
+  50% {opacity:1}
+}
+
+@media (max-width: 899.98px), (pointer:coarse) and (max-width:1024px) and (max-height:540px) {
+  .workspace.arena-interior.arena-review[data-art=arena-chain-full] {
+    --arena-landscape:url('/public/assets/scenery/arena-breach-960.webp');
+  }
+}

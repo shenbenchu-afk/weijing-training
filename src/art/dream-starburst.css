@@ -1,0 +1,71 @@
+/* The left figure floats across from the matchup cards. Align its centre
+   to the reading area, not its lowest boot to the bottom of the screen. */
+.workspace.dream-route-hero.dream-interior[data-backdrop=dream-wishflight] .dream-garden-backdrop {
+  object-position:90% 54%;
+}
+.workspace.dream-route-hero.dream-interior[data-backdrop=dream-wishflight]::before {
+  background:linear-gradient(180deg,#121a5363,transparent 27%,transparent 74%,#16114347),
+    radial-gradient(ellipse 27% 42% at 11% 48%,#13176778,transparent);
+}
+.workspace.dream-route-hero[data-backdrop=dream-wishflight] .illustrated-library>.library-margin-art[data-art=dream-lane] {
+  --ink-height:min(55svh,740px);
+  --flight-axis:clamp(350px,47svh,650px);
+  --art-floor:min(92svh,calc(var(--flight-axis) + var(--portrait-width) / (2 * var(--image-aspect))));
+}
+.workspace.dream-route-hero.dream-interior[data-backdrop=dream-wishflight] .lib-dream.illustrated-library {
+  --folio-paper:linear-gradient(115deg,#202d67f0,#322b61ed 54%,#552d65eb);
+  --night-rim:#ffd6d5b5;--reading-rule:#f5bdc854;
+  --reading-key:#ffdab0;--muted:#f1e1ff;
+}
+.workspace.dream-route-hero.dream-interior[data-backdrop=dream-wishflight] .lib-dream.illustrated-library .lib-hero-head {
+  background:linear-gradient(114deg,#212d68f7,#35295df5 49%,#642f65f2);
+  border-color:#ffccd9ba;
+}
+.workspace.dream-route-hero.dream-interior[data-backdrop=dream-wishflight] .lib-dream.illustrated-library .library-margin-art img {
+  filter:drop-shadow(0 7px 8px #1213468f) drop-shadow(0 0 10px #ff99d03d);
+}
+.workspace.dream-route-hero.dream-interior[data-backdrop=dream-wishflight] .illustrated-library .library-margin-art::after {display:none}
+[data-theme=dream] body:has(.dream-route-hero[data-backdrop=dream-wishflight]) :is(#header,#footer) {
+  background:linear-gradient(110deg,#161f53,#2b2556 55%,#522659);
+  --mark-glint:#ffafab;--mark-color:#ffdfad;border-color:#edacd887;
+}
+.workspace.dream-route-hero[data-backdrop=dream-wishflight] .illustrated-library[data-painted=left] .lib-lane-layout {
+  grid-template-columns:clamp(170px,28%,218px) minmax(0,1fr);
+}
+@media(max-width:975px) {
+  .workspace.dream-route-hero[data-backdrop=dream-wishflight] .illustrated-library[data-painted=left] {
+    --optical-shift:34px;
+  }
+  .workspace.dream-route-hero.dream-interior[data-backdrop=dream-wishflight] .dream-garden-backdrop {
+    object-position:84% 54%;
+  }
+}
+
+/* The fox and her familiar hover above the near cloud bank. The gold
+   star on the distant citadel sits in the margin opposite the portrait. */
+.workspace.dream-route-hero.dream-interior[data-backdrop=dream-heartflight] .dream-garden-backdrop {
+  object-position:80% 50%;
+}
+.workspace.dream-route-hero.dream-interior[data-backdrop=dream-heartflight]::before {
+  background:linear-gradient(180deg,#1515355e,transparent 30%,transparent 75%,#1a1f5038);
+}
+.workspace.dream-route-hero.dream-interior[data-backdrop=dream-heartflight] .lib-dream.illustrated-library {
+  --folio-paper:linear-gradient(122deg,#253369f5,#312960f2 50%,#482c60ee);
+  --night-rim:#fdd6e6b0;--reading-rule:#ffcbd758;--reading-key:#ffdbbc;
+}
+.workspace.dream-route-hero.dream-interior[data-backdrop=dream-heartflight] .lib-dream.illustrated-library .lib-hero-head {
+  background:linear-gradient(112deg,#222d66f5,#37336df5 46%,#623864ed);
+  border-color:#fdd6e6bb;
+}
+.workspace.dream-route-hero[data-backdrop=dream-heartflight] .illustrated-library>.library-margin-art[data-art=dream-opponent] {
+  --ink-height:min(62svh,820px);
+  --art-floor:min(84svh,calc(55svh + var(--portrait-width) / (2 * var(--image-aspect))));
+}
+.workspace.dream-route-hero.dream-interior[data-backdrop=dream-heartflight] .lib-dream.illustrated-library .library-margin-art img {
+  filter:drop-shadow(0 5px 8px #25174a88) drop-shadow(0 0 12px #ffa4d54f);
+}
+.workspace.dream-route-hero[data-backdrop=dream-heartflight] .illustrated-library>.library-margin-art[data-art]::after {display:none}
+[data-theme=dream] body:has(.dream-route-hero[data-backdrop=dream-heartflight]) :is(#header,#footer) {
+  background:linear-gradient(110deg,#191d4a,#272657 54%,#4f2c57);
+  --mark-glint:#ffbac1;--mark-color:#ffe1b9;border-color:#edb6df80;
+}

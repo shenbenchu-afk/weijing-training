@@ -1,0 +1,253 @@
+@import './library-build.css';
+@import './library-reader.css';
+
+/* Use the same paper, ornaments and character assignments as the desktop
+   scenes. On a phone the margins meet above the paper, outside tap targets. */
+#main .library-page {
+  --page-pad: clamp(14px, 4vw, 23px);
+  --library-gap: 12px;
+  overflow-wrap: anywhere;
+}
+#main .illustrated-library {
+  display: block;
+  padding: 0;
+  --art-rise: clamp(122px, 37vw, 188px);
+}
+#main .illustrated-library[data-view=hero] { --art-rise: clamp(98px, 29vw, 146px) }
+#main .illustrated-library[data-view=review] { --art-rise: clamp(90px, 26vw, 132px) }
+#main .illustrated-library:not([data-painted=none]) { padding-top: var(--art-rise) }
+#main .illustrated-library > .library-margin-art {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  margin: 0;
+  width: min(66%, calc(1.8 * var(--art-rise)));
+  height: calc(var(--art-rise) + 5px);
+  overflow: clip;
+  translate: -50% 0;
+  z-index: 0;
+}
+#main .illustrated-library[data-painted=both] > .library-margin-art {
+  width: min(51%, calc(1.45 * var(--art-rise)));
+  translate: -96% 0;
+}
+#main .illustrated-library[data-painted=both] > .margin-right { translate: -4% 0 }
+#main .illustrated-library > .library-margin-art > img.paint {
+  object-fit: cover;
+  object-position: center top;
+}
+#main .library-margin-art::before, #main .library-margin-art::after { display: none }
+#main .illustrated-library > [data-art=arena-training-knight-full] { width: min(41%, calc(1.05 * var(--art-rise))) }
+#main .illustrated-library > [data-art=arena-lane] img.paint { object-position: center 31% }
+#main .illustrated-library > [data-art=dream-heroes] { translate: -48% 0 }
+@media (max-height: 480px) {
+  #main .illustrated-library:not([data-painted=none]) { --art-rise: 78px }
+}
+
+#main .library-page :is(.lib-tab,.lib-text-link,.lib-back) { min-height: 44px }
+#main .library-page :is(.lib-article-link,.lib-hero-link,.lib-opponent,.lib-asset-button,.lib-tab,.lib-related-match):active {
+  opacity: .78;
+}
+#main .library-page .lib-empty {
+  padding: var(--page-pad);
+  color: var(--ink);
+}
+#main .library-page > .lib-empty, #main .lib-hero-detail > .lib-empty {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--border-radius);
+}
+
+/* Review lists */
+#main .lib-review-index { display: block }
+#main .illustrated-library .lib-review-index { padding: 15px var(--page-pad) 6px }
+#main .lib-review-index .lib-index-bar { display: block; margin-bottom: 10px }
+#main .lib-index-bar .lib-tabs {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 4px;
+}
+#main .lib-index-bar .lib-tab { padding: 5px 4px; justify-content: center; font-size: 15px }
+#main .lib-list-label { padding: 0 0 11px; font-size: 13px }
+#main .lib-review-index .lib-article-link {
+  grid-template-columns: 48px minmax(0,1fr) 16px;
+  grid-template-rows: auto auto;
+  gap: 0 clamp(8px, 2.7vw, 18px);
+  min-height: 0;
+  padding: 17px 0;
+  align-items: start;
+}
+#main .lib-review-index .lib-article-link:last-child { border-bottom: 0 }
+#main .lib-review-index .lib-date {
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: start;
+  width: 100%;
+  display: grid;
+  gap: 3px;
+  margin-top: 3px;
+}
+#main .lib-review-index .lib-date-year { font-size: 12px }
+#main .lib-review-index .lib-date-day { font-size: 16px }
+#main .lib-review-index .lib-date-divider { display: none }
+#main .lib-review-index .lib-arrow { grid-area: 1 / 3 / 3 / 4 }
+#main .lib-review-index .lib-relation-count {
+  grid-area: 2 / 2;
+  margin-top: 8px;
+  color: var(--accent);
+}
+#main .lib-review-index .lib-row-copy { grid-area: 1 / 2; gap: 6px }
+#main .lib-review-index .lib-row-copy strong { font-size: clamp(17px, 4.7vw, 21px); text-wrap: pretty }
+#main .lib-review-index .lib-row-copy > span { font-size: 14px; line-height: 1.6 }
+
+#main .lib-arena .lib-index-bar .lib-tabs { padding-inline: clamp(34px, 10.5vw, 58px) }
+#main .lib-arena .lib-index-bar .lib-tabs::before,
+#main .lib-arena .lib-index-bar .lib-tabs::after { width: clamp(30px, 9vw, 48px) }
+#main .lib-arena .lib-index-bar .lib-tabs::before { right: auto; left: 0 }
+#main .lib-arena .lib-index-bar .lib-tabs::after { left: auto; right: 0 }
+#main .lib-arena .lib-relation-count { color: #c0d6ff }
+#main .lib-dream .lib-review-index { padding-top: 21px }
+#main .lib-dream .lib-index-bar { margin-bottom: 0 }
+#main .lib-dream .lib-list-label {
+  padding: 11px 1px;
+  border-top: 1px solid var(--line);
+}
+#main .lib-dream .lib-review-index .lib-date-day { font-size: 14px }
+#main .lib-star .lib-index-bar { padding: 9px }
+#main .lib-star .lib-index-bar .lib-tab { gap: 9px; font-size: 14px }
+#main .lib-star .lib-index-bar .lib-tab::before { width: 29px; height: 29px }
+#main .lib-star .lib-review-index .lib-date-day { font-size: 19px }
+#main :is(.lib-minimal-dark,.lib-minimal-light) .lib-index-bar { margin-bottom: 0; padding: 0; border: 0 }
+
+/* Champion selection. Preserve the book binding in Dream and the horizontal
+   champion artwork in Arena. */
+#main .lib-roster {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 clamp(12px, 4vw, 20px);
+}
+#main .lib-roster .lib-hero-link {
+  min-height: 78px;
+  gap: clamp(8px, 2.5vw, 14px);
+  padding: 10px 3px;
+}
+#main .lib-roster .lib-hero-label {
+  grid-template-columns: minmax(0,1fr);
+  gap: 2px;
+  line-height: 1.4;
+}
+#main .lib-roster .lib-hero-label strong { font-size: clamp(16px, 4.2vw, 19px); min-width: 0 }
+#main .lib-roster .lib-hero-label small { font-size: 12px }
+#main .lib-dream .lib-hero-pool { padding: var(--page-pad) }
+#main .lib-star .lib-hero-link .lib-portrait { width: clamp(40px, 11vw, 54px); flex: none }
+#main .lib-star .lib-section-head { margin-bottom: 0 }
+#main :is(.lib-minimal-dark,.lib-minimal-light) .lib-hero-pool { padding-top: 4px }
+@media (max-width: 539px) {
+  #main .lib-roster .lib-arrow { display: none }
+}
+@media (max-width: 359px) {
+  #main .lib-roster .lib-hero-link { gap: 7px }
+  #main .lib-roster .lib-hero-label strong { font-size: 15px }
+  #main .lib-roster .lib-hero-link .lib-portrait { width: 34px; height: 34px }
+}
+#main .arena-stage-heroes {
+  --art-rise: clamp(134px, 40vw, 208px);
+  margin: 0;
+  display: block;
+  padding: var(--art-rise) 0 0;
+  min-height: 0;
+}
+#main .arena-stage-heroes::before,
+#main .arena-stage-heroes::after { display: none }
+#main .arena-stage-heroes .section-scene {
+  position: absolute;
+  inset: 0;
+  height: var(--art-rise);
+  overflow: clip;
+}
+#main .arena-stage-heroes .section-scene::before { inset: 0 }
+#main .arena-stage-heroes .section-scene .paint {
+  inset: 0;
+  height: 106%;
+  width: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+#main .arena-stage-heroes .lib-hero-pool {
+  padding: var(--page-pad) 0 0;
+  background: linear-gradient(#172945ed,#142033c4);
+  border-top: 2px solid #e8bf81;
+}
+#main .arena-stage-heroes .lib-section-head { padding-inline: var(--page-pad) }
+#main .arena-stage-heroes .lib-roster { gap: 9px }
+#main .arena-stage-heroes .lib-hero-link {
+  grid-column: auto;
+  grid-template-rows: clamp(64px, 19vw, 100px) auto;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+}
+#main .arena-stage-heroes .lib-roster .lib-hero-link .lib-portrait { width: 100%; height: 100% }
+#main .arena-stage-heroes .lib-hero-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 7px; padding: 10px 8px }
+#main .arena-stage-heroes .lib-hero-label strong { font-size: 16px }
+#main .arena-stage-heroes .lib-hero-label small { color: #c4d4e2 }
+@media (min-width: 645px) {
+  #main .arena-stage-heroes .lib-roster { grid-template-columns: repeat(4,minmax(0,1fr)) }
+  #main .arena-stage-heroes .lib-hero-link { grid-template-rows: 76px auto }
+}
+
+/* Identity, tabs and matchup directory */
+#main .lib-hero-detail { margin-top: 0 }
+#main .lib-hero-head {
+  grid-template-columns: minmax(0,1fr) auto;
+  grid-template-areas: "identity back" "tabs tabs";
+  padding: 12px;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+#main .lib-hero-head .lib-back { grid-area: back; font-size: 14px }
+#main .lib-hero-identity { grid-area: identity; gap: 12px }
+#main .lib-hero-identity > img { width: 46px; height: 46px }
+#main .lib-hero-identity h1 { font-size: 21px }
+#main .lib-hero-tabs {
+  grid-area: tabs;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  width: 100%;
+  padding: 0;
+  gap: 2px;
+  border: 0;
+}
+#main .lib-hero-tabs .lib-tab { padding: 4px 2px; font-size: clamp(14px,3.9vw,16px) }
+#main .lib-dream .lib-hero-head { border-radius: 14px 24px; padding-top: 14px; margin-bottom: 19px }
+#main .lib-dream :is(.lib-hero-head,.lib-panel) { backdrop-filter: none }
+#main .dream-route-hero .lib-dream {
+  --asset-paper: #292748;
+  --asset-ink: #fff1fa;
+  --asset-muted: #ddd8f1;
+  --asset-accent: #ffdfb0;
+  --asset-edge: #90739e;
+  --asset-radius: 17px;
+}
+#main :is(.lib-minimal-dark,.lib-minimal-light) .lib-hero-head { padding: 0; border: 0 }
+#main .lib-lane-layout { grid-template-columns: minmax(0,1fr) }
+#main .lib-lane-layout > :is(.lib-lane-index,.lib-lane-note) { grid-area: auto; padding: var(--page-pad) }
+#main :is(.lib-minimal-dark,.lib-minimal-light) .lib-lane-layout > .lib-panel { padding-inline: 0 }
+#main .lib-lane-index .lib-section-head { margin-bottom: 8px; padding-bottom: 7px }
+#main .lib-lane-index .lib-section-head h2 { font-size: 17px }
+#main .lib-lane-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(76px,1fr)); gap: 6px }
+#main .lib-opponent {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  font-size: 14px;
+  padding: 7px 0 4px;
+  border-radius: var(--border-radius);
+}
+#main .lib-opponent[aria-current] { background: color-mix(in srgb,var(--reading-key) 10%, transparent) }
+#main .lib-opponent img { width: 38px; height: 38px }
+#main .lib-opponent .lib-arrow { display: none }
+#main .lib-lane-dl { gap: 10px 13px }
+#main .lib-lane-dl dd { font-size: 15px; line-height: 1.72 }
+#main .lib-lane-note .lib-related { border-top: 1px solid var(--reading-rule); margin-top: 14px }
+#main .lib-lane-note .lib-back { display: flex; width: fit-content }
+#main .lib-lane-note .lib-text-link { font-size: 15px }

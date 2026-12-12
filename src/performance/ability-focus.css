@@ -1,0 +1,126 @@
+/* The diagram itself and the corner glyph open the same in-place view. */
+.dt-work .dt-ability .dt-section-title {align-items:center;flex-wrap:nowrap}
+.dt-work .dt-ability button.dt-diagram:not(:disabled) {
+  cursor:zoom-in;appearance:none;min-width:0;padding:0;border:0;background:none;
+}
+/* Trim the SVG's blank side margins out of the focus ring where the
+   singer reaches into the sheet. Keep the original axis and label scale. */
+.dt-work[data-skin=dream] .dt-diagram {
+  --trim:max(0px,var(--left-reach) - var(--leaf-pad) - 44px);
+  width:calc(100% - 2 * var(--trim));
+}
+.dt-work[data-skin=dream] .dt-diagram .dt-dial {width:calc(100% + 2 * var(--trim))}
+.dt-work :is(.dt-focus-trigger,.dt-focus-close) {
+  display:inline-grid;place-items:center;flex:none;
+  width:32px;height:32px;padding:0;color:var(--dt-muted);background:none;
+  border:1px solid transparent;border-radius:var(--border-radius);
+}
+.dt-work .dt-focus-trigger {margin:-3px 0}
+.dt-work :is(.dt-focus-trigger,.dt-focus-close):is(:hover,:focus-visible),
+.dt-work .dt-ability:has(.dt-diagram:is(:hover,:focus-visible)) .dt-focus-trigger {
+  background:color-mix(in srgb,var(--dt-rose) 9%,transparent);color:var(--dt-rose);border-color:var(--dt-rule);
+}
+html:has(dialog.dt-focus[open]) {overflow:hidden;scrollbar-gutter:auto}
+.dt-work .dt-focus {
+  --focus-pad:clamp(22px,3.5svh,32px);
+  --focus-edge:var(--dt-edge,var(--dt-rule));
+  --focus-paper:var(--dt-page);
+  position:fixed;inset:0;margin:auto;
+  width:min(85vw,clamp(662px,81svh,800px));max-width:calc(100vw - 36px);
+  height:min(800px,calc(422px + 36svh),calc(100svh - 76px));max-height:calc(100svh - 32px);
+  padding:0;color:var(--dt-ink);background:var(--focus-paper);
+  border:1px solid var(--focus-edge);border-radius:var(--border-radius);
+  box-shadow:0 20px 86px #040b1c42;overscroll-behavior:contain;
+}
+.dt-work .dt-focus[open] {display:grid;grid-template-rows:auto minmax(258px,1fr) auto}
+.dt-focus::backdrop {background:#070b19a8;backdrop-filter:blur(5px)}
+.dt-focus-head {
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:clamp(14px,2.2svh,22px) var(--focus-pad) 0;
+}
+.dt-focus .dt-focus-info {display:flex;align-items:baseline;gap:19px;flex-wrap:wrap}
+.dt-focus .dt-focus-head h2 {font:500 23px/1.4 var(--display);letter-spacing:.04em;color:var(--dt-strong,var(--dt-ink))}
+.dt-focus .dt-focus-head .dt-focus-context {
+  font:13px/1.5 var(--body);color:var(--dt-muted);white-space:pre-wrap;
+}
+.dt-work .dt-focus .dt-focus-close {width:34px;height:34px;color:var(--dt-ink)}
+.dt-focus-plot {min-width:0;min-height:0;padding:clamp(8px,1.7svh,18px) var(--focus-pad)}
+.dt-work .dt-focus-plot .dt-dial {width:100%;height:100%;max-width:none;overflow:visible;user-select:none}
+.dt-work .dt-focus-plot .dt-dial-label {font-size:10.4px;transform:translateY(-1px)}
+.dt-work[data-skin] .dt-focus-plot .dt-dial-value {fill:var(--series-color);font-size:11.5px;transform:translateY(-1px);font-weight:650}
+.dt-focus-plot .dt-trace.is-muted {opacity:.15}
+.dt-focus-plot .dt-trace.is-highlighted polygon {fill:color-mix(in srgb,currentColor 14%,transparent)}
+.dt-work .dt-focus-plot .dt-trace :is(polygon,line,polyline,path) {stroke-width:1.45}
+.dt-work .dt-focus-plot .dt-trace-self polygon {stroke-width:2}
+.dt-work .dt-focus-plot .dt-trace circle {stroke-width:1.2;cursor:help}
+.dt-focus-reading {
+  position:absolute;top:0;right:var(--focus-pad);color:var(--series-color);
+  font-size:13px;line-height:1.4;font-weight:550;
+  padding-left:10px;pointer-events:none;
+}
+.dt-work .dt-focus .dt-focus-legend {position:relative;padding:0 var(--focus-pad) clamp(12px,2.4svh,26px)}
+.dt-work .dt-focus .dt-keys {margin:0;padding:10px 0 0;min-inline-size:0;border:0}
+.dt-work .dt-focus .dt-keys legend {display:flex;width:100%;align-items:center;gap:10px;padding:0 138px 0 0;font-weight:500;letter-spacing:.04em;font-size:13px;color:var(--dt-muted)}
+.dt-work .dt-focus .dt-focus-reading[hidden] + .dt-keys legend {padding-right:0}
+.dt-work .dt-focus .dt-keys legend::after {content:"";flex:1;height:1px;background:var(--dt-rule)}
+.dt-work .dt-focus .dt-key-grid {
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px 8px;
+}
+.dt-work .dt-focus .dt-key {
+  font-size:14px;gap:7px;min-height:34px;justify-content:start;line-height:1.4;
+  padding:4px 9px;border:1px solid transparent;border-radius:var(--focus-corner,4px);
+}
+.dt-work .dt-focus .dt-key input {height:15px;width:15px}
+.dt-work .dt-focus .dt-key .dt-swatch {width:19px}
+.dt-work .dt-focus .dt-key:has(:checked) {
+  background:color-mix(in srgb,var(--series-color) 8%,transparent);
+  border-color:color-mix(in srgb,var(--series-color) 26%,transparent);
+}
+.dt-work .dt-focus .dt-key:hover {color:var(--series-color);border-color:var(--series-color)}
+.dt-work .dt-focus .dt-history-control:not([hidden]) {
+  display:flex;align-items:center;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--dt-rule);
+}
+.dt-work .dt-focus .dt-history-fields {margin:0;flex-wrap:nowrap;flex:none}
+.dt-work .dt-focus .dt-history-result {margin:0;line-height:1.6;font-variant-numeric:tabular-nums}
+.dt-focus .dt-history-result :is(time,.dt-history-taken) {white-space:nowrap}
+.dt-focus .dt-history-result .dt-history-valid::before {content:"";display:block}
+.dt-focus .dt-history-valid {color:var(--dt-ink);font-weight:550}
+.dt-work .dt-focus .dt-reason {margin-top:9px}
+.dt-work[data-skin=arena] .dt-focus {
+  --focus-paper:var(--at-field);--focus-corner:0;
+  border-radius:0;border-color:#7ca8ddac;
+}
+.dt-work[data-skin=arena] .dt-focus::before {
+  content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--at-rim);
+}
+.dt-work[data-skin=arena] .dt-focus .dt-focus-head h2 {color:#dbf6ff}
+.dt-work[data-skin=dream] .dt-focus {
+  --focus-edge:#bb8895;--focus-corner:4px 10px;
+  --focus-paper:radial-gradient(ellipse at 0 0,#fce3e5,transparent 49%),linear-gradient(145deg,#fffaf4,#fff6f0);
+  border-radius:9px 32px;box-shadow:inset 0 0 0 5px #fff6ed,inset 0 0 0 6px #dfbdae,0 17px 65px #39122844;
+}
+.dt-work[data-skin=dream] .dt-focus .dt-focus-head h2 {color:#793852}
+.dt-work[data-skin=dream] .dt-focus::backdrop {background:#371a346e}
+.dt-work[data-skin=star] .dt-focus {
+  --focus-paper:radial-gradient(ellipse at 76% 6%,#344c5044,transparent 46%),linear-gradient(125deg,#232937,#292536);
+  --focus-edge:#ac8c65;--focus-corner:2px 6px;
+  border-radius:2px 14px;box-shadow:inset 0 0 0 4px #10192763,inset 0 0 0 5px #ddc47752,0 22px 72px #03071963;
+}
+.dt-work[data-skin=star] .dt-focus .dt-focus-head h2 {color:#ffe5bd}
+.dt-work[data-skin^=minimal] .dt-focus {
+  --focus-edge:var(--dt-rule);--focus-paper:var(--surface);--focus-corner:3px;
+}
+.dt-work[data-skin^=minimal] .dt-focus .dt-focus-head h2 {font:bold 21px var(--body);letter-spacing:0}
+.dt-work[data-skin=minimal-light] .dt-focus::backdrop {background:#172a3159}
+@media (max-height:740px) {
+  .dt-work .dt-focus {height:calc(100svh - 36px)}
+  .dt-work .dt-focus .dt-focus-head {padding-top:11px}
+  .dt-work .dt-focus .dt-key {min-height:30px;font-size:13px}
+  .dt-work .dt-focus .dt-focus-legend {padding-bottom:14px}
+  .dt-work .dt-focus .dt-keys {padding-top:5px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion=full] .dt-focus-plot .dt-trace {transition:opacity .13s}
+  html[data-motion=full] .dt-focus[open] {animation:dt-reveal .18s ease-out}
+  @keyframes dt-reveal {from{opacity:.4;transform:scale(.975)}}
+}
