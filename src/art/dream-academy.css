@@ -6,17 +6,12 @@ html[data-theme=dream] body[data-section=heroes] {
   --asset-muted:#536a78;--asset-accent:#1e657a;
 }
 [data-theme=dream] body[data-section=heroes] :is(#header,#footer) {
-  --mark-color:#235071;--mark-glint:#bf8949;--line:#b7cbd0;
+  --mark-color:#235071;--mark-glint:#bf8949;--nav-underline:#aa843b;--line:#b7cbd0;
   --ink:#203e59;--muted:#495d73;--surface:#fffdf3;--accent:#1e547d;
   border-color:#bb995e;color:var(--ink);
   background:linear-gradient(107deg,#fff9eb,#ebf6fe 48%,#fff9ee);
 }
 [data-theme=dream] body[data-section=heroes] :is(.nav-link[aria-current],.footer-word) {color:#1c5381}
-[data-theme=dream] body[data-section=heroes] .nav-link[aria-current] {background:linear-gradient(0deg,#77b8dc2b,transparent 60%)}
-[data-theme=dream] body[data-section=heroes] .nav-link[aria-current]::after {
-  background:radial-gradient(circle,#bc8a44 0 2px,transparent 3px),
-    linear-gradient(90deg,transparent,#aa843b 38%,transparent 39% 61%,#aa843b 62%,transparent) center/100% 1px no-repeat;
-}
 [data-theme=dream] body[data-section=heroes] .theme-trigger {background:#fffdf7}
 [data-theme=dream] body[data-section=heroes] .header-popover,
 [data-theme=dream] body[data-section=heroes] :is(#notice,.shell-tools [data-hint]::after) {

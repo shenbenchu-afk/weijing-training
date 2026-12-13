@@ -26,7 +26,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .header-inner,.footer-inner{width:min(100%,2240px);margin:auto;padding:0 clamp(26px,4.1vw,88px);display:flex;align-items:center;justify-content:space-between}
 .header-inner{height:66px;gap:22px}
 body[data-route=home] .header-inner,body[data-route=home] .footer-inner{padding-inline:clamp(28px,5vw,140px)}
-.brand-cluster,.brand,.region-id,.shell-tools,.section-nav,.theme-trigger,.shell-icon,.tool-wrap,.theme-option,.footer-account,.crumb-back,.quiet-action,.solid-action,.pref-icon{display:inline-flex;align-items:center}
+.brand-cluster,.brand,.region-id,.shell-tools,.theme-trigger,.shell-icon,.tool-wrap,.theme-option,.footer-account,.crumb-back,.quiet-action,.solid-action,.pref-icon{display:inline-flex;align-items:center}
 .brand-cluster{gap:18px;flex-shrink:0}
 .brand{gap:10px;font-size:20px;font-weight:700;line-height:1;letter-spacing:.025em}
 .brand-sign{display:grid;place-items:center;width:36px;color:var(--mark-color,var(--accent))}
@@ -34,17 +34,18 @@ body[data-route=home] .header-inner,body[data-route=home] .footer-inner{padding-
 .sign-light{color:var(--mark-glint,var(--ink))}
 .brand:hover .brand-sign{filter:brightness(1.1)}
 .nav-link,.shell-icon,.theme-trigger,.theme-option{transition:color .18s,background-color .18s,border-color .18s}
-.nav-link{position:relative}
-.nav-link[aria-current]{font-weight:600}
 .theme-trigger svg:last-child{transition:transform .2s}
 .theme-trigger[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
 .shell-tools .theme-trigger{border:1px solid var(--line);padding-inline:12px}
 .header-popover .theme-option:focus-visible{outline-offset:-2px}
 .header-popover .theme-option[aria-pressed=true]{color:var(--accent);font-weight:600}
 .region-id{gap:6px;border-left:1px solid var(--line);padding-left:17px;font-size:12px;color:var(--muted)}
-.section-nav{align-self:stretch;gap:clamp(18px,2.5vw,40px)}
-.nav-link{font-size:14px;display:flex;align-items:center;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
-.nav-link:hover,.nav-link[aria-current]{color:var(--ink);border-color:var(--accent)}
+/* Anchor active markers to the full header height. Only the label is centred. */
+.section-nav{display:flex;align-self:stretch;align-items:stretch;gap:clamp(18px,2.5vw,40px)}
+.nav-link{position:relative;font-size:14px;display:flex;align-items:center;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.nav-link:hover{color:var(--ink)}
+.nav-link[aria-current]{font-weight:600;color:var(--ink);border-color:var(--accent)}
+.nav-link:focus-visible{outline-offset:-2px}
 .shell-tools{gap:8px;flex-shrink:0}
 .theme-trigger,.shell-icon,.pref-icon{height:36px;border:0;background:transparent;color:var(--ink);justify-content:center;border-radius:var(--border-radius)}
 .theme-trigger{padding:0 10px;gap:8px;font-size:13px}.shell-icon,.pref-icon{width:36px;padding:0}
@@ -124,11 +125,13 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
   border-color:#cb92a1;background:linear-gradient(104deg,#fff6f0,#ffe9ef 46%,#fff7f5);
 }
 [data-theme=dream] .brand{font-size:21px;letter-spacing:.08em}
-[data-theme=dream] .nav-link[aria-current]{color:#8a3055;border-color:transparent;background:linear-gradient(0deg,#e689ab2b,transparent 60%)}
-[data-theme=dream] .nav-link[aria-current]:after{
-  content:"";position:absolute;bottom:4px;height:7px;left:0;right:0;
-  background:radial-gradient(circle,#b35876 0 2px,transparent 3px),
-    linear-gradient(90deg,transparent,#bf7689 38%,transparent 39% 61%,#bf7689 62%,transparent) center/100% 1px no-repeat;
+[data-theme=dream] .nav-link[aria-current]{
+  color:#8a3055;border-color:transparent;
+  background:radial-gradient(ellipse 50% 32% at 50% 100%,color-mix(in srgb,currentColor 16%,transparent),transparent);
+}
+[data-theme=dream] .nav-link[aria-current]::after{
+  content:"";position:absolute;bottom:4px;height:2px;left:0;right:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--nav-underline,currentColor) 28% 72%,transparent);
 }
 [data-theme=dream] .theme-trigger{background:#fff8f8;border-radius:22px}
 [data-theme=dream] .header-popover{box-shadow:0 10px 27px #77395031,inset 0 0 0 4px #fff4ed}

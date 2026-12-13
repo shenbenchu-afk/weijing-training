@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {createRequire} from 'node:module';
+import {join} from 'node:path';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const executablePath=[process.env.CHROME_PATH,process.env.CHROME_BIN,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>p&&existsSync(p));
@@ -9,6 +10,26 @@ const browser=await chromium.launch({executablePath});
 const names={arena:'未境',star:'逐星',dream:'绮梦','minimal-light':'浅色','minimal-dark':'深色'};
 const paths=['training','matches','reviews','heroes'];
 const errors=[];
+
+async function verifyNavigation(page,skin,path) {
+  const current=page.locator('.section-nav a[aria-current="page"]');
+  assert.equal(await current.getAttribute('href'),'#/'+path);
+  const clearance=await current.evaluate(async link=>{
+    await document.fonts.ready;
+    const label=document.createRange();
+    label.selectNodeContents(link);
+    const marker=getComputedStyle(link,'::after');
+    const border=link.getBoundingClientRect().bottom-parseFloat(getComputedStyle(link).borderBottomWidth);
+    const top=marker.content==='none'?border:border-parseFloat(marker.bottom)-parseFloat(marker.height);
+    return Math.min(top,border)-label.getBoundingClientRect().bottom;
+  });
+  const id=`${skin}-${path}-${page.viewportSize().width}`;
+  if(process.env.VERIFY_OUTPUT_DIR) {
+    const {x,y,width,height}=await page.locator('.section-nav').boundingBox();
+    await page.screenshot({path:join(process.env.VERIFY_OUTPUT_DIR,`nav-${id}.png`),clip:{x:x-32,y,width:width+64,height:height+6},animations:'disabled'});
+  }
+  assert.ok(clearance>=4,`${id} 导航文字与选中标记的间距只有 ${clearance}px`);
+}
 
 async function verifyStarHomeMotion(viewport) {
   const mobile=viewport.width<900;
@@ -115,6 +136,7 @@ try {
       await direct(''); const entry=page.locator('.home-entry[href="#/'+path+'"]');
       await entry.focus();await page.keyboard.press('Enter');
       await phase(path,'intro');
+      await verifyNavigation(page,skin,path);
       if(interactive){
         const [x,y]=[[12,80],[1345,85],[18,700],[1110,570]][paths.indexOf(path)];
         await page.mouse.click(x,y);await phase(path,'expanded');
@@ -127,6 +149,10 @@ try {
       }
       const next=paths[(paths.indexOf(path)+1)%paths.length];
       await page.locator('.section-nav a[href="#/'+next+'"]').click();await phase(next,'expanded');
+      // At narrower desktop widths the header switches from grid to flex.
+      await page.setViewportSize({width:1090,height:768});
+      await verifyNavigation(page,skin,next);
+      await page.setViewportSize({width:1366,height:768});
       await page.goBack();await phase(path,'expanded');
     }
     await direct('heroes');await phase('heroes','expanded');

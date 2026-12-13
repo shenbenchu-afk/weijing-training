@@ -7,10 +7,6 @@ html[data-theme=dream] body[data-section=reviews] :is(#header,#footer) {
   border-color:#a87b91;
 }
 [data-theme=dream] body[data-section=reviews] :is(.nav-link[aria-current],.footer-word) {color:#ffe1ba}
-[data-theme=dream] body[data-section=reviews] .nav-link[aria-current]::after {
-  background:radial-gradient(circle,#ffdf9e 0 2px,transparent 3px),
-    linear-gradient(90deg,transparent,#ffd6b0 38%,transparent 39% 61%,#ffd6b0 62%,transparent) center/100% 1px no-repeat;
-}
 [data-theme=dream] body[data-section=reviews] .theme-trigger {background:#493157}
 [data-theme=dream] body[data-section=reviews] .header-popover {
   background:#302141;border-color:#af8eaa;box-shadow:0 10px 30px #11092055;

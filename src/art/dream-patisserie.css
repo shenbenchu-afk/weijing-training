@@ -6,9 +6,6 @@
   color:var(--ink);border-color:#c28d52;background:linear-gradient(110deg,#281623,#562236 58%,#331923);
 }
 [data-theme=dream] body[data-section=matches] :is(.nav-link[aria-current],.footer-word) {color:#ffdda5}
-[data-theme=dream] body[data-section=matches] .nav-link[aria-current]::after {
-  background:linear-gradient(90deg,transparent,#e6b263 18%,#ffdba1 50%,#e6b263 82%,transparent);
-}
 [data-theme=dream] body[data-section=matches] :is(.theme-trigger,.header-popover,#notice,.shell-tools [data-hint]::after) {
   background:#341c29;border-color:#ab765a;color:#ffe3bb;
 }
