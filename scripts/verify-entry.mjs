@@ -9,7 +9,53 @@ const browser=await chromium.launch({executablePath});
 const names={arena:'未境',star:'逐星',dream:'绮梦','minimal-light':'浅色','minimal-dark':'深色'};
 const paths=['training','matches','reviews','heroes'];
 const errors=[];
+
+async function verifyStarHomeMotion(viewport) {
+  const mobile=viewport.width<900;
+  const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'});
+  try {
+    await page.addInitScript(()=>localStorage.setItem('unfinished.v3.preferences',JSON.stringify({theme:'star'})));
+    await page.goto(base+'/#/');
+    await page.waitForFunction(()=>document.querySelector('.home-star .sky-motion') && !window.wjBoot?.active);
+    const result=await page.locator('.sky-motion').evaluate(async sky=>{
+      const tails=[...sky.querySelectorAll('.sky-tail')];
+      const streak=sky.querySelector('.sky-streak');
+      const moving=streak?.getAnimations().some(animation=>animation.playState==='running');
+      const bounds=sky.getBoundingClientRect();
+      const animations=sky.getAnimations({subtree:true});
+      for(const animation of animations) animation.pause();
+      await Promise.all(animations.map(animation=>animation.ready));
+      // Sample the full cycle without making the test wait for each flight.
+      const frames=[0,.16,.32,.75,.99].map(phase=>{
+        for(const animation of animations) {
+          const {delay,duration}=animation.effect.getTiming();
+          animation.currentTime=delay+duration*phase;
+        }
+        return {
+          stars:tails.map(tail=>{
+            const head=tail.getBoundingClientRect();
+            const trail=tail.querySelector('.comet-train');
+            const visible=trail?.checkVisibility({opacityProperty:true,visibilityProperty:true}) &&
+              head.left>=bounds.left && head.right<=bounds.right && head.top>=bounds.top && head.bottom<=bounds.bottom;
+            return [head.x,head.y,visible];
+          }),
+          streakX:streak?.getBoundingClientRect().left
+        };
+      });
+      return {frames,moving,width:bounds.width,mode:document.documentElement.dataset.motion};
+    });
+    assert.equal(result.mode,'full');
+    const stars=result.frames[0].stars;
+    assert.equal(stars.length,4);
+    assert.ok(stars.every(([, ,visible])=>visible),'四道常驻流星的星头和尾迹应可见');
+    for(const frame of result.frames) assert.deepEqual(frame.stars,stars,'常驻流星应固定在画面里');
+    const positions=result.frames.map(frame=>frame.streakX);
+    assert.ok(result.moving && Math.max(...positions)-Math.min(...positions)>result.width,'过境流星应划过画面');
+  } finally {await page.close();}
+}
+
 try {
+  for(const viewport of [{width:1366,height:768},{width:390,height:844}]) await verifyStarHomeMotion(viewport);
   for(const skin of Object.keys(names)) {
     const page=await browser.newPage({locale:'zh-CN',viewport:{width:1366,height:768},reducedMotion:'reduce'});
     await page.addInitScript(s=>{if(!localStorage.getItem('unfinished.v3.preferences'))localStorage.setItem('unfinished.v3.preferences',JSON.stringify({theme:s}));},skin);

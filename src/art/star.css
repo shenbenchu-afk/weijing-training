@@ -195,18 +195,14 @@
 
 /* Container units follow the visible stage, excluding the header and footer. */
 .sky-motion {
+  --stream-x:calc(50% - clamp(174px,12vw,285px));
+  --stream-y:29%;
   container-type:size;
   position:absolute; inset:0; overflow:hidden; pointer-events:none; user-select:none; z-index:-1;
 }
 .sky-motion .sky-tail {
-  position:absolute;left:0;top:0;transform-origin:100% 0;
-  --tilt:atan2(var(--fall),129cqw);
-  animation:comet-flight 12.6s linear var(--phase) infinite;
-  width:2px; height:2px; color:var(--tint); transform:translate(calc(50cqw - clamp(174px,12vw,285px) + var(--dx)),calc(29cqh + var(--dy))) rotate(var(--angle));
-}
-@keyframes comet-flight {
-  from {transform:translate3d(-2cqw,var(--entry),0) rotate(var(--tilt))}
-  to {transform:translate3d(127cqw,calc(var(--entry) + var(--fall)),0) rotate(var(--tilt))}
+  position:absolute; left:calc(var(--stream-x) + var(--dx)); top:calc(var(--stream-y) + var(--dy));
+  width:2px; height:2px; color:var(--tint); transform-origin:100% 0; transform:rotate(var(--angle));
 }
 .comet-train {
   position:absolute; right:0; top:0; display:block;
@@ -214,7 +210,6 @@
   translate:0 -50%; transform-origin:right center;
   mask-image:linear-gradient(90deg,transparent 0%,#0005 13%,#000b 40%,black 73%);
   filter:drop-shadow(0 0 1px currentColor) drop-shadow(0 0 2.2px currentColor);
-  animation:comet-wake var(--period) ease-in-out var(--delay) infinite alternate;
 }
 .sky-tail::before,.sky-tail::after {
   content:""; position:absolute; right:-1px; top:0; translate:0 -50%; pointer-events:none;
@@ -222,7 +217,7 @@
 .sky-tail::before {
   width:clamp(12px,1.25vw,26px); height:clamp(4px,.44vw,9px);
   border-radius:50%; background:radial-gradient(ellipse at 75% 50%,currentColor,transparent 71%);
-  filter:blur(1px); animation:comet-glow var(--period) ease-in-out var(--delay) infinite alternate;
+  filter:blur(1px); opacity:.85;
 }
 .sky-tail::after {
   width:clamp(5px,.56vw,12px); height:clamp(1.6px,.15vw,3px);
@@ -230,18 +225,10 @@
   background:linear-gradient(90deg,transparent,currentColor 30%,#fff6ff 83%);
   filter:drop-shadow(0 0 2px currentColor);
 }
-@keyframes comet-wake {
-  from { opacity:.78; transform:scaleX(.966) scaleY(.93); }
-  to { opacity:1; transform:scaleX(1.018) scaleY(1.07); }
-}
-@keyframes comet-glow { from{opacity:.55} to{opacity:.98} }
-/* Bright crests run down the coloured spine, with a thinner reflection on
-   the lower strand. Both paths stay inside the original wake silhouette. */
-.comet-filament{animation:comet-current calc(var(--period) * .68) linear var(--delay) infinite;stroke-dasharray:14 36}
+.comet-filament{stroke-dasharray:14 36}
 .comet-filament-body{stroke:currentColor;stroke-width:2.3;opacity:.93}
 .comet-filament-light{stroke:#fff5ff;stroke-width:1.25;stroke-dasharray:5 45;opacity:.96}
-.comet-filament-rim{stroke:color-mix(in srgb,currentColor 55%,white);stroke-width:1.05;stroke-dasharray:11 39;animation-duration:calc(var(--period) * .87);animation-delay:calc(var(--delay) - 1.7s)}
-@keyframes comet-current{from{stroke-dashoffset:0}to{stroke-dashoffset:100}}
+.comet-filament-rim{stroke:color-mix(in srgb,currentColor 55%,white);stroke-width:1.05;stroke-dasharray:11 39}
 .sky-point{position:absolute;top:var(--y);left:var(--x);width:2px;height:2px;background:#eee5da;border-radius:50%;animation:star-twinkle 4.2s ease-in-out var(--delay) infinite alternate}
 .sky-streak{
   position:absolute;top:var(--entry);left:calc(100% + 12px);height:1px;width:64px;transform-origin:left center;
@@ -254,8 +241,8 @@
   from {transform:translate3d(0,0,0) rotate(var(--tilt))}
   39%, to {transform:translate3d(calc(-1 * var(--run)),var(--fall),0) rotate(var(--tilt))}
 }
-html[data-motion=reduced] .sky-motion *,html[data-hidden=true] .sky-motion *{animation-play-state:paused!important}
-html[data-motion=reduced] .sky-motion *,html[data-motion=reduced] .sky-tail::before{animation:none!important}
+html[data-hidden=true] .sky-motion :is(.sky-point,.sky-streak){animation-play-state:paused!important}
+html[data-motion=reduced] .sky-point{animation:none}
 html[data-motion=reduced] .sky-streak{display:none}
-@media(prefers-reduced-motion:reduce){.sky-motion *,.sky-tail::before{animation:none!important}.sky-streak{display:none}}
+@media(prefers-reduced-motion:reduce){.sky-point{animation:none}.sky-streak{display:none}}
 

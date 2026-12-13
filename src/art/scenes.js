@@ -114,19 +114,18 @@ export function renderScene(ctx) {
 export function skyMotion() {
   const layer = element('div', 'sky-motion');
   layer.setAttribute('aria-hidden', 'true');
-  // The four lights cross the stage together. dx, dy and angle also keep
-  // a composed still frame for readers who disable motion.
+  // These four coloured trails stay in the composition. Only the two
+  // smaller streaks below travel across the sky.
   const streams = [
-    { dx:-5.8, dy:-8, tint:'#6dffdc', length:17,   angle:48, period:5.8, entry:14, fall:97, phase:1.94 },
-    { dx:-2.8, dy:-9, tint:'#9080ff', length:18.5, angle:54, period:6.9, entry:5,  fall:104, phase:2.39 },
-    { dx:-1.4, dy:-5, tint:'#47b8ff', length:21,   angle:51, period:5.2, entry:9,  fall:101, phase:2.64 },
-    { dx:0,    dy:0,  tint:'#fa62f1', length:24,   angle:49, period:7.4, entry:12, fall:103, phase:2.93 }
+    { dx:-5.8, dy:-8, tint:'#6dffdc', length:17,   angle:48 },
+    { dx:-2.8, dy:-9, tint:'#9080ff', length:18.5, angle:54 },
+    { dx:-1.4, dy:-5, tint:'#47b8ff', length:21,   angle:51 },
+    { dx:0,    dy:0,  tint:'#fa62f1', length:24,   angle:49 }
   ];
-  for (const [index, stream] of streams.entries()) {
+  for (const stream of streams) {
     const tail = element('i', 'sky-tail');
     tail.style.cssText = `--dx:${stream.dx}vw;--dy:${stream.dy}cqh;--tint:${stream.tint};--length:${stream.length}vw;
-      --angle:${stream.angle}deg;--period:${stream.period}s;--delay:${-index * 1.63}s;
-      --entry:${stream.entry}cqh;--fall:${stream.fall}cqh;--phase:-${stream.phase}s`;
+      --angle:${stream.angle}deg`;
     tail.innerHTML = `<svg class="comet-train" aria-hidden="true" viewBox="0 0 320 20" preserveAspectRatio="none" fill="currentColor">
       <path opacity=".20" d="M0 1C78 4 113 8 173 7.8S264 8.2 320 10Q241 12 169 11.5C98 12.5 48 5.8 0 8.6Z"/>
       <path opacity=".54" d="M0 4.1C57 5.8 116 10.1 164 9S262 8.4 320 10C251 10.1 213 11.1 162 10.8S56 6.2 0 4.1Z"/>
