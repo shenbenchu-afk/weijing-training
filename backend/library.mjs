@@ -158,7 +158,7 @@ async function articles(env,method,aid,input){
         articles:list.results.map(({created_at,...note})=>({...note,date:articleDate(created_at)}))}
     }
     const columns=input.view==='list'?articleFields.replace('a.*','a.id,a.account,a.section,a.title,a.champion,a.opponent,a.summary,a.created_at,a.updated_at,a.revision'):articleFields
-    const rows=await all(env,'SELECT '+columns+' FROM articles a WHERE '+where.join(' AND ')+' ORDER BY created_at DESC,id DESC LIMIT 21 OFFSET ?',...args,(p-1)*20)
+    const rows=await all(env,'SELECT '+columns+' FROM articles a WHERE '+where.join(' AND ')+' ORDER BY '+(input.section==='heroes'?"CASE WHEN title LIKE '%完整攻略%' THEN 0 WHEN title LIKE '%八维参考%' THEN 1 ELSE 2 END,created_at DESC,id DESC":'created_at DESC,id DESC')+' LIMIT 21 OFFSET ?',...args,(p-1)*20)
     return {page:p,hasMore:rows.length>20,articles:rows.slice(0,20).map(article)}
   }
   if(method!==(aid?'PUT':'POST'))fail(405,'method','请按接口规范提交。')
