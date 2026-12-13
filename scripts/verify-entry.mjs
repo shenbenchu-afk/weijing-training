@@ -64,8 +64,16 @@ async function verifyStarHomeMotion(viewport) {
               head.left>=bounds.left && head.right<=bounds.right && head.top>=bounds.top && head.bottom<=bounds.bottom;
             const wake=trail.getBoundingClientRect();
             const highlight=trail.querySelector('.comet-filament-light');
+            const matrix=trail.getScreenCTM();
+            const {width,height}=trail.viewBox.baseVal;
+            const tip=new DOMPoint(width,height/2).matrixTransform(matrix);
+            const tailEnd=new DOMPoint(0,height/2).matrixTransform(matrix);
             return {
               bounds:[head.x,head.y,head.width,head.height,wake.x,wake.y,wake.width,wake.height],
+              tipX:tip.x,
+              towardsPlanet:tip.x>bounds.left+bounds.width/2 && tip.x<tailEnd.x && tip.y>tailEnd.y,
+              clear:wake.right<=bounds.right && wake.top>=bounds.top &&
+                wake.bottom<=document.querySelector('.home-star .home-links').getBoundingClientRect().top,
               visible,
               highlight:getComputedStyle(highlight).strokeDashoffset,
               halo:getComputedStyle(tail,'::before').opacity,
@@ -82,6 +90,10 @@ async function verifyStarHomeMotion(viewport) {
     assert.equal(result.mode,'full');
     const stars=result.frames[0].stars;
     assert.equal(stars.length,4);
+    if(mobile){
+      assert.ok(stars.every(s=>s.towardsPlanet&&s.clear),'手机彩色流星应在右侧天空，亮头朝向左下方的星球，避开入口');
+      assert.ok(stars.every((s,i)=>!i||s.tipX>stars[i-1].tipX),'逐道反转方向应保留原有颜色次序');
+    }
     for(const frame of result.frames) {
       assert.deepEqual(frame.stars.map(star=>star.bounds),stars.map(star=>star.bounds),'四道常驻流星的星头和尾迹应固定在画面里');
       assert.ok(frame.stars.every(star=>star.visible && Number(star.halo)>0 && Number(star.wake)>0),'星头和尾迹应持续可见');
@@ -113,7 +125,7 @@ async function verifyStarHomeMotion(viewport) {
 }
 
 try {
-  for(const viewport of [{width:1366,height:768},{width:390,height:844}]) await verifyStarHomeMotion(viewport);
+  for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:844,height:390}]) await verifyStarHomeMotion(viewport);
   for(const skin of Object.keys(names)) {
     const page=await browser.newPage({locale:'zh-CN',viewport:{width:1366,height:768},reducedMotion:'reduce'});
     await page.addInitScript(s=>{if(!localStorage.getItem('unfinished.v3.preferences'))localStorage.setItem('unfinished.v3.preferences',JSON.stringify({theme:s}));},skin);

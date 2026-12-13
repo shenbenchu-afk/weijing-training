@@ -92,11 +92,14 @@
 #main .home-star .star-heading {align-self:start;top:27%;translate:5% -50%}
 #main .home-star .home-words::before {inset:-25% -20%;background:radial-gradient(ellipse,#0b1531b3,transparent 72%)}
 #main .home-star .home-title {font-size:clamp(35px,9.8vw,50px);letter-spacing:.09em}
-#main .home-star .sky-motion {--stream-x:35%;--stream-y:38%}
-#main .home-star .sky-tail:nth-child(1) {left:22%;top:31%}
-#main .home-star .sky-tail:nth-child(2) {left:29%;top:30%}
-#main .home-star .sky-tail:nth-child(3) {left:31%;top:35%}
-#main .home-star .comet-train {width:clamp(90px,27vw,170px);height:8px}
+/* Mirror each trail about its bright tip, keeping the four colours in order.
+   The tails open into the sky above the right edge of the painted planet. */
+#main .home-star .sky-tail {
+  left:calc(74% + 2.45 * var(--dx));top:calc(45% + .85 * var(--dy));
+  transform:scaleX(-1) rotate(calc(12deg + .5 * var(--angle)));
+}
+#main .home-star .comet-train {width:min(27vw,17cqh,170px);height:8px}
+#main .home-star .comet-filament {animation-direction:reverse}
 #main .home-star .home-links {gap:12px}
 #main .home-star .home-entry {background:linear-gradient(117deg,#081932ec,#121d3cbd 72%,#12214199)}
 #main .home-star .home-entry::after {
@@ -113,7 +116,13 @@
   width:91%;height:88%;top:74%;left:77%;
   transform:translate(-50%,-63%) rotate(-16deg);
 }
-#main .home-minimal .horizon-far {width:132%;height:93%;top:69%;left:-21%}
+#main .skin-minimal-light .horizon-far {
+  width:132%;height:93%;top:69%;left:-21%;
+  transform:translate(-50%,-63%) scaleX(-1);
+  mask-image:linear-gradient(90deg,transparent 2%,black 23% 36%,transparent 45%),
+    linear-gradient(transparent 40%,black 63% 73%,transparent 88%);
+}
+#main .skin-minimal-dark .horizon-far {display:none}
 #main .home-minimal .home-title {font-family:var(--body);margin-top:0;letter-spacing:.1em}
 #main .home-minimal .home-links {grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:0}
 #main .home-minimal .home-entry {padding:0 4px;gap:clamp(12px,4vw,25px)}
@@ -164,5 +173,12 @@
   #main .home-star .star-heading {align-self:center;top:auto;translate:none}
   #main .home-star .home-subtitle {font-size:13px}
   #main .home-star .star-wallpaper {object-position:50% 47%}
+  /* The directory occupies the right column here. Use the sky just above it. */
+  #main .home-star .sky-motion {--sky-band:calc(50cqh - 116px)}
+  #main .home-star .sky-tail {
+    left:calc(79% + 3.6 * var(--dx));top:calc(.82 * var(--sky-band) + .12 * var(--dy));
+    transform:scaleX(-1) rotate(calc(var(--angle) - 27deg));
+  }
+  #main .home-star .comet-train {width:min(15vw,1.2 * var(--sky-band));height:6px}
   #main .home-dream .entry-matches {--character-width:clamp(119px,20vw,144px)}
 }

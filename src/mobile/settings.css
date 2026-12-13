@@ -80,17 +80,21 @@
 }
 #main .music-controls {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 46px;
-  gap: 8px 12px;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 9px 6px;
 }
 #main .music-track {
-  grid-column: 1/-1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0;
+  gap: 6px;
 }
-#main .music-status { margin: 0; }
+#main .music-status { font-size: 12px; }
+#main .music-reset { min-height: 40px; }
+#main .music-lines,#main .music-slider { grid-column: 1/-1; width:100%; }
+#main .music-slider { display:grid;grid-template-columns:44px minmax(0,1fr) 46px; }
+#main .music-choice { min-height:40px; }
+@media (max-width:380px) {
+  #main .music-meter { display:none; }
+  #main .music-track { flex-wrap:wrap;row-gap:0; }
+}
 #main .music-controls .pref-icon,
 #main .music-controls input[type=range] {
   width: 100%;

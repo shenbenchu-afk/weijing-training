@@ -97,7 +97,7 @@ try{
   await slow.locator('#wj-start[data-mode=slow]').waitFor()
   assert.equal(await slow.locator('#wj-state').textContent(),'当前加载时间较长，请耐心等待。')
   assert.ok(await slow.locator('main').evaluate(n=>n.inert))
-  assert.ok(!events.some(path=>path.endsWith('.mp3')),'music was requested during startup')
+  assert.ok(!events.some(path=>path.startsWith('/bundle/music/')),'music was requested during startup')
   await ready(slow,'cold')
   delay=0
   await slow.close()
@@ -133,6 +133,11 @@ try{
   await ready(phone,'warm')
   await phone.close()
   const p=await pageFor(1366,'arena',true)
+  await p.addInitScript(()=>{
+    window.Audio=new Proxy(window.Audio,{
+      construct(Audio,args){return window.testPlayer=new Audio(...args)}
+    })
+  })
   const client=await p.context().newCDPSession(p)
   await client.send('Page.enable')
   await p.goto(base)
@@ -167,7 +172,23 @@ try{
   },track)
   assert.deepEqual(firstTrack.slice(0,2),[206,trackSize])
   await p.waitForFunction(async path=>(await (await caches.open('weijing-public-v1')).keys()).some(r=>new URL(r.url).pathname===path),track)
+  const alt=[...site.files.keys()].find(key=>key.startsWith('/bundle/music/arenaAltVorbis-'))
+  async function switchTo(path){
+    await p.locator('#header .music-switch').click()
+    await p.waitForFunction(path=>{
+      const a=window.testPlayer
+      return a?.currentSrc&&new URL(a.currentSrc).pathname===path&&!a.error&&!a.paused&&a.currentTime>0
+    },path)
+  }
+  // A real Vorbis reader probes the end of the file during the initial stream.
+  await switchTo(alt)
+  await p.waitForFunction(async path=>(await (await caches.open('weijing-public-v1')).keys()).some(r=>new URL(r.url).pathname===path),alt)
   await p.context().setOffline(true)
+  await switchTo(track)
+  await switchTo(alt)
+  await p.locator('#header .music-toggle').click()
+  assert.ok(await p.evaluate(()=>window.testPlayer.paused))
+  console.log('First Vorbis play and offline A/B switching passed.')
   const ranges=await p.evaluate(async path=>{
     const result=[]
     for(const range of ['bytes=18-22','bytes=-3','bytes=99999999-']){

@@ -79,7 +79,10 @@ async function check(theme,width,height,dpr){
     const view=await page.locator('.horizon-far,.horizon-near').evaluateAll(arcs=>arcs.map(arc=>{
       const img=arc.querySelector('img')
       const style=getComputedStyle(arc)
+      const box=arc.getBoundingClientRect()
       return {src:img.currentSrc,opacity:Number(style.opacity),position:style.transform,
+        visible:arc.checkVisibility({visibilityProperty:true,opacityProperty:true}),mask:style.maskImage,
+        bounds:[box.left,box.top,box.right,box.bottom],
         filter:style.filter+' '+getComputedStyle(img).filter,rim:getComputedStyle(arc,'::after').backgroundImage,
         surface:getComputedStyle(arc.querySelector('.horizon-surface'),'::after').backgroundImage}
     }))
@@ -88,6 +91,17 @@ async function check(theme,width,height,dpr){
     assert.ok(view[0].src.includes('/'+artwork[theme].stem+'-'),label())
     assert.ok(view[0].opacity>0&&view[0].opacity<view[1].opacity,label()+' subdued left horizon')
     assert.notEqual(view[0].position,view[1].position,label()+' separate arcs')
+    assert.equal(view[1].visible,true,label()+' right horizon')
+    assert.equal(view[0].visible,theme!=='minimal-dark'||width>=900,label()+' left horizon')
+    if(width>=900){
+      const [l,t,r,b]=view[0].bounds, [x,y,z,w]=view[1].bounds
+      const center=await page.locator('.minimal-horizon .home-words').evaluate(el=>{
+        const box=el.getBoundingClientRect()
+        return (box.left+box.right)/2
+      })
+      assert.ok([l+z-2*center,r+x-2*center,t-y,b-w].every(d=>Math.abs(d)<1),label()+' mirrored horizons')
+      assert.equal(view[0].mask,view[1].mask,label()+' matching horizon crops')
+    }
     if(theme==='minimal-light'){
       for(const arc of view)assert.doesNotMatch(arc.filter,/invert\(/,label()+' natural daylight colours')
       assert.equal(view[0].rim,'none',label()+' quiet left horizon')

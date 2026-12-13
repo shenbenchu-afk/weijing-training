@@ -3,6 +3,7 @@ import {backup,mcpSettings} from './management/settings.js';
 export {sessionControls} from './management/settings.js';
 import {installControls} from './pwa.js';
 import { music } from './audio.js';
+import { musicControls } from './music-controls.js';
 
 const tabs = {
   appearance:['主题与音乐','theme'], profile:['游戏档案','profile'],
@@ -11,30 +12,6 @@ const tabs = {
 const tabLink = (key) => '#/settings/' + key;
 function title(name, detail) { return el('div','pref-title',el('h2','',name), detail ? el('p','',detail) : null); }
 function row(label, ...children) { return el('div','pref-row',el('span','pref-label',label),el('div','pref-value',...children)); }
-function musicControls() {
-  const status = el('small','music-status');
-  status.setAttribute('role','status');
-  const mute = btn('pref-icon','',() => music.mute());
-  const volume = document.createElement('input');
-  volume.id = 'settings-volume';
-  volume.type = 'range'; volume.min = 0; volume.max = 100;
-  volume.setAttribute('aria-label','背景音乐音量');
-  const output = el('output','volume-number');
-  volume.oninput = () => music.volumeTo(volume.value);
-  output.htmlFor.add(volume.id);
-  const track = el('div','music-track',el('h2','','背景音乐'),status);
-  const panel = el('div','music-controls',track,mute,volume,output);
-  const sync = () => {
-    const name = music.muted ? '取消静音' : '静音';
-    mute.replaceChildren(icon(music.muted ? 'mute' : 'sound'));
-    mute.title = name; mute.setAttribute('aria-label',name); mute.setAttribute('aria-pressed',String(music.muted));
-    if (Number(volume.value) !== music.volume) volume.value = music.volume;
-    volume.style.setProperty('--filled', music.volume + '%');
-    output.textContent = music.volume + '%'; status.textContent = music.status;
-  };
-  sync();
-  return { panel, sync };
-}
 export function renderThemePicker(theme,changeTheme) {
   const picker = el('div','skin-groups');
   for (const group of themeGroups) {

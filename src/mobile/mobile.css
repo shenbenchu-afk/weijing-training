@@ -35,7 +35,7 @@ body[data-route=home] {--foot:calc(38px + env(safe-area-inset-bottom,0px))}
 #header .theme-trigger>svg:first-child,#header .tool-line,#header .section-nav:empty,
 #header .shell-tools [data-hint]::after {display:none}
 #header .theme-option {height:46px}
-#header .header-popover {right:-82px;top:calc(100% + 5px);max-height:calc(100dvh - var(--top) - 12px);overflow:auto}
+#header .header-popover {right:-124px;top:calc(100% + 5px);max-height:calc(100dvh - var(--top) - 12px);overflow:auto}
 #header .section-nav:not(:empty) {
   display:grid;align-items:stretch;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
   position:fixed;inset:auto 0 0;height:var(--dock);
@@ -73,7 +73,10 @@ body[data-route=home] #footer .footer-inner {padding-bottom:env(safe-area-inset-
 @media (max-width:350px) {
   #header .brand {font-size:16px}
   #header .brand-sign {width:24px}
-  #header .theme-trigger {padding-inline:7px}
+  #header .theme-trigger {width:40px;padding:0;gap:0;font-size:0}
+  #header .theme-trigger>svg:first-child {display:block;width:18px;height:18px}
+  #header .theme-trigger>svg:last-child {display:none}
+  #header .header-popover {right:-118px}
   #header .shell-icon {width:40px}
   #footer .footer-word {letter-spacing:.02em}
 }

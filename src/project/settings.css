@@ -128,13 +128,18 @@
 }
 [data-theme=project] :is(.music-track h2,.motion-row strong) {font:500 17px/1.5 var(--pj-display);letter-spacing:.04em}
 [data-theme=project] .music-controls {--track-base:#43565a;--pj-level:var(--pj-ice)}
-[data-theme=project] .music-controls:has(.pref-icon[aria-pressed=true]) {--pj-level:#8ca2a4}
+[data-theme=project] .music-controls[data-on=false] {--pj-level:#8ca2a4}
+[data-theme=project] .music-choice[data-line=B] {--music-ink:var(--pj-ice)}
+[data-theme=project] .music-choice[aria-pressed=true] {
+  background:linear-gradient(105deg,color-mix(in srgb,currentColor 15%,var(--field-paper)),var(--field-paper));
+  box-shadow:inset 2px 0 currentColor;
+}
 [data-theme=project] .music-controls .pref-icon {
   border-color:var(--choice-line);width:40px;height:40px;
   color:var(--pj-ice);background:var(--field-paper);
 }
 [data-theme=project] .music-controls .pref-icon:is(:hover,:focus-visible) {border-color:currentColor}
-[data-theme=project] .music-controls .pref-icon[aria-pressed=true] {color:var(--pj-hot);border-color:#ac6256}
+[data-theme=project] .music-controls[data-on=false] .pref-icon {color:var(--pj-hot);border-color:#ac6256}
 [data-theme=project] .music-controls input[type=range] {
   width:clamp(155px,17vw,248px);
   --pj-meter:repeating-linear-gradient(90deg,transparent 0 2px,#142226 2px 4px),

@@ -47,6 +47,10 @@ body[data-route=home] .header-inner,body[data-route=home] .footer-inner{padding-
 .nav-link[aria-current]{font-weight:600;color:var(--ink);border-color:var(--accent)}
 .nav-link:focus-visible{outline-offset:-2px}
 .shell-tools{gap:8px;flex-shrink:0}
+.music-switch{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+.music-mark{flex:none;pointer-events:none}
+.music-switch[data-line=B] .music-mark{color:var(--accent);fill:color-mix(in srgb,currentColor 14%,transparent)}
+[data-theme=project] .music-switch[data-line=B] .music-mark{color:var(--pj-ice)}
 .theme-trigger,.shell-icon,.pref-icon{height:36px;border:0;background:transparent;color:var(--ink);justify-content:center;border-radius:var(--border-radius)}
 .theme-trigger{padding:0 10px;gap:8px;font-size:13px}.shell-icon,.pref-icon{width:36px;padding:0}
 .tool-line{height:17px;width:1px;background:var(--line);margin:0 3px}

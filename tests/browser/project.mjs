@@ -79,7 +79,7 @@ async function playing(page,filename) {
     const url=new URL(audio.currentSrc);
     return url.origin===location.origin && url.pathname.startsWith('/bundle/music/'+track+'-') &&
       url.pathname.endsWith('.'+ext) && audio.currentTime>0 &&
-      audio.loop && !audio.paused && !audio.muted && !audio.error && audio.duration>1;
+      !audio.loop && !audio.paused && !audio.muted && !audio.error && audio.duration>1;
   },filename);
   assert.equal(await page.evaluate(()=>window.projectTestAudio.length),1,'同页应共用一个音乐实例');
 }
@@ -91,6 +91,8 @@ async function offlineMusic(page) {
   await page.reload();
   await ready(page,'');
   assert.ok(await page.evaluate(()=>wjBoot.cacheHit));
+  await page.locator('.shell-tools .music-toggle').click();
+  await playing(page,'project.ogg');
   const url=await page.evaluate(()=>window.projectTestAudio[0].src);
   const path=new URL(url).pathname;
   assert.match(path,/^\/bundle\/music\/projectVorbis-[a-f0-9]{32}\.ogg$/);
@@ -147,6 +149,8 @@ async function switchAndPlay(page) {
   assert.equal(await saved(page),'minimal-dark','预览链接不应覆盖原始主题');
   assert.equal(await page.locator('.skin-choice[aria-pressed=true]').textContent(),title);
   await page.locator('#settings-volume').fill('29');
+  assert.equal(await page.evaluate(()=>window.projectTestAudio[0].src),'','调节音量不能擅自开启音乐');
+  await page.locator('.music-controls .music-toggle').click();
   await page.locator('.theme-trigger').click();
   assert.equal(await page.locator('.theme-option').count(),6);
   assert.equal(await page.locator('.theme-option[aria-pressed=true]').textContent(),title);
@@ -160,21 +164,21 @@ async function switchAndPlay(page) {
   await ready(page,'settings');
   assert.equal(await saved(page),'project');
   await playing(page,'project.ogg');
-  const mute=page.locator('.music-controls button');
+  const mute=page.locator('.music-controls .music-toggle');
   await mute.click();
-  assert.equal(await page.locator('.music-status').textContent(),'已静音');
+  assert.equal(await page.locator('.music-status').textContent(),'A 线 · 已暂停');
   await page.locator('#settings-motion').check();
   await page.locator('html[data-motion=reduced]').waitFor();
   await page.locator('.nav-link[href="#/training"]').click();
   await ready(page,'training');
   assert.deepEqual(await page.evaluate(()=>window.projectTestAudio.map(a=>[a.muted,a.volume,a.paused])),[[true,.29,true]]);
-  await page.locator('.shell-tools button[aria-label="取消静音"]').click();
+  await page.locator('.shell-tools button[aria-label="播放背景音乐"]').click();
   await playing(page,'project.ogg');
   await page.locator('.settings-link').click();
   await ready(page,'settings');
   assert.equal(await page.locator('.volume-number').textContent(),'29%');
   await page.reload();await ready(page,'settings');
-  assert.equal(await page.locator('#settings-volume').inputValue(),'50');
+  assert.equal(await page.locator('#settings-volume').inputValue(),'29');
   assert.ok(await page.locator('#settings-motion').isChecked());
   await page.locator('#settings-motion').uncheck();
   await page.locator('html[data-motion=full]').waitFor();
@@ -725,7 +729,7 @@ try {
   await run('统一加载、首页离线缓存和 OGG 分段播放',{},offlineMusic);
   await run('MP3 兼容播放',{fallback:true},async page=>{
     await visit(page,'settings');
-    await page.locator('.theme-trigger').click();
+    await page.locator('.shell-tools .music-toggle').click();
     await playing(page,'project.mp3');
   });
   await run('训练壁纸缩略图、轮换、纯画、键盘、刷新记忆和筛选防误触',{},wallpaper);

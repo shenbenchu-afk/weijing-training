@@ -47,17 +47,35 @@ async function* inputs(folder){
     else if(entry.isFile()&&contentType(path)&&!path.endsWith('.js'))yield path
   }
 }
-// Keep the original bitstreams, with immutable URLs for media range requests.
+// A and B use site-local, content-addressed streams. The two minimal skins
+// share only the original track. Trim B to the measured loudness of its pair.
+const soundtracks={
+  arena: ['arena','arenaAlt',-3.9],
+  dream: ['dream','dreamAlt',-3],
+  star: ['star','starAlt',-7.7],
+  project: ['project','projectAlt',-1.5],
+  'minimal-dark': ['minimal','minimalDarkAlt',-5.9],
+  'minimal-light': ['minimal','minimalLightAlt',-4.1]
+}
 async function music(files){
-  const tracks={}
-  for(const name of ['arena','dream','star','minimal','project','projectVorbis']){
-    const filename=name==='projectVorbis'?'project.ogg':name+'.mp3'
-    const file=join(root,'public/assets/audio',filename)
+  const tracks={},streams=new Map()
+  async function stream(name,ext){
+    const file=join(root,'public/assets/audio',name+'.'+ext)
+    if(streams.has(file))return streams.get(file)
     const bytes=await readFile(file)
     const hash=digest(bytes)
-    const url='/bundle/music/'+name+'-'+hash+filename.slice(-4)
+    const url='/bundle/music/'+name+(ext==='ogg'?'Vorbis':'')+'-'+hash+'.'+ext
     files.set(url,{file,hash,size:bytes.length})
-    tracks[name]=url
+    streams.set(file,url)
+    return url
+  }
+  async function entry(name,trim=0){
+    const mp3=await stream(name,'mp3')
+    const ogg=['project','arenaAlt'].includes(name)?await stream(name,'ogg'):undefined
+    return {mp3,ogg,gain:Number((10**(trim/20)).toFixed(4))}
+  }
+  for(const [theme,[a,b,trim]] of Object.entries(soundtracks)){
+    tracks[theme]={A:await entry(a),B:await entry(b,trim)}
   }
   return tracks
 }

@@ -99,21 +99,30 @@ function partial(response,range,size,live){
   if(live&&first===0&&last===size-1)return send(response.body)
   return response.blob().then(blob=>send(blob.slice(first,last+1,blob.type)))
 }
+const musicWrites=new Map()
 async function music(request,url,manifest){
   const rangeHeader=request.headers.get('range')
   const range=rangeHeader&&/^bytes=(\d*)-(\d*)$/.exec(rangeHeader)
   if(rangeHeader&&(!range||(!range[1]&&!range[2])))return {result:fetch(request)}
   const key=storageKey(url.pathname,manifest)
   const cache=await caches.open(storeName)
+  // Vorbis readers seek to the last page while the first open-ended request
+  // is still filling the cache. Serve that seek from the very same file.
+  if(musicWrites.has(key))await musicWrites.get(key)
   let response=await cache.match(key)
   let saved
-  if(!response){
-    if(rangeHeader&&rangeHeader!=='bytes=0-')return {result:fetch(request)}
+  if(!response && range && rangeHeader!=='bytes=0-'){
+    // Some static hosts ignore Range. Construct a real 206 for probes too.
+    response=await resource(url,manifest,true)
+    if(response.status!==200)return {result:response}
+  }else if(!response){
     response=await fetch(url.href,{cache:'force-cache',credentials:'omit',redirect:'error',mode:'same-origin'})
     if(response.status!==200)return {result:response}
     const copy=response.clone()
     // The player consumes the stream immediately. Incomplete downloads never enter the media cache.
     saved=valid(copy,manifest[url.pathname]).then(ok=>ok&&cache.put(key,copy)).catch(()=>{})
+    musicWrites.set(key,saved)
+    saved.finally(()=>{if(musicWrites.get(key)===saved)musicWrites.delete(key)})
   }
   const size=Number(response.headers.get('Content-Length'))
   return {result:range&&size>0?partial(response,range,size,!!saved):response,saved}

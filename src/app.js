@@ -9,6 +9,7 @@ import { projectAvailable, projectScreen, supportedTheme } from './project/devic
 import { el, icon, btn, link, themes, themeGroups, sections, tell } from './ui.js';
 import { readPreferences, savePreferences, preferenceKey } from './preferences.js';
 import { music, setTrack } from './audio.js';
+import { headerMusic } from './music-controls.js';
 import {managementClient,can,guest} from './management/api.js';
 
 window.wjBoot?.progress(18);
@@ -220,17 +221,11 @@ function headerNav(ctx) {
   });
   switcher.append(icon('theme',16),themeInfo().name,icon('chevron',13));
   switcher.title='切换主题'; switcher.setAttribute('aria-label','切换主题，当前'+themeInfo().name); switcher.setAttribute('aria-expanded','false');
-  const audioButton=btn('shell-icon','',() => music.mute());
-  refreshMusicButton=()=>{
-    const text=music.muted ? '取消静音':'静音';
-    audioButton.replaceChildren(icon(music.muted ? 'mute':'sound'));
-    audioButton.setAttribute('aria-label',text); audioButton.setAttribute('aria-pressed',String(music.muted));
-    audioButton.dataset.hint=text+' · '+music.status;
-  };
-  refreshMusicButton();
+  const audio=headerMusic();
+  refreshMusicButton=audio.sync;
   const settings=link('shell-icon settings-link','#/settings',icon('settings')); settings.setAttribute('aria-label','全局设置'); settings.dataset.hint='全局设置';
   if(ctx.route==='settings') settings.setAttribute('aria-current','page');
-  const tools=el('div','shell-tools',el('div','tool-wrap',switcher),el('span','tool-line'),audioButton,settings);
+  const tools=el('div','shell-tools',el('div','tool-wrap',switcher),el('span','tool-line'),audio.cycle,audio.toggle,settings);
   header.replaceChildren(el('div','header-inner',el('div','brand-cluster',brand,region),nav,tools));
 }
 function makeFooter(ctx) {
