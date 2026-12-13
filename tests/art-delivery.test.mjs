@@ -50,7 +50,7 @@ test('every artwork candidate has its declared format, width and source framing'
       }
     }
   }
-  for(const folder of ['arena','dream','dream-art','mobile','openings','scenery','star']){
+  for(const folder of ['arena','dream','dream-art','minimal','mobile','openings','scenery','star']){
     const prefix='public/assets/'+folder+'/'
     for(const file of await readdir(new URL(prefix,root))){
       if(/-\d+\.(avif|webp)$/.test(file))assert.ok(urls.has('/'+prefix+file),'unmapped '+file)

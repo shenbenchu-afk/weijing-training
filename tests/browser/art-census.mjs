@@ -75,6 +75,26 @@ async function check(theme,width,height,dpr){
   }
   await page.goto(base+'/#/')
   await ready('')
+  if(theme.startsWith('minimal-')){
+    const view=await page.locator('.horizon-far,.horizon-near').evaluateAll(arcs=>arcs.map(arc=>{
+      const img=arc.querySelector('img')
+      const style=getComputedStyle(arc)
+      return {src:img.currentSrc,opacity:Number(style.opacity),position:style.transform,
+        filter:style.filter+' '+getComputedStyle(img).filter,rim:getComputedStyle(arc,'::after').backgroundImage,
+        surface:getComputedStyle(arc.querySelector('.horizon-surface'),'::after').backgroundImage}
+    }))
+    assert.equal(view.length,2,label())
+    assert.equal(view[0].src,view[1].src,label()+' should share the same image')
+    assert.ok(view[0].src.includes('/'+artwork[theme].stem+'-'),label())
+    assert.ok(view[0].opacity>0&&view[0].opacity<view[1].opacity,label()+' subdued left horizon')
+    assert.notEqual(view[0].position,view[1].position,label()+' separate arcs')
+    if(theme==='minimal-light'){
+      for(const arc of view)assert.doesNotMatch(arc.filter,/invert\(/,label()+' natural daylight colours')
+      assert.equal(view[0].rim,'none',label()+' quiet left horizon')
+      assert.match(view[1].rim,/radial-gradient/,label()+' local eclipse')
+      assert.notEqual(view[0].surface,view[1].surface,label()+' shadow on the near clouds only')
+    }
+  }
   for(const path of ['training','matches','reviews','heroes']){
     route=path+'-intro'
     await page.locator('.entry-'+path).click()

@@ -99,6 +99,8 @@ function supportsAvif(){
       }else if(theme==='star'){
         const key=small?'phone-home':'star-home'
         picture(key,homeSizes[key])
+      }else if(theme.startsWith('minimal-')){
+        picture(theme,homeSizes.minimal)
       }
     }else if(theme==='arena'){
       if(chapter)picture('hall-'+page)
@@ -136,7 +138,7 @@ function supportsAvif(){
       if(theme==='arena')style('art/arena-opening')
     }
     if(!opening&&['training','matches','settings'].includes(page))style('management/management')
-    if(art)mediaReady.then(artHints)
+    if(art||page==='home')mediaReady.then(artHints)
     font('noto-sans-sc-ui')
     if(art)font(theme==='star'?'noto-serif-star':'zcool-'+theme)
     if(page==='settings')style('settings')

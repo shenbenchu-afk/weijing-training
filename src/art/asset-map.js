@@ -64,6 +64,8 @@ export const artwork = {
   'hall-matches': art('openings/arena-matches-hall', 836, 470, [1152,1664,2016,2508], [960,1920]),
   'hall-reviews': art('openings/arena-reviews-hall', 836, 470, [1152,1664,2016,2508], [960,1920]),
   'hall-training': art('openings/arena-training-hall', 836, 470, [1152,1664,2016,2508], [960,1920]),
+  'minimal-dark': art('minimal/orbit-dark', 1999, 786, [720,1152,1552,1999], [864,1440,1999]),
+  'minimal-light': art('minimal/orbit-light', 2160, 390, [720,1152,1552,2160], [864,1440,2160]),
   'phone-heroes': art('mobile/star-heroes', 841, 1870, [720,936,1224,1530], [720,1296]),
   'phone-home': art('mobile/star-home', 1440, 3200, [720,936,1224,1530,1800], [800,1458]),
   'phone-matches': art('mobile/star-matches', 841, 1870, [720,936,1224,1530], [720,1296]),

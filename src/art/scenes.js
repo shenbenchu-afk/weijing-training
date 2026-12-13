@@ -4,8 +4,6 @@ import { assignedFigure } from './figure-assignments.js';
 import { arenaTrainingSizes, chapterSizes, homeSizes, srcSet } from './delivery.js';
 import { imageRows, painting } from './picture.js';
 
-const resourceRoot = '/public/assets/';
-export const artRoot = resourceRoot;
 const element = (tag, className) => Object.assign(document.createElement(tag), { className });
 
 // The node is mounted immediately to preserve layout. Its decoded image alone
@@ -17,7 +15,8 @@ export function artImage(key, { className = '', alt = '', sizes = '36vw', priori
 function sceneKey(ctx) {
   const {theme,route,section,params=[]}=ctx;
   if (route === 'settings') return null;
-  if (route === 'home') return ({arena:'arena-home',dream:'dream-home-restored',star:'star-home'})[theme];
+  if (route === 'home') return theme.startsWith('minimal-') ? theme :
+    ({arena:'arena-home',dream:'dream-home-restored',star:'star-home'})[theme];
   if (theme === 'arena' || theme === 'dream') {
     return assignedFigure(ctx)?.key || null;
   }
@@ -30,7 +29,7 @@ function sceneKey(ctx) {
 }
 
 function sceneSizes(theme, key, ctx) {
-  // Only the painted figure contributes pixels inside each full-height lane.
+  if (ctx.route==='home' && theme.startsWith('minimal-')) return homeSizes.minimal;
   if(key==='star-home' && phone.matches)return homeSizes['phone-home'];
   if(homeSizes[key])return homeSizes[key];
   if (key === 'arena-training') return arenaTrainingSizes;

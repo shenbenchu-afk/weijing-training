@@ -126,10 +126,10 @@ export async function buildSite({write=true}={}){
     collect(key)
     lazy[meta.entryPoint.replace(/^src\//,'').replace(/\.js$/,'')]=[...additional].map(urlFor)
   }
-  // Only first-screen backgrounds and the two home portraits need early hints.
+  // Only first-screen backgrounds and home portraits need early hints.
   const earlyArt=Object.fromEntries(Object.entries(artwork).filter(([key])=>
     /^(?:star|phone)-(?:home|training|matches|reviews|heroes)$|^(?:portrait-)?hall-|^(?:portrait-)?env-(?:arena-stage-finals|dream-garden)$/.test(key) ||
-    ['env-arena-stage-finals-hall','arena-home','dream-home-restored'].includes(key)))
+    ['env-arena-stage-finals-hall','arena-home','dream-home-restored','minimal-light','minimal-dark'].includes(key)))
   const bootJS=await esbuild.build({...defaults,entryPoints:['src/boot.js'],bundle:true,format:'iife',define:{
     WJ_MODULES:JSON.stringify(lazy),
     WJ_HOME_ART:JSON.stringify(earlyArt)

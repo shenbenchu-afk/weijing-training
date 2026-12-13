@@ -4,6 +4,7 @@ export const portraitMedia = '(max-width: 899.98px) and (max-aspect-ratio: 2/3)'
 export const homeSizes = {
   'arena-home': '(max-height: 540px) and (orientation: landscape) and (max-width: 1024px) 46vw, (max-width: 899.98px) min(109vw, 640px), clamp(40vw, calc(59vw - 194px), 47vw)',
   'dream-home-restored': '(max-width: 899.98px) min(65vw, 320px), clamp(242px, min(26.8vw, 51svh), 704px)',
+  minimal: '(max-height: 540px) and (orientation: landscape) and (max-width: 1024px) 52vw, (max-width: 899.98px) 110vw, 90vw',
   'star-home': 'max(103vw, calc((100svh - 110px) * 1.82))',
   'phone-home': '100vw'
 };

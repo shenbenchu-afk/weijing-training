@@ -109,7 +109,11 @@
 #main .home-star .entry-copy>span {color:#f0f3fc}
 
 #main .home-minimal {--directory:clamp(300px,48svh,470px);--floor:clamp(22px,5svh,72px);--min-inset:0px;--gutter:max(7vw,var(--edge))}
-#main .home-minimal .horizon-lines {width:158%;left:-29%;object-fit:contain}
+#main .home-minimal .horizon-near {
+  width:91%;height:88%;top:74%;left:77%;
+  transform:translate(-50%,-63%) rotate(-16deg);
+}
+#main .home-minimal .horizon-far {width:132%;height:93%;top:69%;left:-21%}
 #main .home-minimal .home-title {font-family:var(--body);margin-top:0;letter-spacing:.1em}
 #main .home-minimal .home-links {grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:0}
 #main .home-minimal .home-entry {padding:0 4px;gap:clamp(12px,4vw,25px)}
@@ -148,6 +152,11 @@
   #main .home-dream .dream-menu-doll {top:calc(100% + 135px);left:-156%;width:min(10vw,72px)}
   #main .art-home:not(.home-minimal) .entry-copy>span {font-size:clamp(12px,1.65vw,14px)}
   #main .home-minimal .home-links {gap:0;height:94%}
+  #main .home-minimal .horizon-lines {
+    width:117%;mask-image:linear-gradient(transparent 10%,black 33% 83%,transparent),
+      linear-gradient(90deg,black 77%,transparent 94%);mask-composite:intersect;
+  }
+  #main .home-minimal .horizon-near {left:71%;height:94%;width:84%}
   #main .art-home:not(.home-minimal) .entry-copy strong {font-size:clamp(16px,2.4vw,20px)}
   #main .home-arena .home-subtitle {font-size:12px}
   #main .home-star .home-kicker {letter-spacing:.08em;font-size:11px}

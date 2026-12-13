@@ -57,32 +57,99 @@
 .home-star .entry-copy > span { color:#ccd1de; }
 .home-star .entry-arrow { color:#ddc8ab; width:19px; }
 .home-star .home-entry:is(:hover,:focus-visible) { background:#98b5d520; }
-/* The horizon and the directory share a canvas. Each link starts at its own
-   fine rule, so the middle gutter stays open at every desktop width. */
+/* The sky, directory and site chrome share a palette on the home page only. */
+html[data-theme=minimal-dark] body[data-route=home] :is(#header,#footer) {
+  --shell:#070a11;--line:#1e2432;--ink:#e4eaf7;--muted:#99a4ba;--accent:#cbd9ff;
+}
+html[data-theme=minimal-light] body[data-route=home] :is(#header,#footer) {
+  --shell:#fbfcff;--line:#d3ddec;--ink:#172942;--muted:#546885;--accent:#3b577b;
+}
 .home-minimal {
-  --min-bg:#121619;--min-air:#1c222e;--min-line:#3d4750;
-  --min-ink:#edf2f4;--min-muted:#aebac1;--min-icon:#c2cbe0;
-  --min-tint:#9eaada;--min-focus:#cad4fc;--min-hover:#1c2430;
+  --min-ink:#eff1f9;--min-muted:#a6b0c5;--min-icon:#c2ceed;--min-hover:#111827;
+  --min-line:#353d50;--min-focus:#cedcff;--min-tint:#a5bdff;
   --min-inset:clamp(20px,2.6vw,68px);--entry-focus:var(--min-focus);
   padding-inline:max(var(--gutter),9vw);color:var(--min-ink);
-  background:radial-gradient(ellipse 70% 57% at 50% 19%,var(--min-air),transparent 97%),var(--min-bg);
+  background:linear-gradient(180deg,#020309,#050710 37%,#070a12 64%,#080b12);
 }
 .home-minimal.skin-minimal-light {
-  --min-bg:#f7f9f8;--min-air:#e7eff1;--min-line:#c1ced0;
-  --min-ink:#1c3035;--min-muted:#506367;--min-icon:#3b5d68;
-  --min-tint:#76a9b6;--min-focus:#2a5968;--min-hover:#eaf0ef;
+  --min-ink:#14263f;--min-muted:#4f6078;--min-icon:#435f86;--min-hover:#eaf0fa;
+  --min-line:#c1cddf;--min-focus:#39547d;--min-tint:#a7c3f8;
+  background:linear-gradient(180deg,#f9fcff,#e9f3fe 33%,#f8fbff 58%,#fbfdff);
 }
 .home-minimal .minimal-horizon {border:1px solid transparent;color:var(--min-ink)}
+/* Keep the daylight shadow and the night sunrise on the same horizon.
+   Both transforms pivot just above the summit, at 63% of the frame. */
 .home-minimal .horizon-lines {
-  position:absolute;width:100%;height:100%;inset:0;
-  mask-image:linear-gradient(90deg,transparent,black 9%,black 91%,transparent),
-    linear-gradient(180deg,black 78%,#000d 89%,transparent);
+  position:absolute;left:50%;top:0;transform:translateX(-50%);width:100vw;height:100%;
+  overflow:hidden;container-type:size;
+  mask-image:linear-gradient(transparent 6%,#000 39% 76%,#000b 87%,#0003 95%,transparent 100%);
+}
+/* Reveal the atmosphere, shadow and both surfaces together on a theme switch. */
+.horizon-lines:has(img:not(.paint-ready)) {opacity:0}
+html[data-motion=full] .horizon-lines {transition:opacity .3s ease}
+.horizon-lines > div {
+  position:absolute;transform-origin:50% 63%;
   mask-composite:intersect;
+}
+.horizon-surface {position:absolute;inset:0}
+.horizon-surface img {width:100%;height:100%;transition:none}
+.horizon-near {
+  width:69%;height:clamp(110%,38vw,152%);left:79%;top:67%;
+  transform:translate(-50%,-63%) rotate(clamp(-18deg,atan2(-21cqh,18cqw),-9deg));
+  mask-image:linear-gradient(90deg,transparent 7%,black 27% 82%,transparent),
+    linear-gradient(180deg,transparent 12%,black 46% 73%,transparent 98%);
+}
+.horizon-far {
+  width:112%;height:clamp(110%,44vw,156%);left:-13%;top:61%;
+  transform:translate(-50%,-63%) scaleX(-1);
+  mask-image:linear-gradient(90deg,transparent 1%,black 21% 36%,transparent 45%),
+    linear-gradient(180deg,transparent 40%,black 63% 80%,transparent 95%);
+}
+.skin-minimal-dark .horizon-far {
+  opacity:.39;
+  filter:grayscale(.68) sepia(.62) hue-rotate(174deg) saturate(1.9);
+}
+.skin-minimal-light .horizon-far {
+  opacity:.54;
+  mask-image:linear-gradient(90deg,transparent 2%,black 23% 36%,transparent 45%),
+    linear-gradient(transparent 40%,black 63% 73%,transparent 88%);
+}
+/* The satellite strip retains its own colours. The atmosphere and the local
+   eclipse follow the same ellipse as the ocean, independently of the photo. */
+.skin-minimal-light .horizon-lines {--limb:ellipse 176% 448% at 50% 511.9%}
+.skin-minimal-light .horizon-surface {
+  mask-image:radial-gradient(var(--limb),#000 99.92%,transparent 100.08%);
+}
+.skin-minimal-light .horizon-surface img {
+  position:absolute;bottom:0;height:40%;transform:rotate(180deg);
+}
+.skin-minimal-light .horizon-lines > div::before,
+.skin-minimal-light .horizon-surface::after,
+.skin-minimal-light .horizon-near::after {
+  content:"";position:absolute;inset:0;
+}
+.skin-minimal-light .horizon-lines > div::before {
+  background:radial-gradient(var(--limb),#33669a 99.93%,#648fd37f 100.28%,#8bb7f74f 101%,#a5c4fa21 102.4%,transparent 104%);
+}
+.skin-minimal-light .horizon-near {
+  /* A broader shadow falls on the clouds below the narrow atmospheric rim. */
+  --eclipse-shadow:radial-gradient(ellipse 19% 21.5% at 50% 66.2%,#030819c9,#040d20a0 18%,
+    #08133166 44%,#16173922 73%,transparent);
+}
+.skin-minimal-light .horizon-surface::after {
+  background:var(--eclipse-shadow,none),
+    radial-gradient(var(--limb),transparent 97.2%,#86c8ff0f 98.7%,#9edaff66 99.8%,#5095dc 100%);
+}
+.skin-minimal-light .horizon-near::after {
+  background:radial-gradient(var(--limb),transparent 97.7%,#27336180 99%,#10172cc4 99.7%,#081228 99.92%,
+    #010516 100%,#141931dd 100.08%,#28254769 100.45%,#674e901e 101.7%,transparent 103.5%);
+  mask-image:radial-gradient(ellipse 21% 15% at 50% 64%,black 4%,#000b 38%,#0004 71%,transparent);
 }
 .minimal-horizon .home-title {
   letter-spacing:.045em;font-family:UiHan,"Microsoft YaHei",sans-serif;font-weight:700;
 }
 .minimal-horizon .home-subtitle {color:var(--min-muted);letter-spacing:.19em;font-size:12px}
+.skin-minimal-dark .minimal-horizon .home-subtitle {color:#bcc6de}
 .home-minimal .home-links {border-block:1px solid transparent;gap:0}
 .home-minimal .home-entry {
   gap:clamp(19px,1.9vw,46px);padding-inline:var(--min-inset);

@@ -1,7 +1,7 @@
 import {renderArenaHome} from './arena-home.js';
 import {renderDreamHome} from './dream-home.js';
 import { phone } from '../mobile/viewport.js';
-import { artImage, artRoot, skyMotion } from './scenes.js';
+import { artImage, skyMotion } from './scenes.js';
 import { emblem } from './insignia.js';
 import { homeSizes } from './delivery.js';
 
@@ -94,9 +94,16 @@ function star(stage, ctx) {
 
 function minimal(stage, ctx) {
   const hero = node('div', 'home-hero minimal-horizon');
-  const arcs = node('img', 'horizon-lines');
-  arcs.alt = '';
-  arcs.src = artRoot + 'minimal/minimal-horizon-' + (ctx.theme === 'minimal-light' ? 'light' : 'dark') + '.svg';
+  const arcs = node('div', 'horizon-lines');
+  arcs.setAttribute('aria-hidden', 'true');
+  // Share one responsive download across the two differently framed horizons.
+  for (const side of ['far', 'near']) {
+    const arc = node('div', 'horizon-' + side);
+    const surface = node('div', 'horizon-surface');
+    surface.append(artImage(ctx.theme, {sizes: homeSizes.minimal}));
+    arc.append(surface);
+    arcs.append(arc);
+  }
   hero.append(arcs, heading('minimal'));
   stage.append(hero, links(ctx, 'minimal'));
 }
