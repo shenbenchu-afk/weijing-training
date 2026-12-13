@@ -3,7 +3,7 @@
 @import url('./arena-elemental.css');
 /* Keep the venue visible behind the reader throughout long documents. */
 .arena-interior {
-  --arena-accent:#b7e5df;--arena-landscape:url('/public/assets/scenery/arena-stage.webp?v=4927001b7f4c');
+  --arena-accent:#b7e5df;
   --arena-halo:color-mix(in srgb,var(--arena-accent) 16%,transparent);
   isolation:isolate;position:relative;background:#0b121c;
 }
@@ -131,9 +131,6 @@
   .arena-heroes .arena-stage .lib-hero-link,.arena-heroes .arena-stage .lib-hero-link:nth-child(n+5) {padding:7px;gap:7px}
   .arena-heroes .arena-stage .lib-hero-link .lib-arrow {display:none}
 }
-@media (max-width:960px) {
-  .arena-interior {--arena-landscape:url('/public/assets/scenery/arena-stage-960.webp?v=a793e6831110')}
-}
 /* A match without an assigned portrait still uses its full working width. */
 .arena-interior .arena-stage[data-painted=none] {display:block;min-height:0;padding:clamp(14px,1.8vw,30px)}
 .arena-interior .arena-stage[data-painted=none] .pf-match-head {padding:0}
@@ -176,14 +173,6 @@
 .arena-interior.arena-match .pf-scoreboard {border-top-color:#668998!important}
 
 /* Keep the accepted finals hall behind the roster and paired portraits. */
-.arena-interior:is(.arena-training,.arena-reviews,.arena-heroes) {
-  --arena-landscape:url('/public/assets/scenery/arena-stage-finals-hall.webp');
-}
-@media(max-width:960px){
-  .arena-interior:is(.arena-training,.arena-reviews,.arena-heroes){
-    --arena-landscape:url('/public/assets/scenery/arena-stage-finals-hall-960.webp');
-  }
-}
 .arena-interior:is(.arena-training,.arena-reviews,.arena-heroes):before {
   background:linear-gradient(180deg,#060e23aa 5%,#10163173 39%,#030e2355 72%,#0a1123a3),
     var(--arena-landscape) center 67%/cover;

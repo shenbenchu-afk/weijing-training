@@ -1,5 +1,7 @@
 import { phone } from '../mobile/viewport.js';
 import { artImage } from './scenes.js';
+import { homeSizes } from './delivery.js';
+import { painting, portraitView } from './picture.js';
 
 const node = (tag, cls) => Object.assign(document.createElement(tag), { className: cls });
 const random = (min, max) => min + Math.random() * (max - min);
@@ -10,7 +12,7 @@ const random = (min, max) => min + Math.random() * (max - min);
 function portraitOnCard() {
   const plane=node('div','dream-figure-plane');
   plane.setAttribute('aria-hidden','true');
-  const sizes='clamp(242px, min(26.8vw, 51svh), 704px)';
+  const sizes=homeSizes['dream-home-restored'];
   const portrait=artImage('dream-home-restored',{className:'dream-character',alt:'',sizes});
   const fingers=artImage('dream-home-restored',{className:'dream-glove-detail',alt:'',sizes});
   const definitions = document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -38,38 +40,9 @@ function portraitOnCard() {
   return plane;
 }
 
-const scenerySet = (file, width) =>
-  `/public/assets/scenery/${file}-960.webp 960w, /public/assets/scenery/${file}.webp ${width}w`;
-
-export function gardenBackdrop(file='dream-garden', views=[]) {
-  const sky = node('img', 'dream-garden-backdrop');
-  let backdrop = sky;
-  if (views.length) {
-    // Select the composition before assigning the fallback, so a narrow
-    // window never needs to fetch both paintings on first load.
-    backdrop = node('picture','dream-garden-window');
-    for (const option of views) {
-      const view = document.createElement('source');
-      view.media = option.media;
-      view.sizes = '100vw';
-      view.srcset = scenerySet(option.file, option.width);
-      backdrop.append(view);
-    }
-    backdrop.append(sky);
-  }
-  sky.alt = '';
-  sky.width = 1672;
-  sky.height = 941;
-  sky.decoding = 'async';
-  sky.fetchPriority = 'high';
-  sky.sizes = '100vw';
-  sky.srcset = scenerySet(file,sky.width);
-  sky.src = '/public/assets/scenery/'+file+'.webp';
-  sky.decode().then(() => sky.classList.add('garden-ready'), () => {
-    if (sky.complete && sky.naturalWidth) sky.classList.add('garden-ready');
-    else sky.addEventListener('load', () => sky.classList.add('garden-ready'), {once:true});
-  });
-  return backdrop;
+export function gardenBackdrop(file, alternatives=[]) {
+  const views = file ? alternatives.map(({file,media})=>({key:'env-'+file,media})) : [portraitView('env-dream-garden')];
+  return painting('env-'+(file || 'dream-garden'),{className:'dream-garden-backdrop',ready:'garden-ready',views});
 }
 
 // Petals have independent descending paths and rotate around two axes. The
@@ -104,7 +77,7 @@ export function renderDreamHome(ctx, heading, links) {
   const portrait = portraitOnCard();
   const doll = node('span', 'dream-doll dream-menu-doll');
   doll.setAttribute('aria-hidden', 'true');
-  for (const part of ['left','right','body']) doll.append(artImage('doll-'+part, {className:'doll-'+part,sizes:'min(10vw, 230px)',priority:'low'}));
+  for (const part of ['left','right','body']) doll.append(artImage('doll-'+part, {className:'doll-'+part,sizes:'(max-width: 899.98px) clamp(78px,24vw,142px), min(10vw, 230px)',priority:'low'}));
   const menu = links(ctx,'dream');
   menu.querySelector(phone.matches ? '.entry-matches' : '.entry-heroes').append(portrait);
   menu.querySelector('.entry-training').append(doll);

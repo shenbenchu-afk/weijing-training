@@ -1,4 +1,6 @@
 import { composeLibrarySpread } from './library-spread.js';
+import { artwork } from './asset-map.js';
+import { backgroundURL } from './delivery.js';
 const node = (tag, className) => Object.assign(document.createElement(tag), {className});
 
 // Each section's environment fills the view behind the separate figures.
@@ -7,6 +9,26 @@ const rimByArt = {
   'arena-review':'#badbff',
   'arena-lane':'#d0a2ed','arena-chain-full':'#d4c6ff','arena-blade-full':'#bdcaff'
 };
+const settingByArt = {
+  'arena-blade-full':'moonfall', 'arena-lane':'overlook',
+  'arena-review':'silvercrest', 'arena-chain-full':'breach'
+};
+function setLandscape(ctx, workspace, art) {
+  const hall = ['training','reviews','heroes'].includes(ctx.route);
+  const name = settingByArt[art] || (hall ? 'stage-finals-hall' : 'stage');
+  const pack = artwork['env-arena-' + name];
+  let last, timer;
+  function refresh() {
+    const next = backgroundURL(pack,window.wjBoot?.media,innerWidth,innerHeight,devicePixelRatio);
+    if (last === next) return;
+    workspace.style.setProperty('--arena-landscape','url("' + next + '")');
+    last = next;
+  }
+  const resize = () => { clearTimeout(timer); timer = setTimeout(refresh,140); };
+  refresh();
+  window.addEventListener('resize',resize);
+  ctx.onCleanup(() => { clearTimeout(timer); window.removeEventListener('resize',resize); });
+}
 function keyArt(section,scene,art) {
   const stage=node('div','arena-stage arena-stage-'+section);
   stage.dataset.art=art;
@@ -24,6 +46,7 @@ export function composeArena(ctx,workspace,body,scene) {
   workspace.classList.add('arena-interior','arena-'+ctx.route);
   const art=scene?.dataset.art || 'arena-'+section;
   workspace.dataset.art=art;
+  setLandscape(ctx,workspace,art);
   workspace.style.setProperty('--arena-accent',rimByArt[art] || lights[section]);
   // The training renderer composes its own score sheet with two independent paintings.
   if(ctx.route==='training')return;

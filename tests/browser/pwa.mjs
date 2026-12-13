@@ -14,7 +14,7 @@ const site=await buildSite({write:false})
 const events=[]
 const failPaths=new Set()
 const changedPath='/src/art/arena-home.css'
-const keyPhoto='/public/assets/scenery/arena-stage-finals.webp'
+const keyPhoto='/public/assets/scenery/arena-stage-finals-1664.avif'
 let delay=0,requests=0
 const server=createServer(async(req,res)=>{
   const url=new URL(req.url,base)
@@ -187,7 +187,8 @@ try{
   assert.ok(await p.evaluate(async()=>{
     const cache=await caches.open('weijing-public-v1')
     const {keys}=JSON.parse(localStorage.getItem(wjBoot.entryKey))
-    const target=keys.find(s=>s.includes('arena-stage-finals.webp'))
+    const path=document.querySelector('.arena-environment').currentSrc
+    const target=keys.find(s=>s.split('?')[0]===new URL(path).pathname)
     return target&&await cache.delete(target)&&!(await cache.match(target))
   }))
   await p.reload()

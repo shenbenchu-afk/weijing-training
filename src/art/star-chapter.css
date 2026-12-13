@@ -464,8 +464,13 @@ html[data-motion=reduced] .workspace.star-workspace.chapter-view .chapter-mast .
 .lib-star .lib-reading::before,.lib-star .lib-reading::after {
   content:"";position:absolute;top:0;z-index:-1;pointer-events:none;
   height:var(--loggia-height);width:calc(var(--loggia-height) * .44);
-  --architecture:image-set(url('/public/assets/scenery/star-piltover-960.webp') 1x,url('/public/assets/scenery/star-piltover.webp') 2x);
+  --architecture:url('/public/assets/scenery/star-piltover-960.webp');
   mask-image:linear-gradient(180deg,black 48%,transparent 81%);
+}
+@media (min-resolution: 1.5dppx), (min-width: 1920px) {
+  .lib-star .lib-reading::before,.lib-star .lib-reading::after {
+    --architecture:url('/public/assets/scenery/star-piltover-1920.webp');
+  }
 }
 .lib-star .lib-reading::before {
   left:0;

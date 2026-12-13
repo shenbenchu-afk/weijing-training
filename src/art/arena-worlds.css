@@ -15,7 +15,6 @@
   background:linear-gradient(90deg,transparent,#f5be83,#fa8476,transparent);
 }
 .arena-interior.arena-hero {
-  --arena-landscape:url('/public/assets/scenery/arena-silvercrest.webp');
   --stage-shadow:linear-gradient(180deg,#100e28a8,#2119334f 20%,transparent 38%,#44274d0d 72%,#1d1c3228);
 }
 .arena-interior.arena-hero::before {
@@ -155,7 +154,6 @@
   overflow:clip;
 }
 .arena-interior.arena-hero[data-art=arena-lane] {
-  --arena-landscape:url('/public/assets/scenery/arena-overlook.webp');
   --stage-shadow:linear-gradient(180deg,#061633ab,#0b204f16 32%,#0b143213 62%,#08133755);
 }
 .arena-interior.arena-hero[data-art=arena-lane]::before {
@@ -184,7 +182,6 @@
 
 /* Moonlight Vigil: one full moon and its reflection flank the build sheet. */
 .arena-interior.arena-hero[data-art=arena-blade-full] {
-  --arena-landscape:url('/public/assets/scenery/arena-moonfall.webp');
   --stage-shadow:linear-gradient(180deg,#07112088,transparent 24%,#05254214 70%,#090e225c);
   --moon:#a1f3f0;--temple-anchor:16% 36%;
 }
@@ -299,23 +296,5 @@
   .arena-hero .arena-moon-standard {
     background-size:auto min(100svh,64vw);
     background-position:calc(100% + 2.5vw) 36%;
-  }
-}
-
-@media (max-width: 899.98px), (pointer:coarse) and (max-width:1024px) and (max-height:540px) {
-  .arena-interior.arena-hero {
-    --arena-landscape:url('/public/assets/scenery/arena-silvercrest-960.webp');
-  }
-}
-
-@media (max-width: 899.98px), (pointer:coarse) and (max-width:1024px) and (max-height:540px) {
-  .arena-interior.arena-hero[data-art=arena-blade-full] {
-    --arena-landscape:url('/public/assets/scenery/arena-moonfall-960.webp');
-  }
-}
-
-@media (max-width: 899.98px), (pointer:coarse) and (max-width:1024px) and (max-height:540px) {
-  .arena-interior.arena-hero[data-art=arena-lane] {
-    --arena-landscape:url('/public/assets/scenery/arena-overlook-960.webp');
   }
 }

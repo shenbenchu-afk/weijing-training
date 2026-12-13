@@ -39,7 +39,8 @@ export function composeLibrarySpread(ctx,body,scene){
   if(scene.dataset.companion){
     const other=document.createElement('div');
     other.dataset.art=scene.dataset.companion;other.setAttribute('aria-hidden','true');
-    other.append(artImage(other.dataset.art,{sizes:'min(32vw, 580px)'}));
+    const mobileWidth=other.dataset.art==='arena-training-knight-full'?'min(41vw,198px)':'min(51vw,273px)';
+    other.append(artImage(other.dataset.art,{sizes:'(max-width: 899.98px) '+mobileWidth+', min(32vw, 580px)'}));
     if(mountPrint(library,other,side==='left'?'right':'left'))library.dataset.painted='both';
   }
   return true;

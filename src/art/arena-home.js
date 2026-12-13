@@ -1,4 +1,6 @@
 import {artImage} from './scenes.js';
+import {homeSizes} from './delivery.js';
+import {painting,portraitView} from './picture.js';
 
 function layer(tag,cls) {
   const n=document.createElement(tag);
@@ -49,16 +51,11 @@ export function renderArenaHome(ctx,heading,links) {
   const home=layer('section','art-home home-arena arena-home-stage');
   const surround=layer('div','arena-home-world');
   surround.setAttribute('aria-hidden','true');
-  const environment=layer('img','arena-environment');
-  environment.width=1672;environment.height=941;
-  environment.alt='';environment.draggable=false;environment.decoding='async';environment.fetchPriority='high';
-  environment.sizes='100vw';
-  environment.srcset='/public/assets/scenery/arena-stage-finals-960.webp 960w, /public/assets/scenery/arena-stage-finals.webp 1672w';
-  environment.src='/public/assets/scenery/arena-stage-finals.webp';
-  environment.addEventListener('error',()=>environment.hidden=true,{once:true});
+  const background='env-arena-stage-finals';
+  const environment=painting(background,{className:'arena-environment',views:[portraitView(background)]});
   const light=layer('div','arena-home-light');
   surround.append(environment,light);
-  const athlete=artImage('arena-home',{className:'arena-home-figure',sizes:'(max-width: 899.98px) min(100vw, 560px), min(57vw, 1540px)',alt:'ShowMaker 手握阿卡丽飞镰，向前探身'});
+  const athlete=artImage('arena-home',{className:'arena-home-figure',sizes:homeSizes['arena-home'],alt:'ShowMaker 手握阿卡丽飞镰，向前探身'});
   const controls=links(ctx,'arena');
   controls.classList.add('arena-launch');
   const trim=layer('div','arena-home-trim');trim.setAttribute('aria-hidden','true');

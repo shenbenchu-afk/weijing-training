@@ -3,6 +3,7 @@ import {renderDreamHome} from './dream-home.js';
 import { phone } from '../mobile/viewport.js';
 import { artImage, artRoot, skyMotion } from './scenes.js';
 import { emblem } from './insignia.js';
+import { homeSizes } from './delivery.js';
 
 const entries = [
   ['training', '训练首页', '段位表现、八维能力与成长趋势'],
@@ -69,7 +70,7 @@ function links(ctx, kind) {
 }
 
 function star(stage, ctx) {
-  const sky = artImage('star-home', { className: 'star-wallpaper', sizes:phone.matches?'100vw':'max(100vw, calc((100svh - 110px) * 1.78))' });
+  const sky = artImage('star-home', { className: 'star-wallpaper', sizes:homeSizes[phone.matches?'phone-home':'star-home'] });
   const iw = sky.width, ih = sky.height;
   stage.append(sky, skyMotion());
   // Match the painted rim to the diagonal of the actual visible stage.

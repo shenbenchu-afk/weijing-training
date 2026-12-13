@@ -1,4 +1,5 @@
 import {artImage} from '../art/scenes.js';
+import {arenaTrainingSizes} from '../art/delivery.js';
 import {assignedFigure} from '../art/figure-assignments.js';
 
 const ns='http://www.w3.org/2000/svg';
@@ -54,7 +55,7 @@ export function decorateArenaTraining({root,cover,spread}){
   }
   const cast=document.createElement('div');cast.className='at-cast';cast.setAttribute('aria-hidden','true');
   const view={theme:'arena',route:'training'};
-  cast.append(player(assignedFigure(view,'training-left').key,'at-deft',gauntlet,'0 0 240 384','clamp(182px, 25vw, 474px)'),
-    player(assignedFigure(view,'training-right').key,'at-rookie',orbit,'0 0 240 264','clamp(220px, 29vw, 560px)'));
+  cast.append(player(assignedFigure(view,'training-left').key,'at-deft',gauntlet,'0 0 240 384',arenaTrainingSizes),
+    player(assignedFigure(view,'training-right').key,'at-rookie',orbit,'0 0 240 264','(max-width: 899.98px) 92px, clamp(220px, 29vw, 560px)'));
   spread.prepend(cast);
 }

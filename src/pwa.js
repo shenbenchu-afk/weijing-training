@@ -37,7 +37,7 @@ function remember(worker,urls){
     channel.port1.onmessage=({data})=>{
       if(!data?.complete||data.version!==boot.version)return end(false)
       try{
-        localStorage.setItem(boot.entryKey,JSON.stringify({version:data.version,keys:data.keys}))
+        localStorage.setItem(boot.entryKey,JSON.stringify({version:data.version,profile:boot.profile(),keys:data.keys}))
       }catch{}
       end(true)
     }
@@ -123,7 +123,7 @@ addEventListener('wj-ready',()=>{
   const urls=resourceURLs()
   online(urls).then(ok=>{
     if(!ok&&!updateAvailable&&urls.length&&urls.length<=120){
-      try{localStorage.setItem(boot.entryKey,JSON.stringify({version:boot.version,http:urls}))}catch{}
+      try{localStorage.setItem(boot.entryKey,JSON.stringify({version:boot.version,profile:boot.profile(),http:urls}))}catch{}
     }
     complete(ok)
     if(ok)setTimeout(idleHints,2200)

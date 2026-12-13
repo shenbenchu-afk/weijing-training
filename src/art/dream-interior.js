@@ -20,12 +20,12 @@ const illustrationScenes = {
   'dream-build': 'dream-coronation'
 };
 const alternateViews = {
-  'dream-academy': [{file:'dream-academy-tall',width:1402,media:'(max-aspect-ratio: 8/5)'}],
+  'dream-academy': [{file:'dream-academy-tall',media:'(max-aspect-ratio: 8/5)'}],
   'dream-coronation': [
-    {file:'dream-coronation-tall',width:1402,media:'(max-aspect-ratio: 3/2)'},
-    {file:'dream-coronation-ultra',width:2003,media:'(min-aspect-ratio: 2/1)'}
+    {file:'dream-coronation-tall',media:'(max-aspect-ratio: 3/2)'},
+    {file:'dream-coronation-ultra',media:'(min-aspect-ratio: 2/1)'}
   ],
-  'dream-starguardian': [{file:'dream-starguardian-tall',width:1402,media:'(max-aspect-ratio: 8/5), (max-width: 1160px)'}]
+  'dream-starguardian': [{file:'dream-starguardian-tall',media:'(max-aspect-ratio: 8/5), (max-width: 1160px)'}]
 };
 const rooms = {
   matches: 'dream-patisserie',

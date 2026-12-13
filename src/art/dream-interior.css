@@ -42,7 +42,6 @@
 }
 .dream-interior .section-motto:before {right:calc(100% + 17px);transform:scaleX(-1)}
 .dream-interior .section-motto:after {left:calc(100% + 17px)}
-.dream-garden-window {display:contents}
 .dream-interior:not(.dream-route-training) .dream-garden-backdrop {
   position:fixed;height:100svh;z-index:-3;object-position:50% 48%;
 }

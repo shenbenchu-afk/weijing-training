@@ -1,9 +1,26 @@
+import { backdropSizes, backgroundURL, candidates, chapterSizes, homeSizes, limitedConnection, portraitMedia, srcSet } from './art/delivery.js';
+
+// Test the actual 4:4:4 + alpha decoder locally. Both preloads and page images
+// use its answer, including on WebKit builds with no system AVIF codec.
+function supportsAvif(){
+  return new Promise(resolve=>{
+    const image=new Image()
+    const timeout=setTimeout(()=>resolve(false),800)
+    const end=ok=>{clearTimeout(timeout);resolve(ok)}
+    image.onload=()=>end(image.naturalWidth===2 && image.naturalHeight===2)
+    image.onerror=()=>end(false)
+    image.src='data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAAXBtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAAA5waXRtAAAAAAABAAAANGlsb2MAAAAAREAAAgABAAAAAAGUAAEAAAAAAAAAMAACAAAAAAHEAAEAAAAAAAAAIAAAADhpaW5mAAAAAAACAAAAFWluZmUCAAAAAAEAAGF2MDEAAAAAFWluZmUCAAAAAAIAAGF2MDEAAAAAr2lwcnAAAACKaXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQAcAAAAAA5waXhpAAAAAAEIAAAAOGF1eEMAAAAAdXJuOm1wZWc6bXBlZ0I6Y2ljcDpzeXN0ZW1zOmF1eGlsaWFyeTphbHBoYQAAAAAdaXBtYQAAAAAAAAACAAEDgQIDAAIEhAIFhgAAABppcmVmAAAAAAAAAA5hdXhsAAIAAQABAAAAWG1kYXQSAAoHOAA2EBDQaTIjFMAEEEEEAPfw2VJbb1qyYmKpO+ZmC8/3myMBv/OQShhNoygSAAoEGAA2FTIWFMAQQQD3Oq19pdT5weT2rUFHcuLjzQ=='
+  })
+}
+
 // The launch surface owns the first document only. No progress timers or website-wide downloads.
 (() => {
   const root=document.documentElement;
   const version=document.querySelector('meta[name="wj-build"]').content;
   const phone=matchMedia('(max-width: 899.98px), (pointer: coarse) and (max-width: 1024px) and (max-height: 540px)');
   const small=phone.matches;
+  const media={limited:limitedConnection(navigator.connection),avif:false}
+  const mediaReady=supportsAvif().then(ok=>{media.avif=ok})
   const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
   let current,mode='cold',failed=false,slow=false,shown=false,value=0,screen,bar,retry;
   let visited;
@@ -16,11 +33,22 @@
   const parts=location.hash.slice(2).split('/')
   const page=['training','matches','match','reviews','review','hero','heroes','settings'].includes(parts[0])?parts[0]:'home'
   const detail=page==='hero'&&['build','lane'].includes(parts[2])?parts[2]:page==='reviews'&&parts[1]==='insights'?'insights':''
+  const chapter=['training','matches','heroes','reviews'].includes(page)&&!parts[1]
+  const opening=chapter&&['star','arena'].includes(theme)&&new URL(location.href).searchParams.get('homeEntry')===page&&
+    !!document.referrer&&new URL(document.referrer).origin===location.origin
+  // Mobile can briefly report the desktop layout's 900px min-width through
+  // innerWidth before the phone stylesheet arrives. The root viewport stays
+  // at the device dimensions during this transition.
+  const viewport=()=>small?[root.clientWidth,root.clientHeight]:[innerWidth,innerHeight]
+  const profile=()=>[media.avif,media.limited,opening,matchMedia(portraitMedia).matches,
+    ...viewport().map(n=>Math.ceil(n*devicePixelRatio/128))].join('.')
   // Store only a viewport category, template name and public asset keys.
   current='wj.first.'+[theme,small?'phone':'wide',page,detail].join('.')
   try{visited=JSON.parse(localStorage.getItem(current))}catch{}
   async function warm(){
     if(visited?.version!==version)return false
+    await mediaReady
+    if(visited.profile!==profile())return false
     if(Array.isArray(visited.http)&&visited.http.length>0&&visited.http.length<=120){
       // On a plain LAN origin there is no worker. Validate the browser HTTP cache
       // without issuing any network request or probing a business endpoint.
@@ -55,9 +83,29 @@
     document.head.append(link)
   }
   // Reuse the same responsive candidates and sizes as the real first screen.
-  function picture(rows,sizes){
-    if(!rows?.length||!('imageSrcset' in HTMLLinkElement.prototype))return
-    hint(rows[0].url,'image',{imageSrcset:rows.map(r=>r.url+' '+r.w+'w').join(', '),imageSizes:sizes,fetchPriority:'high'})
+  function picture(key,sizes){
+    const photos=WJ_HOME_ART
+    const pack=(matchMedia(portraitMedia).matches && photos['portrait-'+key]) || photos[key]
+    if(!pack||!('imageSrcset' in HTMLLinkElement.prototype))return
+    const rows=candidates(pack,media)
+    hint(rows[0].url,'image',{imageSrcset:srcSet(rows),imageSizes:sizes||backdropSizes(pack),fetchPriority:'high'})
+  }
+  function artHints(){
+    if(page==='home'){
+      if(theme==='arena'||theme==='dream'){
+        const hero=theme==='arena'?'arena-home':'dream-home-restored'
+        picture(theme==='arena'?'env-arena-stage-finals':'env-dream-garden')
+        picture(hero,homeSizes[hero])
+      }else if(theme==='star'){
+        const key=small?'phone-home':'star-home'
+        picture(key,homeSizes[key])
+      }
+    }else if(theme==='arena'){
+      if(chapter)picture('hall-'+page)
+      if(!opening&&['training','heroes','reviews'].includes(page)){
+        hint(backgroundURL(WJ_HOME_ART['env-arena-stage-finals-hall'],media,...viewport(),devicePixelRatio),'image')
+      }
+    }else if(theme==='star'&&chapter)picture((small?'phone-':'star-')+page,chapterSizes(small))
   }
   const section=({match:'matches',review:'reviews',hero:'heroes'})[page]||page
   const art=['arena','dream','star'].includes(theme)
@@ -82,17 +130,13 @@
     return [...new Set(groups.flatMap(key=>modules[key]||[]))]
   }
   function hints(){
-    const chapter=section===page&&!parts[1]
-    const opening=chapter&&['star','arena'].includes(theme)&&location.search.includes('homeEntry=')
     for(const script of chunks(section,theme,chapter,opening))hint(script,'script',{rel:'modulepreload'})
     if(chapter&&['arena','star'].includes(theme)&&!['settings','home'].includes(page)){
       style('art/chapter')
       if(theme==='arena')style('art/arena-opening')
     }
     if(!opening&&['training','matches','settings'].includes(page))style('management/management')
-    if(!opening&&theme==='arena'&&['training','heroes','reviews'].includes(page)){
-      hint('/public/assets/scenery/arena-stage-finals-hall'+(matchMedia('(max-width: 960px)').matches?'-960':'')+'.webp','image')
-    }
+    if(art)mediaReady.then(artHints)
     font('noto-sans-sc-ui')
     if(art)font(theme==='star'?'noto-serif-star':'zcool-'+theme)
     if(page==='settings')style('settings')
@@ -101,13 +145,6 @@
       if(theme==='star')style('art/star')
       if(page==='home'){
         if(theme==='arena'||theme==='dream')style('art/'+theme+'-home')
-        const photos=WJ_HOME_ART
-        if(theme==='arena'||theme==='dream'){
-          const path='/public/assets/scenery/'+(theme==='arena'?'arena-stage-finals':'dream-garden')
-          picture([{url:path+'-960.webp',w:960},{url:path+'.webp',w:1672}],'100vw')
-          picture(photos[theme],theme==='arena'?'(max-width: 899.98px) min(100vw, 560px), min(57vw, 1540px)':'clamp(242px, min(26.8vw, 51svh), 704px)')
-        }
-        if(theme==='star')picture(small?photos.phone:photos.star,small?'100vw':'max(100vw, calc((100svh - 110px) * 1.78))')
       }else if(!opening){
         if(art)style(theme==='star'?'art/star-chapter':'art/'+theme+'-interior')
         if(['training','matches'].includes(section))style('performance/pages')
@@ -264,5 +301,5 @@
     performance.mark('wj-first-screen');
     window.dispatchEvent(new Event('wj-ready'));
   }
-  window.wjBoot={version,chunks,httpCache:!!visited?.http,entryKey:current,get cacheHit(){return mode==='warm';},get active(){return !shown;},progress,show,fail};
+  window.wjBoot={version,chunks,media,mediaReady,profile,httpCache:!!visited?.http,entryKey:current,get cacheHit(){return mode==='warm';},get active(){return !shown;},progress,show,fail};
 })();

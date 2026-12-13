@@ -1,6 +1,7 @@
 # Preserve the exact source bytes and use LF in new text files.
 * -text
 *.webp binary
+*.avif binary
 *.png binary
 *.jpg binary
 *.mp3 binary

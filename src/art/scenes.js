@@ -1,7 +1,8 @@
 import { phone } from '../mobile/viewport.js';
-import { walls } from '../mobile/walls.js';
 import { artwork } from './asset-map.js';
 import { assignedFigure } from './figure-assignments.js';
+import { arenaTrainingSizes, chapterSizes, homeSizes, srcSet } from './delivery.js';
+import { imageRows, painting } from './picture.js';
 
 const resourceRoot = '/public/assets/';
 export const artRoot = resourceRoot;
@@ -10,26 +11,7 @@ const element = (tag, className) => Object.assign(document.createElement(tag), {
 // The node is mounted immediately to preserve layout. Its decoded image alone
 // fades in, including an image that was already in the browser cache.
 export function artImage(key, { className = '', alt = '', sizes = '36vw', priority = 'high' } = {}) {
-  const variants = (phone.matches && walls[key]) || artwork[key];
-  const image = element('img', 'paint ' + className);
-  image.alt = alt;
-  image.decoding = 'async';
-  image.fetchPriority = priority;
-  image.draggable = false;
-  if (!variants?.length) return image;
-  const last = variants.at(-1);
-  image.width = last.w;
-  image.height = last.h;
-  image.sizes = sizes;
-  image.srcset = variants.map(v => v.url + ' ' + v.w + 'w').join(', ');
-  image.src = variants[0].url;
-  image.decode().then(() => image.classList.add('paint-ready'), () => {
-    // A srcset re-selection can interrupt decode. A subsequent load belongs
-    // only to this node, even if its route has been removed in the meantime.
-    if (image.complete && image.naturalWidth) image.classList.add('paint-ready');
-    else image.addEventListener('load', () => image.classList.add('paint-ready'), { once: true });
-  });
-  return image;
+  return painting(key,{className:'paint ' + className, alt, sizes, priority, ready:'paint-ready'});
 }
 
 function sceneKey(ctx) {
@@ -49,17 +31,21 @@ function sceneKey(ctx) {
 
 function sceneSizes(theme, key, ctx) {
   // Only the painted figure contributes pixels inside each full-height lane.
-  if(key==='arena-home')return 'min(57vw, 1540px)';
-  if(key==='dream-home-restored')return 'clamp(242px, min(26.8vw, 51svh), 704px)';
-  if(key==='star-home')return 'max(100vw, calc((100svh - 110px) * 1.78))';
-  if (key === 'arena-training') return 'clamp(230px, 18.2vw, 362px)';
+  if(key==='star-home' && phone.matches)return homeSizes['phone-home'];
+  if(homeSizes[key])return homeSizes[key];
+  if (key === 'arena-training') return arenaTrainingSizes;
   if(theme==='star') {
-    if(phone.matches) return '100vw';
     // Match the decoded width to the full-height panorama.
     return ['star-training','star-matches','star-reviews','star-heroes'].includes(key)
-      ? 'max(100vw, calc((100svh - 67px) * 1.78))' : '100vw';
+      ? chapterSizes(phone.matches) : '100vw';
   }
-  return assignedFigure(ctx,'companion') ? 'min(30vw, 600px)' : 'min(36vw, 660px)';
+  const paired=!!assignedFigure(ctx,'companion');
+  // On a phone portraits move out of the side margins and above the page.
+  // Budget for the width of that header crop, including its off-card edges.
+  const mobile = key==='arena-heroes' ? 'clamp(214px,64vw,333px)'
+    : ctx.section==='matches' || ctx.section==='training' ? 'min(44vw,158px)'
+    : paired ? 'min(51vw,273px)' : 'min(66vw,339px)';
+  return '(max-width: 899.98px) '+mobile+', '+(paired ? 'min(30vw, 600px)' : 'min(36vw, 660px)');
 }
 
 // At most one pointer-intent preload; it uses the same srcset rule as the
@@ -67,12 +53,12 @@ function sceneSizes(theme, key, ctx) {
 let hinted, hintGeneration=0;
 export async function preloadScene(ctx) {
   const generation=++hintGeneration, initialTheme=document.documentElement.dataset.theme;
-  if (ctx.route==='settings' || navigator.connection?.saveData) return;
+  if (ctx.route==='settings' || window.wjBoot?.media?.limited || !('imageSrcset' in HTMLLinkElement.prototype)) return;
   const opening=ctx.showOpening && ctx.theme==='arena' && ctx.route===ctx.section && !ctx.params?.length
     ? (await import('./arena-opening.js')).openingHint(ctx.section) : null;
   if (generation!==hintGeneration || document.documentElement.dataset.theme!==initialTheme) return;
   const key = opening?.key || sceneKey(ctx);
-  const variants = opening?.variants || artwork[key];
+  const variants = imageRows(key);
   if (!variants?.length || hinted?.dataset.key === key) return;
   hinted?.remove();
   const link = document.createElement('link');
@@ -80,7 +66,7 @@ export async function preloadScene(ctx) {
   link.as = 'image';
   link.fetchPriority = 'low';
   link.dataset.key = key;
-  link.imageSrcset = variants.map(x => x.url + ' ' + x.w + 'w').join(', ');
+  link.imageSrcset = srcSet(variants);
   link.imageSizes = opening?.sizes || sceneSizes(ctx.theme, key, ctx);
   link.href = variants[0].url;
   document.head.append(link);

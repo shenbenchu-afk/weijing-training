@@ -6,7 +6,7 @@ import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {figureAssignments} from '../../src/art/figure-assignments.js'
 import {artwork} from '../../src/art/asset-map.js'
-import {chapters} from '../../public/assets/openings/arena-manifest.js'
+import {candidates} from '../../src/art/delivery.js'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
 const base=process.env.PREVIEW_URL
@@ -15,7 +15,7 @@ const {ids,review}=JSON.parse(await readFile(join(process.env.WJ_HOME,'data.json
 const files={},seen={},painted={},issues=[]
 function count(d,url,where){
   const name=new URL(url,base).pathname
-  if(!/\.(webp|svg|png|woff2|jpg|ico|m4a|mp3|ogg)$/.test(name))return
+  if(!/\.(avif|webp|svg|png|woff2|jpg|ico|m4a|mp3|ogg)$/.test(name))return
   const key=decodeURIComponent(name).slice(1)
   d[key]??=[]
   if(!d[key].includes(where))d[key].push(where)
@@ -46,6 +46,11 @@ async function check(theme,width,height,dpr){
         for(const [,u] of el.style.cssText.matchAll(/url\("([^"]+)"\)/g))list.push(u)
       }
       if(document.documentElement.scrollWidth>innerWidth+1)broken.push('overflow')
+      if([...document.querySelectorAll('picture > source')].some(n=>n.getClientRects().length))
+        broken.push('picture source changed the layout')
+      const title=document.querySelector('.home-dream .home-title')?.getBoundingClientRect()
+      const menu=document.querySelector('.home-dream .home-links')?.getBoundingClientRect()
+      if(title && menu && innerHeight>540 && title.bottom>menu.top)broken.push('home title moved out of its row')
       if(document.querySelector('main .missing-state,main .chapter-load-status,main .lib-diagram-error'))broken.push('page content')
       const displayed=img.filter(i=>{
         if(!i.complete||!i.naturalWidth)return false
@@ -107,8 +112,8 @@ assert.deepEqual(issues,[])
 
 const verified=new Set()
 for(const row of figureAssignments){
-  const candidates=artwork[row.key]||chapters[row.path.slice(1)].figure.files
-  const coverage=candidates.flatMap(item=>painted[new URL(item.url,base).pathname.slice(1)]||[])
+  const variants=[true,false].flatMap(avif=>candidates(artwork[row.key],{avif}))
+  const coverage=variants.flatMap(item=>painted[new URL(item.url,base).pathname.slice(1)]||[])
   for(const width of [1440,390]){
     assert.ok(coverage.some(place=>place.startsWith(row.theme+' '+width+' ')),row.key+' at '+width)
   }

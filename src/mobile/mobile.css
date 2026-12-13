@@ -15,7 +15,6 @@ html {
   --top:calc(58px + env(safe-area-inset-top,0px));
   --dock:calc(62px + env(safe-area-inset-bottom,0px));
   --foot:38px;
-  --star-wall:url('/public/assets/mobile/star-matches-540.webp?v=b973b09cd63f');
   scroll-padding-bottom:calc(var(--dock) + 12px);
 }
 body {min-height:100svh}

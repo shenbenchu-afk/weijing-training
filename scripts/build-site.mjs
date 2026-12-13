@@ -4,7 +4,6 @@ import {createRequire} from 'node:module'
 import {createHash} from 'node:crypto'
 import {join, dirname, resolve, relative, sep} from 'node:path'
 import {artwork} from '../src/art/asset-map.js'
-import {walls} from '../src/mobile/walls.js'
 
 export const root=fileURLToPath(new URL('../',import.meta.url))
 const destination=join(root,'backend','.local','site')
@@ -33,7 +32,6 @@ const gateway={
     build.onResolve({filter:/\/gateway\/(client|stats-client|archive-browser)\.mjs$/},args=>({
       path:join(root,'backend',args.path.split('/').at(-1))
     }))
-    build.onResolve({filter:/^\/public\/assets\/openings\/arena-manifest\.js$/},args=>({path:join(root,args.path)}))
     build.onResolve({filter:/.*/},args=>{
       if(args.kind!=='url-token')return
       return {external:true,path:/^(\/|#|data:)/.test(args.path)?args.path:relativeUrl(resolve(args.resolveDir,args.path))}
@@ -128,11 +126,15 @@ export async function buildSite({write=true}={}){
     collect(key)
     lazy[meta.entryPoint.replace(/^src\//,'').replace(/\.js$/,'')]=[...additional].map(urlFor)
   }
-  const bootJS=await esbuild.transform(await source('src/boot.js'),{...defaultsForTransform(defaults),define:{
+  // Only first-screen backgrounds and the two home portraits need early hints.
+  const earlyArt=Object.fromEntries(Object.entries(artwork).filter(([key])=>
+    /^(?:star|phone)-(?:home|training|matches|reviews|heroes)$|^(?:portrait-)?hall-|^(?:portrait-)?env-(?:arena-stage-finals|dream-garden)$/.test(key) ||
+    ['env-arena-stage-finals-hall','arena-home','dream-home-restored'].includes(key)))
+  const bootJS=await esbuild.build({...defaults,entryPoints:['src/boot.js'],bundle:true,format:'iife',define:{
     WJ_MODULES:JSON.stringify(lazy),
-    WJ_HOME_ART:JSON.stringify({arena:artwork['arena-home'],dream:artwork['dream-home-restored'],star:artwork['star-home'],phone:walls['star-home']})
+    WJ_HOME_ART:JSON.stringify(earlyArt)
   }})
-  const inline=bootJS.code.trim()
+  const inline=bootJS.outputFiles[0].text.trim()
   if(/<\/script/i.test(inline))throw Error('启动脚本含有无效字符')
   const headers=security(createHash('sha256').update(inline).digest('base64'))
   const page=template

@@ -15,9 +15,8 @@ export function arrangeTraining(root) {
   }
   const singers=root.querySelector('.dt-stage-cast');
   if (singers) heading.append(singers);
-  // The small illustrations below the fold use existing narrow srcset variants.
+  // The narrow variants were already selected when the images were created.
   for (const image of heading.querySelectorAll('img.paint')) {
-    image.sizes='92px';
     image.fetchPriority='low';
   }
   root.querySelector('.dt-ability .dt-section-title').append(el('small','','点选指标查看明细'));

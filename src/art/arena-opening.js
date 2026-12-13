@@ -1,4 +1,5 @@
-import { chapters } from '/public/assets/openings/arena-manifest.js';
+import { artwork } from './asset-map.js';
+import { painting, portraitView } from './picture.js';
 
 // Each effect is positioned in the painting's own coordinate system. The
 // gauntlet casts an arc, the rider throws cinders, the staff emits filaments,
@@ -43,38 +44,25 @@ function energyFor(design) {
   return svg;
 }
 
-function picture(asset, className, sizes) {
-  const image = document.createElement('img');
-  image.className = className;
-  image.alt = '';
-  image.width = asset.w;
-  image.height = asset.h;
-  image.draggable = false;
-  image.decoding = 'async';
-  image.fetchPriority = 'high';
-  image.sizes = sizes;
-  image.srcset = asset.files.map(file => file.url + ' ' + file.w + 'w').join(', ');
-  image.src = asset.files[0].url;
-  image.addEventListener('load',() => image.classList.add('ao-ready'),{once:true});
-  if (image.complete && image.naturalWidth) image.classList.add('ao-ready');
-  return image;
-}
-
 export function openingHint(section) {
-  const art=chapters[section];
-  if (!art) return null;
-  return {key:'opening-'+section,variants:art.figure.files,sizes:effects[section].sizes};
+  if (!effects[section]) return null;
+  const mobile = {training:'min(98vw,47svh)',matches:'min(113vw,60svh)',reviews:'min(109vw,67svh)',heroes:'min(105vw,51svh)'};
+  const sizes = '(orientation: landscape) and (max-height: 540px) and (max-width: 1024px) min(47vw,68svh), ' +
+    '(max-width: 899.98px) ' + mobile[section] + ', ' + effects[section].sizes;
+  return {key:'arena-'+section+'-figure', sizes};
 }
 
 export function mountArenaOpening(ctx, mast) {
   const chapter = ctx.section;
-  const art = chapters[chapter];
-  if (!art || mast.classList.contains('arena-opening')) return;
+  const hint = openingHint(chapter);
+  if (!hint || mast.classList.contains('arena-opening')) return;
+  const art = artwork[hint.key];
+  const hall = 'hall-'+chapter;
   mast.classList.add('arena-opening','ao-'+chapter);
   const world = document.createElement('div');
   world.className = 'ao-world';
   world.setAttribute('aria-hidden','true');
-  world.append(picture(art.scene,'ao-environment','100vw'));
+  world.append(painting(hall,{className:'ao-environment',ready:'ao-ready',views:[portraitView(hall)]}));
   mast.prepend(world);
   // The environment also underlies the compact heading. Fetch the separate
   // figure only if this visitor actually sees the full-size opening.
@@ -83,8 +71,8 @@ export function mountArenaOpening(ctx, mast) {
     const figure = document.createElement('div');
     figure.className = 'ao-figure';
     figure.setAttribute('aria-hidden','true');
-    figure.style.setProperty('--ao-ratio',art.figure.w+' / '+art.figure.h);
-    figure.append(energyFor(effects[chapter]),picture(art.figure,'ao-character','(max-width: 899.98px) 100vw, ' + effects[chapter].sizes));
+    figure.style.setProperty('--ao-ratio',art.w+' / '+art.h);
+    figure.append(energyFor(effects[chapter]),painting(hint.key,{className:'ao-character',sizes:hint.sizes,ready:'ao-ready'}));
     world.after(figure);
   };
 }

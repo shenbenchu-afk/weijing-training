@@ -1,6 +1,7 @@
 import {approach} from './pwa.js';
 import {renderHome} from './art/home.js';
 import * as art from './art/scenes.js';
+import {imageRows} from './art/picture.js';
 import {connect} from './online.js';
 import { emblem } from './art/insignia.js';
 import { phone } from './mobile/viewport.js';
@@ -213,7 +214,10 @@ async function contents(ctx) {
   if (ctx.route==='settings') {
     const [{renderSettings,sessionControls}] = await Promise.all([import('./settings.js'),loadStyle('/src/settings.css'),prepareManagement(ctx)]);
     const heading=el('div','settings-mast',link('crumb-back','#'+beforeSettings,icon('back',15),'返回'),el('h1','','全局设置'),sessionControls(ctx));
-    return el('div','global-settings',heading,el('div','workspace-body',renderSettings(ctx)));
+    const settings=el('div','global-settings',heading,el('div','workspace-body',renderSettings(ctx)));
+    // Only the mobile star mast uses the wallpaper. Keep the form mounted on rotation.
+    if(ctx.theme==='star')settings.style.setProperty('--star-wall','url("'+imageRows('phone-matches')[0].url+'")');
+    return settings;
   }
   await loadStyle('/src/art/home.css');
   if (ctx.route==='home')return renderHome(ctx);
@@ -421,4 +425,4 @@ function initialRender() {
   const {route,params}=readRoute();
   return render({homeEntry:fromSite && card===route && !params.length && Object.hasOwn(sections,route) ? card : null});
 }
-initialRender().catch(error=>{console.error('启动失败',error);window.wjBoot?.fail();});
+Promise.resolve(window.wjBoot?.mediaReady).then(initialRender).catch(error=>{console.error('启动失败',error);window.wjBoot?.fail();});

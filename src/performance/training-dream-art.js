@@ -17,8 +17,9 @@ function crest() {
 }
 export function decorateDreamTraining({cover,spread}){
   cover.querySelector('.dt-emblem').replaceWith(crest());
-  const bladeDancer=artImage('dream-profile',{alt:'',className:'dt-wing-portrait',sizes:'clamp(224px,25.5vw,450px)'}),
-    singer=artImage('dream-insights',{alt:'',className:'dt-margin-art',sizes:'clamp(224px,25.5vw,450px)'});
+  const sizes='(max-width: 899.98px) 92px, clamp(224px,25.5vw,450px)';
+  const bladeDancer=artImage('dream-profile',{alt:'',className:'dt-wing-portrait',sizes}),
+    singer=artImage('dream-insights',{alt:'',className:'dt-margin-art',sizes});
   const cast=group('dt-stage-cast',bladeDancer,singer);
   cast.setAttribute('aria-hidden','true');spread.append(cast);
 }

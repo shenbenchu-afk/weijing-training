@@ -1,7 +1,6 @@
 /* Both players inhabit one painting. The fractured bars and elemental
    current share a horizon, with the flagstones starting at 83% height. */
 .workspace.arena-interior.arena-review[data-art=arena-chain-full] {
-  --arena-landscape:url('/public/assets/scenery/arena-breach.webp');
   --vault-top:clamp(0px,calc(42svh - 24vw),67px);
   --vault-shade:linear-gradient(180deg,#0b1028ab,transparent 32%,transparent 75%,#1418353b);
   background:#10192e;
@@ -93,10 +92,4 @@
 @keyframes stone-flare {
   0%,100% {opacity:.82}
   50% {opacity:1}
-}
-
-@media (max-width: 899.98px), (pointer:coarse) and (max-width:1024px) and (max-height:540px) {
-  .workspace.arena-interior.arena-review[data-art=arena-chain-full] {
-    --arena-landscape:url('/public/assets/scenery/arena-breach-960.webp');
-  }
 }
