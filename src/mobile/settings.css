@@ -133,18 +133,6 @@
 }
 #main .profile-pick b { min-width: 0; font-size: 14px; }
 #main .profile-pick small { flex: none; }
-#main .profile-form { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-#main .pref-field {
-  grid-template-columns: 6em minmax(0, 1fr);
-  align-items: center;
-}
-#main .pref-field :is(input,select) {
-  height: 44px;
-  max-width: 100%;
-  padding-inline: 9px;
-  font-size: 16px;
-}
-#main .pref-field select option { min-height: 44px; font-size: 16px; }
 #main .pref-actions button {
   min-height: 44px;
   flex: 1;
@@ -158,9 +146,6 @@
 #main .pref-value p { font-size: 15px; line-height: 1.7; }
 #main .pref-value .quiet-action,
 #main .sync-instructions summary { min-height: 44px; padding-block: 10px; }
-@media (max-width: 359px) {
-  #main .pref-field { grid-template-columns: minmax(0, 1fr); gap: 5px; }
-}
 
 [data-theme=arena] #main .settings-mast {
   background: linear-gradient(116deg, transparent 69%, #2a44536b 69% 74%, transparent 74% 76%, #344c5d69 76% 86%, #223a4a55 86%);

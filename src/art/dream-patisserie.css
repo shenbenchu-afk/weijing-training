@@ -11,8 +11,7 @@
 }
 [data-theme=dream] body[data-section=matches] .theme-option[aria-pressed=true] {background:#663149;color:#ffe7bd}
 .workspace-matches.dream-interior.workspace {
-  --ink:#432538;--muted:#705561;--accent:#802e47;--surface:#fff6eb;--line:#ddbea1;
-  --plum:#4b2432;--raspberry:#883245;
+  --ink:#432538;--muted:#705561;--accent:#802e47;--surface:#fff6eb;--line:#ddbea1;--raspberry:#883245;
   background:#1b1425;
 }
 .workspace-matches.dream-interior.workspace .dream-garden-backdrop {object-position:50% 58%}
@@ -82,7 +81,7 @@
   padding:clamp(19px,2.25vw,35px);background:linear-gradient(125deg,#fff4e7fa,#fffcf7fa 46%,#fff4e7fa);
   border-color:#d7a968;box-shadow:inset 0 0 0 5px #fff5e5,inset 0 0 0 6px #d9b48485,0 3px 0 #885344;
 }
-.workspace-matches.dream-interior .pf-root[data-skin=dream] :is(.pf-heading h2,.pf-team h3) {color:#702c40}
+.workspace-matches.dream-interior .pf-root[data-skin=dream] .pf-heading h2 {color:#702c40}
 .workspace-matches.dream-interior .pf-root[data-skin=dream] .dream-counter .pf-heading h2 {color:#ffe5ad}
 .workspace-matches.dream-interior .pf-root[data-skin=dream] .pf-tabs button[aria-pressed=true] {
   background:#692439;color:#fff3d5;border-color:#814239;

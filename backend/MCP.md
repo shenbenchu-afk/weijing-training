@@ -75,4 +75,6 @@ Node 24 和官方 SDK 的可执行示例见 `test/mcp.test.mjs`。执行 `node -
 | 基准和点评 | list_benchmarks、get_benchmark、list_analyses、get_analysis | create、update、delete 分别配 _benchmark 或 _analysis |
 | 媒体 | list_media、get_media | upload_media、delete_media |
 
+添加对位攻略时，在 create_article 中提供 section=matchups、champion、opponent 和 role。可选分路为 top、jungle、mid、bot、support。list_articles 可按 role 筛选。修改分路时，先用 get_article 读取最新正文、引用和 revision，再用 update_article 提交完整内容与目标分路。未指定分路的旧稿按标题和已有对位归类，明确传入 role 后以该值为准。
+
 示例工具参数为 `{"name":"get_stats","arguments":{"account":"档案 ID","range":"20","hero":"Sylas","position":"中路","historyStart":50,"historyEnd":80}}`。写入前先读最新 revision。建立复盘按 upload_media → create_article（section 为 reviews，matchIds 使用本站 UUID）→ get_match 复核。AI 点评调用 create_analysis，由后端保存当时证据。隐藏分只作估计。密钥、管理员、下载和恢复均不提供 MCP 工具。

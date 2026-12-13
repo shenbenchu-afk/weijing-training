@@ -71,7 +71,7 @@
 .arena-interior .pf-root[data-skin=arena] .arena-stage .pf-panel,.arena-interior .arena-stage .lib-panel,.arena-interior .arena-stage .lib-hero-head {
   border:0;box-shadow:none;background:none;border-radius:0;margin:0;min-width:0;
 }
-.arena-interior .pf-root[data-skin=arena] :is(.pf-panel,.pf-tabs button,.pf-more) {border-radius:0}
+.arena-interior .pf-root[data-skin=arena] :is(.pf-panel,.pf-tabs button) {border-radius:0}
 .arena-interior .pf-root[data-skin=arena] .pf-heading h2:before {background:var(--arena-accent);width:6px;height:19px;transform:skew(-18deg)}
 .arena-interior :is(.pf-heading,.lib-section-head) :is(h2,h3) {text-wrap:balance}
 .arena-interior .pf-choice select,.arena-interior .pf-choice input {background:#202734;color:#f1f2f5}
@@ -198,7 +198,6 @@
   opacity:.4;transition:opacity .65s var(--chapter-ease);
 }
 .workspace.chapter-view.arena-interior[data-phase=expanded]:not(.arena-matches) .arena-opening {background:#101e36ad}
-
 
 /* Kindred's marks flank the two reading paths. Their original game-art
    colours remain intact within the centre of each vignette. */

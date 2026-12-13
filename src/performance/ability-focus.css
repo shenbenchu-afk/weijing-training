@@ -20,7 +20,7 @@
 .dt-work .dt-ability:has(.dt-diagram:is(:hover,:focus-visible)) .dt-focus-trigger {
   background:color-mix(in srgb,var(--dt-rose) 9%,transparent);color:var(--dt-rose);border-color:var(--dt-rule);
 }
-html:has(dialog.dt-focus[open]) {overflow:hidden;scrollbar-gutter:auto}
+html:has(dialog:is(.dt-focus,.dt-hero-search)[open]) {overflow:hidden;scrollbar-gutter:auto}
 .dt-work .dt-focus {
   --focus-pad:clamp(22px,3.5svh,32px);
   --focus-edge:var(--dt-edge,var(--dt-rule));

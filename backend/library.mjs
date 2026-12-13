@@ -120,12 +120,29 @@ function ids(values,max){
   return values.map(v=>key(v))
 }
 const articleDate=t=>new Date(Date.parse(t)+28800000).toISOString().slice(0,10)
+// Resolve pre-role notes only on read. Match title labels, never prose about
+// ganks or roaming. The two old solo-lane sets also have unlabelled top notes.
+const matchupRole=`CASE WHEN section='matchups' THEN COALESCE(role,CASE
+  WHEN title LIKE '中路%' OR title LIKE '中单%' OR title LIKE '%中路对线%' THEN 'mid'
+  WHEN title LIKE '上路%' OR title LIKE '上单%' OR title LIKE '%上路对线%' THEN 'top'
+  WHEN title LIKE '打野%' OR title LIKE '%打野博弈%' THEN 'jungle'
+  WHEN title LIKE '下路%' OR title LIKE 'ADC%' THEN 'bot'
+  WHEN title LIKE '辅助%' THEN 'support'
+  WHEN champion IN ('Akali','Yone') AND opponent IN
+    ('Aatrox','Camille','Darius','Fiora','Garen','Irelia','Jax','Malphite','Mordekaiser','Renekton','Rumble','Sett') THEN 'top'
+  ELSE 'mid' END) END`
 function article(row){
-  const {created_at,updated_at,match_ids,media_ids,...a}=row
+  const {created_at,updated_at,match_ids,media_ids,lane_role,...a}=row
+  if(lane_role)a.role=lane_role
+  else delete a.role
   return {...a,createdAt:created_at,updatedAt:updated_at,date:articleDate(created_at),
     status:'completed',matchIds:JSON.parse(match_ids),mediaIds:JSON.parse(media_ids)}
 }
-const articleFields="a.*,(SELECT json_group_array(match_id) FROM (SELECT match_id FROM article_matches WHERE article_id=a.id ORDER BY position)) match_ids,(SELECT json_group_array(media_id) FROM article_media WHERE article_id=a.id) media_ids"
+const articleFields="a.*,"+matchupRole+" AS lane_role,(SELECT json_group_array(match_id) FROM (SELECT match_id FROM article_matches WHERE article_id=a.id ORDER BY position)) match_ids,(SELECT json_group_array(media_id) FROM article_media WHERE article_id=a.id) media_ids"
+function checkRole(input){
+  if(input.role===undefined)return
+  check((!input.section||input.section==='matchups')&&typeof input.role==='string'&&Object.hasOwn(ROLE_NAMES,input.role),'对位分路无效。')
+}
 async function articles(env,method,aid,input){
   if(method==='DELETE'&&aid){
     changed(await run(env,'DELETE FROM articles WHERE id=? AND revision=?',aid,int(input.revision,'revision',1)))
@@ -142,8 +159,16 @@ async function articles(env,method,aid,input){
   if(method==='GET'){
     const p=page(input),args=[key(input.account)],where=['account=?']
     for(const k of ['section','champion','opponent'])if(input[k]){where.push(k+'=?');args.push(key(input[k]))}
+    checkRole(input)
+    if(input.role){where.push('('+matchupRole+')=?');args.push(input.role)}
     if(input.matchId){where.push('EXISTS(SELECT 1 FROM article_matches WHERE article_id=a.id AND match_id=?)');args.push(key(input.matchId))}
     if(input.q){where.push("instr(lower(title||' '||summary||' '||body),lower(?))>0");args.push(str(input.q,'q'))}
+    if(input.view==='lane'){
+      check(input.section==='matchups'&&pool.includes(input.champion))
+      const rows=await all(env,'SELECT id,title,opponent,'+matchupRole+' AS role FROM articles a WHERE '+
+        where.join(' AND ')+' ORDER BY created_at DESC,id DESC LIMIT 101 OFFSET ?',...args,(p-1)*100)
+      return {page:p,hasMore:rows.length>100,articles:rows.slice(0,100)}
+    }
     if(input.view==='directory'){
       const size=12
       const filter=' FROM articles a WHERE '+where.join(' AND ')
@@ -162,7 +187,8 @@ async function articles(env,method,aid,input){
     return {page:p,hasMore:rows.length>20,articles:rows.slice(0,20).map(article)}
   }
   if(method!==(aid?'PUT':'POST'))fail(405,'method','请按接口规范提交。')
-  fields(input,['account','section','champion','opponent','title','body','summary','format','version','source','matchIds','mediaIds','revision'])
+  fields(input,['account','section','champion','opponent','role','title','body','summary','format','version','source','matchIds','mediaIds','revision'])
+  checkRole(input)
   const {section,champion:hero=null,opponent=null,body,format='markdown'}=input
   const account=key(input.account)
   check(sections.includes(section)&&['markdown','text'].includes(format))
@@ -178,9 +204,12 @@ async function articles(env,method,aid,input){
   const ref=aid||id(),t=now()
   const revision=aid?int(input.revision,'revision',1):0
   const writes=aid?[
-    stmt(env,'UPDATE articles SET section=?,champion=?,opponent=?,title=?,body=?,summary=?,format=?,version=?,source=?,updated_at=?,revision=revision+1 WHERE id=? AND account=? AND revision=?',...values,t,ref,account,revision),
+    stmt(env,`UPDATE articles SET section=?,champion=?,opponent=?,title=?,body=?,summary=?,format=?,version=?,source=?,
+      role=CASE WHEN ?='matchups' THEN COALESCE(?,${matchupRole},'mid') END,updated_at=?,revision=revision+1
+      WHERE id=? AND account=? AND revision=?`,...values,section,input.role??null,t,ref,account,revision),
     ...guard(env),stmt(env,'DELETE FROM article_matches WHERE article_id=?',ref),stmt(env,'DELETE FROM article_media WHERE article_id=?',ref)
-  ]:[stmt(env,'INSERT INTO articles VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,1)',ref,account,...values,t,t)]
+  ]:[stmt(env,`INSERT INTO articles(id,account,section,champion,opponent,title,body,summary,format,version,source,created_at,updated_at,revision,role)
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,1,?)`,ref,account,...values,t,t,section==='matchups'?input.role??'mid':null)]
   for(const [i,mid] of matchIds.entries())writes.push(stmt(env,'INSERT INTO article_matches VALUES(?,?,?,?)',ref,mid,account,i))
   for(const mid of media)writes.push(stmt(env,'INSERT INTO article_media VALUES(?,?)',ref,mid))
   await env.DB.batch(writes)

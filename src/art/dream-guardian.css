@@ -1,7 +1,7 @@
 /* The star on the far right is part of the whole painted sky. Keep its
    centre clear of the reader in both wide and nearly square windows. */
 .dream-interior.workspace.dream-route-review[data-print=dream-study] {
-  --guardian-edge:#ebc3eb;--guardian-gold:#ffe2b1;--guardian-title:#ffe9c8;
+  --guardian-edge:#ebc3eb;--guardian-title:#ffe9c8;
   background:#191a50;overflow:clip;
 }
 .dream-interior.workspace.dream-route-review[data-print=dream-study] .dream-garden-backdrop {

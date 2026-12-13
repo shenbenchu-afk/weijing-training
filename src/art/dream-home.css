@@ -1,7 +1,6 @@
 /* Pink silk, gilt edges and a cherry garden link the heroine's dress to the
    menu. Text remains DOM text and has a reserved clear area in each choice. */
-.dream-garden-menu.art-home {
-  --rose:#9d3559; --ruby:#772e4b; --gilt:#c28c61;
+.dream-garden-menu.art-home { --ruby:#772e4b;
   --menu-width:min(65%,1550px); --menu-row-gap:clamp(13px,2.2vh,33px);
   --card-inset:clamp(16px,2vw,46px); --badge-size:clamp(48px,4vw,92px);
   --character-width:clamp(242px,min(26.8vw,51svh),704px);

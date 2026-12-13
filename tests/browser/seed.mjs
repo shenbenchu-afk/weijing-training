@@ -50,6 +50,9 @@ export async function seed(origin,password,n=25,readerTest=false) {
       summary:'推完线再靠近河道，提前考虑视野范围与撤退路线。',matchIds:[ids.at(section==='reviews'&&review?-2:-1)]})
     if(section==='reviews'&&!review)review=row.id
   }
+  for(const [role,title] of [['top','上路长线的退路'],['jungle','野区入口的视野']]){
+    await request('articles',{account,section:'matchups',champion:'Sylas',opponent:'Orianna',role,title,body:title})
+  }
   let rich
   if(readerTest){
     for(let i=0;i<13;i++)await request('articles',{account,section:'reviews',title:'目录分页检查 '+i,body:'记录正文',matchIds:[ids.at(-1)]})

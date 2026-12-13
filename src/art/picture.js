@@ -2,7 +2,7 @@ import { phone } from '../mobile/viewport.js';
 import { artwork } from './asset-map.js';
 import { candidates, srcSet, backdropSizes, portraitMedia } from './delivery.js';
 
-export function deviceKey(key) {
+function deviceKey(key) {
   const mobile = key?.startsWith('star-') && 'phone-' + key.slice(5);
   return phone.matches && artwork[mobile] ? mobile : key;
 }
@@ -45,6 +45,9 @@ export function painting(key, {className, sizes, alt='', priority='high', ready=
   img.srcset = srcSet(rows);
   img.src = rows[0].url;
   if (ready) {
+    // The first-screen decoder may finish before this detached picture has
+    // settled on a responsive source. Both paths reveal the same element.
+    img.dataset.readyClass = ready;
     const show = () => img.classList.add(ready);
     img.decode().then(show, () => {
       // Switching orientation or DPR can interrupt the original decode.

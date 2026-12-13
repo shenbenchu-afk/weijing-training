@@ -22,7 +22,6 @@
   --accent:var(--pj-hot);
   --accent-ink:#190906;
   --border-radius:4px;
-  --pj-edge:max(4.8vw,(100vw - 1460px)/2);
 }
 [data-theme=project] body:not([data-route=home],[data-route=archive]) {
   --signal:var(--pj-hot);isolation:isolate;

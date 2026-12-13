@@ -16,7 +16,7 @@ const initial=()=>({range:'10',hero:'all',position:'all',metric:'kda',selected:n
 const format=(v,m)=>shown(v,m.decimals,m.unit);
 function cover(ctx,account) {
   const {profile}=ctx,{total=0,known=0,wins=0,current:rank}=account;
-  const section=el('section','dt-cover pf-overview');
+  const section=el('section','dt-cover');
   section.setAttribute('aria-labelledby','dt-cover-title');
   const title=el('h2','','排位概况');title.id='dt-cover-title';
   const identity=group('dt-cover-caption',title,el('span','',(profile.regionLabel||profile.region)+' · '+profile.gameName));
@@ -220,9 +220,6 @@ export async function training(ctx,official,decorate){
     request?.abort();
     request=new AbortController();
     const signal=ctx.signal?AbortSignal.any([request.signal,ctx.signal]):request.signal;
-    const previous=document.activeElement?.getAttribute('aria-label');
-    filters.replaceChildren(filterFields(state,official,refreshAnalysis));
-    [...filters.querySelectorAll('select')].find(n=>n.getAttribute('aria-label')===previous)?.focus({preventScroll:true});
     count.textContent='统计中…';
     folio.setAttribute('aria-busy','true');
     try{
@@ -246,5 +243,6 @@ export async function training(ctx,official,decorate){
     count.textContent=report.matches.length+' 场对局';message.hidden=!!report.matches.length;
     renderSelection();selectMetric(state.metric);
   }
+  filters.append(filterFields(state,official,refreshAnalysis));
   await refreshAnalysis(initialReport);return root;
 }

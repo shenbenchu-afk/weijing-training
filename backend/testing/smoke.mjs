@@ -87,6 +87,7 @@ try{
   const article={account,section:'reviews',title:'工作记录',body:'![图]('+media.url+')',matchIds:[matchIds[0]]}
   const {id}=await a.request('/api/articles',article)
   await a.request('/api/articles/'+id,{...article,revision:1,title:'第二次记录'},'PUT')
+  const matchup=await a.request('/api/articles',{account,section:'matchups',champion:'Sylas',opponent:'Ahri',role:'jungle',title:'河道视野',body:'先检查入口。'})
   await a.request('/api/analyses',{account,kind:'stats'})
   const reader=await a.request('/api/admin/mcp/keys',{name:'mcp',scope:'read'})
   const reply=await a.request('/mcp',{jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'get_training_cycle',arguments:{account}}},
@@ -139,6 +140,7 @@ try{
   const restored=await b.request('/api/articles/'+id)
   assert.equal(restored.matches[0].id,matchIds[0])
   assert.equal(restored.title,'第二次记录')
+  assert.equal((await b.request('/api/articles/'+matchup.id)).role,'jungle')
   const cycle=await b.request('/api/training-cycle?account='+account)
   assert.deepEqual(cycle.matchIds,matchIds)
   assert.equal(cycle.round,12)

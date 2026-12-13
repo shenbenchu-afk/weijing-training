@@ -1,5 +1,3 @@
-@import url('./performance/pickers.css');
-
 .global-settings {
   --settings-width: min(1120px, calc(100% - clamp(64px, 12vw, 168px)));
   --selected-bg: color-mix(in srgb, var(--accent) 12%, var(--surface));
@@ -121,15 +119,14 @@
   box-shadow:inset 0 0 0 1px #22262b1c;
 }
 .skin-swatch::before,.skin-swatch::after {content:"";position:absolute;pointer-events:none}
-/* The two horizon samples share the unequal curves of the minimal skin.
-   All five previews use only CSS shapes and remain available offline. */
-.swatch-minimal-light {--far:#d6e6e9;--near:#afcdd3;--glint:#c5dce2;background:#f6f5ef}
-.swatch-minimal-dark {--far:#2a3047;--near:#3e4867;--glint:#606b92;background:#141820}
+/* The swatches echo the active horizon without downloading another theme. */
+.swatch-minimal-light {--far:#b9cce3;--near:#386292;--glint:#203357;background:#f1f7ff}
+.swatch-minimal-dark {--far:#222d44;--near:#102540;--glint:#ffe1ae;background:#080e1b}
 .skin-swatch:is(.swatch-minimal-light,.swatch-minimal-dark)::before {
-  inset:52% 27% -47% -18%;background:var(--far);border-radius:0 100% 0 0;transform:rotate(6deg);
+  inset:53% 54% -43% -16%;background:var(--far);border-radius:0 100% 0 0;transform:rotate(7deg);
 }
 .skin-swatch:is(.swatch-minimal-light,.swatch-minimal-dark)::after {
-  inset:51% -17% -43% 49%;background:var(--near);border-radius:100% 0 0 0;box-shadow:-1px -2px var(--glint);transform:rotate(-8deg);
+  inset:53% -16% -43% 54%;background:var(--near);border-radius:100% 0 0 0;box-shadow:-1px -2px 4px var(--glint);transform:rotate(-7deg);
 }
 .swatch-arena {
   background:linear-gradient(119deg,#122130 0 26%,#253f50 26% 50%,#324e5d 50% 63%,#1a2e3e 63%);
@@ -288,18 +285,6 @@
 .profile-pick b { font-weight: 600; }
 .profile-pick small { margin-top: 0; }
 .profile-pick:hover small, .profile-pick[aria-pressed=true] small { color: var(--accent); }
-.profile-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
-.pref-field { display: grid; gap: 8px; font-size: 14px; }
-.pref-field input, .pref-field select {
-  width: 100%;
-  min-width: 0;
-  height: 40px;
-  padding: 6px 12px;
-  border: 1px solid var(--control-line);
-  border-radius: var(--control-radius);
-  background: var(--field-paper);
-  color: var(--ink);
-}
 .pref-actions { grid-column: 1 / -1; display: flex; gap: 8px; padding-top: 8px; }
 .pref-actions button { min-height: 40px; padding-inline: 16px; border-radius: var(--control-radius); }
 .pref-row {
@@ -320,10 +305,6 @@
 .sync-instructions p { max-width: 48em; }
 .sync-instructions[open] {padding-bottom:4px}
 .sync-instructions[open] summary {margin-bottom:5px}
-.sync-download:disabled {
-  margin-top: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--control-radius);
-  background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; cursor: not-allowed;
-}
 
 [data-theme=arena] .global-settings {
   --settings-width: min(1200px, calc(100% - clamp(64px, 10vw, 160px)));
@@ -364,7 +345,6 @@
 [data-theme=arena] .skin-choice[aria-pressed=true] {padding-left:9px}
 [data-theme=arena] .skin-swatch { border-radius: 1px; }
 [data-theme=arena] .motion-row input, [data-theme=arena] .motion-row input::after { border-radius: 2px; }
-[data-theme=arena] .pref-field :is(input,select) {border:0;border-bottom:1px solid var(--control-line)}
 [data-theme=arena] .pref-actions .solid-action {border:0;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 [data-theme=arena] .pref-actions .solid-action:focus-visible {outline-color:var(--accent-ink);outline-offset:-5px}
 [data-theme=arena] .pref-value .pending::before {border-radius:0;transform:skewX(-15deg)}
@@ -405,7 +385,7 @@
 [data-theme=dream] .music-controls .pref-icon { border-radius: 50%; }
 [data-theme=dream] .skin-swatch {border-radius:2px 7px 2px 2px}
 [data-theme=dream] .profile-pick[aria-pressed=true] {border-left:3px solid var(--accent);padding-left:14px}
-[data-theme=dream] .pref-field span,[data-theme=dream] .pref-label {color:#6b3d50}
+[data-theme=dream] .pref-label {color:#6b3d50}
 [data-theme=dream] .pref-value .pending::before {width:5px;height:5px;border-radius:0;transform:rotate(45deg)}
 
 [data-theme=star] .global-settings {
@@ -446,7 +426,6 @@
 [data-theme=star] :is(.skin-choice,.profile-pick)[aria-pressed=true] {
   border-color:#897962;box-shadow:inset 0 -2px var(--accent);
 }
-[data-theme=star] .pref-field :is(input,select) {border:0;border-bottom:1px solid var(--control-line);border-radius:0}
 [data-theme=star] .music-controls input[type=range]::-webkit-slider-thumb {border-radius:1px;transform:rotate(45deg);width:11px;height:11px;margin-top:-3.5px}
 [data-theme=star] .music-controls input[type=range]::-moz-range-thumb {border-radius:1px;transform:rotate(45deg);width:8px;height:8px}
 [data-theme=star] .pref-value .pending::before {border-radius:0;transform:rotate(45deg)}
@@ -463,11 +442,6 @@
 [data-theme^=minimal] .skin-swatch {border-radius:1px}
 [data-theme^=minimal] .music-controls .pref-icon {border:0;background:var(--selected-bg)}
 [data-theme^=minimal] .pref-row {padding-block:18px}
-[data-theme^=minimal] .pref-field :is(input,select) {border:0;border-bottom:1px solid var(--control-line);border-radius:0}
-[data-theme=minimal-light] .global-settings {
-  --bg:#f7f7f2;--surface:#fcfcf7;--field-paper:#fdfdf9;--ink:#24302a;--muted:#53635a;
-  --accent:#315b4c;--line:#cfd8d0;--control-line:#89998e;--choice-line:#c8d3c9;--selected-bg:#e6eee7;
-}
 [data-theme=minimal-light] .pref-sheet {
   padding-block: 4px 20px;
   padding-right: 0;
@@ -480,10 +454,6 @@
 [data-theme=minimal-light] .pref-tab[aria-current] { border-left-color: var(--accent); }
 [data-theme=minimal-light] .profile-pick {border:0;border-top:1px solid var(--control-line);border-radius:0}
 [data-theme=minimal-light] .profile-pick[aria-pressed=true] {border-top-color:var(--accent)}
-[data-theme=minimal-dark] .global-settings {
-  --bg:#151a1c;--surface:#1d2528;--field-paper:#172022;--ink:#eaf1ed;--muted:#b2c2bb;
-  --accent:#bfddd4;--line:#36413e;--control-line:#73847c;--choice-line:#465751;--selected-bg:#2b3e39;
-}
 [data-theme=minimal-dark] .pref-sheet {border:0;border-top:1px solid var(--control-line);border-radius:0;background:var(--surface)}
 [data-theme=minimal-dark] .pref-tab {border-radius:0}
 [data-theme=minimal-dark] .pref-tab[aria-current] {box-shadow:inset 2px 0 var(--accent)}

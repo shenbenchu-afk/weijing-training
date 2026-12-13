@@ -1,17 +1,14 @@
-const guidePriority = note => note.title?.includes('完整攻略') ? 0 : note.title?.includes('八维参考') ? 1 : 2;
 import { CATALOG_VERSION, catalogIcon, loadCatalog } from './catalog.js';
 import {HERO_IDS, HERO_NAMES, ROLE_NAMES} from '../shared/definitions.mjs';
 import { readBody } from './reader.js';
 import { bindAssetPreviews, describeAsset, showAssetDetails } from './previews.js';
 import { keystoneName, resolveBuilds } from './builds.js';
+import { laneSelection, opponentIndex } from './matchups.js';
 import { champions } from '../performance/service.js';
+import { btn, el } from '../ui.js';
+import { phone } from '../mobile/viewport.js';
 
-function el(tag,className,text) {
-  const result=document.createElement(tag);
-  if(className) result.className=className;
-  if(text!==undefined) result.textContent=text;
-  return result;
-}
+const guidePriority = note => note.title?.includes('完整攻略') ? 0 : note.title?.includes('八维参考') ? 1 : 2;
 function append(node,...children) {
   node.append(...children.filter(child=>child!=null));
   return node;
@@ -218,43 +215,45 @@ async function heroNotes(ctx,study,parts) {
     metadata(note.date,note.version && '版本 '+note.version,note.source),
     await readBody(note.body || note.summary || '',note.format,note.title,ctx.readingSurface,ctx.signal),relatedMatches(note.matches));
 }
-async function laneContent(ctx,study,opponent,articleId) {
-  if(!study.opponents?.length) return empty('暂无对位记录');
-  const wrapper=el('div','lib-lane-layout');
-  const list=el('div','lib-lane-list');
-  const sidebar=el('nav','lib-panel lib-lane-index');
-  sidebar.setAttribute('aria-label','选择对位英雄');
-  for(const row of study.opponents)row.name=champions[row.key]||row.key;
-  opponent ||= study.opponents[0].key;
-  const current=opponent&&study.opponents.find(x=>x.key===opponent);
-  if(opponent&&!current) return missing(heroPath(study.id,'lane'),'返回对线博弈');
-  for (const o of study.opponents) {
-      const a=link(heroPath(study.id,'lane/'+o.key),'','lib-opponent');
-      if(o.key===opponent)a.setAttribute('aria-current','page');
-      list.append(append(a,image('champion',o.key,''),el('span','',o.name),arrow()));
-  }
-  sidebar.append(heading('对位英雄',study.opponents.length+' 名'),list);
-  const id=articleId||current.articles[0]?.id;
-  if(!current.articles.some(a=>a.id===id))return missing(heroPath(study.id,'lane'),'查看已有对位');
+async function laneContent(ctx,study,parts,head) {
+  const current=laneSelection(study,parts,head);
+  if(!current)return missing(heroPath(study.id,'lane'),'返回对线博弈');
+  const {role,key,articles,id,base,name}=current;
+  if(!key)return append(el('section','lib-panel lib-lane-empty'),empty(ROLE_NAMES[role]+'暂无对位记录'));
   const record=await ctx.library.findArticle(ctx.account,id);
-  if(!record || record.section!=='matchups' || record.champion!==study.id || record.opponent!==opponent)
+  if(!record || record.section!=='matchups' || record.champion!==study.id || record.opponent!==key || record.role!==role)
     return missing(heroPath(study.id,'lane'),'查看已有对位');
   const note=el('article','lib-panel lib-lane-note lib-reading');
-  const head=heading(study.name+' 对 '+current.name,current.articles.length+' 篇');
-  if(current.articles.length>1){
+  const matchup=record.title.includes(name)?study.name:study.name+' 对 '+name;
+  const index=opponentIndex(current);
+  const duel=el('div','lib-duel',image('champion',key,''),el('span','',ROLE_NAMES[role]+' · '+matchup));
+  if(phone.matches){
+    // The current opponent's link is still useful after scrolling back up.
+    index.addEventListener('click',event=>{
+      if(event.target.closest('a')?.hash===location.hash)note.scrollIntoView({block:'start'});
+    });
+    const back=btn('lib-change-opponent','换对手',()=>{
+      head.querySelector('.lib-lane-roles').scrollIntoView({block:'nearest'});
+      index.querySelector('[aria-current]')?.focus({preventScroll:true});
+    },'chevron');
+    duel.append(back);
+  }
+  note.append(duel);
+  if(articles.length>1){
     const menu=el('nav','lib-choices lib-build-configs');
     menu.setAttribute('aria-label','切换对位笔记');
-    for(const row of current.articles)menu.append(activeLink(heroPath(study.id,'lane/'+current.key+'/'+row.id),row.title,row.id===id));
-    head.append(menu);
+    for(const row of articles)menu.append(activeLink(base+key+'/'+row.id,row.title,row.id===id));
+    note.append(menu);
   }
-  note.append(head,el('h3','lib-read-title',record.title),metadata(record.date,record.version&&'版本 '+record.version,record.source),
+  note.append(el('h2','lib-read-title',record.title),metadata(record.date,record.version&&'版本 '+record.version,record.source),
     await readBody(record.body,record.format,record.title,ctx.readingSurface,ctx.signal));
   for(const plan of study.builds){
+    if(plan.role!==role)continue;
     // Only link a saved plan that explicitly names the selected opponent.
     const tags=plan.vs?.split(/[、,，;；\s/]+/u)||[];
-    if(tags.includes(current.key)||tags.includes(current.name))note.append(link(buildPath(study.id,plan),'关联出装 · '+plan.name+' ↗','lib-text-link'));
+    if(tags.includes(key)||tags.includes(name))note.append(link(buildPath(study.id,plan),'关联出装 · '+plan.name+' ↗','lib-text-link'));
   }
-  return append(wrapper,sidebar,append(note,relatedMatches(record.matches)));
+  return el('div','lib-lane-layout',index,append(note,relatedMatches(record.matches)));
 }
 
 function buildPath(id,build) {
@@ -392,10 +391,11 @@ async function hero(ctx) {
   const study=await ctx.library.getStudy(ctx.account,id,section);
   if(!study)return missing('/heroes','返回英雄池');
   if(!['article','lane','build'].includes(section))return missing(heroPath(id),'返回英雄详情');
-  const body=el('div','lib-hero-detail');body.append(heroHeader(study,section));
+  const head=heroHeader(study,section);
+  const body=append(el('div','lib-hero-detail'),head);
   let content;
   if(section==='article') content=await heroNotes(ctx,study,parts);
-  else if(section==='lane') content=parts.length>2?missing(heroPath(id,'lane'),'返回对线博弈'):await laneContent(ctx,study,parts[0],parts[1]);
+  else if(section==='lane') content=await laneContent(ctx,study,parts,head);
   else content=await buildContent(study,parts);
   return append(body,content);
 }

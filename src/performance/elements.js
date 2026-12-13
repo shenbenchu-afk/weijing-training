@@ -1,9 +1,6 @@
-export function el(tag,cls,text) {
-  const node=document.createElement(tag);
-  if (cls) node.className=cls;
-  if (text!==undefined && text!==null) node.textContent=text;
-  return node;
-}
+import {el} from '../ui.js';
+export {el};
+
 export function svg(tag,attrs={},text) {
   const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
   for (const [name,value] of Object.entries(attrs)) node.setAttribute(name,value);
@@ -11,7 +8,7 @@ export function svg(tag,attrs={},text) {
   return node;
 }
 export function group(cls,...nodes) {
-  const box=el('div',cls);box.append(...nodes);return box;
+  return el('div',cls,...nodes);
 }
 export function panel(cls,title,action) {
   const node=el('section','pf-panel '+cls);

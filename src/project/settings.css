@@ -178,19 +178,17 @@
 [data-theme=project] .motion-row input:checked {border-color:#7ed2c9;background:#24504e}
 [data-theme=project] .motion-row input:checked::after {transform:translateX(22px);background:#d6fff9}
 [data-theme=project] .profile-picker {gap:14px;margin-bottom:20px}
-[data-theme=project] .pref-field > span {color:#c4d5d4}
-[data-theme=project] .pref-field,
 [data-theme=project] .manage-field {min-width:0}
-[data-theme=project] :is(.pref-field,.manage-field,.manage-copy,.manage-dialog) :is(input:not([type=radio]),select) {
+[data-theme=project] :is(.manage-field,.manage-copy,.manage-dialog) :is(input:not([type=radio]),select) {
   --menu-radius:4px;
   background:var(--field-paper);border-color:#455b60;
   color:var(--ink);border-radius:var(--control-radius);
 }
-[data-theme=project] :is(.pref-field,.manage-field,.manage-copy,.manage-dialog) :is(input:not([type=radio]),select):focus {
+[data-theme=project] :is(.manage-field,.manage-copy,.manage-dialog) :is(input:not([type=radio]),select):focus {
   caret-color:var(--pj-ice);
   border-color:var(--pj-ice);outline:2px solid #9cefe72e;outline-offset:0;
 }
-[data-theme=project] :is(.pref-field,.manage-field):focus-within > span {color:var(--pj-ice)}
+[data-theme=project] .manage-field:focus-within > span {color:var(--pj-ice)}
 [data-theme=project] .pref-actions {gap:12px}
 [data-theme=project] :is(.global-settings,.manage-dialog) .solid-action {
   color:var(--accent-ink);font-weight:600;

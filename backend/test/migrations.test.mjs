@@ -86,6 +86,7 @@ test('Wrangler local D1 upgrades populated 0001 in place and repeated migrations
   assert.deepEqual(upgraded.ledger.map(row=>row.name),files)
   assert.deepEqual(upgraded.objects,['archive_version','media_deletions','oauth_grants','shared_game_insert'])
   assert.deepEqual(upgraded.ledger[0],before.ledger[0])
+  before.rows[tables.indexOf('articles')][0].role=null
   assert.deepEqual(upgraded.rows,before.rows)
   apply()
   assert.deepEqual(inspect(),upgraded)

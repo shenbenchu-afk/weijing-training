@@ -1,3 +1,4 @@
+import {ROLE_NAMES} from '../shared/definitions.mjs';
 // Each entry represents one source illustration, one functional view and one position.
 // Shared backgrounds, equipment icons and portraits used to identify a hero
 // are not decorative character illustrations.
@@ -51,7 +52,7 @@ for(const row of figureAssignments){
 }
 // Art is keyed by screen, never by the id, index or title of a record. The
 // same resolver is used for preloading, rendering and the artwork inventory.
-export function figurePath({theme,route,params=[]}) {
+function figurePath({theme,route,params=[]}) {
   if(route==='home')return '/';
   if(route==='review' || route==='match')return params.length===1 ? '/'+route+'/:id' : null;
   // Both lists are tabs on the same finals stage, including an empty list.
@@ -59,7 +60,10 @@ export function figurePath({theme,route,params=[]}) {
   if(route==='hero') {
     const [,tab='article',record]=params;
     if(tab==='build')return '/hero/:id/build';
-    if(tab==='lane')return theme==='dream' && record ? '/hero/:id/lane/:opponent' : '/hero/:id/lane';
+    if(tab==='lane'){
+      const opponent=Object.hasOwn(ROLE_NAMES,record)?params[3]:record;
+      return theme==='dream' && opponent ? '/hero/:id/lane/:opponent' : '/hero/:id/lane';
+    }
     if(tab==='article')return '/hero/:id';
   }
   return '/'+[route,...params].join('/');

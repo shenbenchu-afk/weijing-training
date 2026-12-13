@@ -10,7 +10,7 @@ let nextId=0;
 function snapshotChart(snapshots,state) {
   const points=snapshots.map(snapshot=>({snapshot,score:rankScore(snapshot),time:Date.parse(snapshot.time)}))
     .filter(point=>Number.isFinite(point.score) && Number.isFinite(point.time));
-  const chart=el('div','dt-r-chart pf-rank-curve');
+  const chart=el('div','dt-r-chart');
   if (!points.length) {
     chart.append(el('p','dt-r-empty','这个赛季尚无段位快照。'));
     return chart;
@@ -140,7 +140,7 @@ function seasonChart(report,state){
 
 export function accountRankPanel(report,state={}) {
   const ranked=report.ranked;
-  const root=el('section','dt-rank pf-rank-panel');
+  const root=el('section','dt-rank');
   const heading=el('header','dt-r-heading');
   const scope=[ranked.region,'全部英雄 · 全部位置'].filter(Boolean);
   heading.append(group('dt-r-titles',el('small','','账号排位分析'),el('h2','','段位积分走势')),el('small','',scope.join(' · ')));
@@ -179,7 +179,7 @@ export function accountRankPanel(report,state={}) {
     state.rankTab=target.key;
   }
   activate(Math.max(0,entries.findIndex(entry=>entry.key===state.rankTab)));
-  const verdict=rankComment(ranked,{accountScope:true});
+  const verdict=rankComment(ranked);
   verdict.querySelector('h3').after(el('small','dt-verdict-scope',report.season+' 赛季 · 最近 '+ranked.points.length+' 场'));
   root.append(heading,group('dt-r-body',group('dt-r-visual',tabs,panels),verdict));
   return root;

@@ -10,6 +10,30 @@ async function issue(env,req,scope){
   const {key,secret}=await ok(req('/api/admin/mcp/keys','POST',{scope,name:scope}))
   return {key,secret,req:await client(env,{Authorization:'Bearer '+secret})}
 }
+test('matchups separate the same opponent by position and preserve legacy notes',async()=>{
+  const env=await makeEnv(),req=await admin(env)
+  await ok(req('/api/matches','POST',game()))
+  const base={account,champion:'Sylas',section:'matchups',opponent:'Ahri',title:'先看兵线',body:'打野可能来抓。'}
+  const add=role=>req('/api/articles','POST',{...base,role})
+  const list='/api/articles?account='+account+'&section=matchups&champion=Sylas'
+  for(const role of ['mid','bot','top','support','jungle'])await ok(add(role))
+  assert.equal((await add('off')).status,400)
+  assert.equal((await req('/api/articles','POST',{...base,section:'heroes',role:'top',opponent:null})).status,400)
+  const rows=(await ok(req(list+'&view=lane'))).articles
+  assert.equal(new Set(rows.map(a=>a.role)).size,5)
+  assert.ok(rows.every(a=>!('body' in a)&&a.opponent==='Ahri'))
+  const [{id}]=(await ok(req(list+'&role=top&view=list'))).articles
+  const url='/api/articles/'+id
+  await ok(req(url,'PUT',{...base,revision:1}))
+  assert.equal((await ok(req(url))).role,'top')
+  await ok(req(url,'PUT',{...base,role:'bot',revision:2}))
+  assert.equal((await ok(req(list+'&role=bot'))).articles.length,2)
+  assert.equal((await ok(req(list+'&role=top'))).articles.length,0)
+  env._db.prepare('UPDATE articles SET title=?,role=NULL WHERE id=?').run('河道 · 打野博弈',id)
+  assert.equal((await ok(req(url))).role,'jungle')
+  assert.equal((await ok(req(list+'&role=jungle&view=lane'))).articles.length,2)
+  assert.equal(env._db.prepare('SELECT role FROM articles WHERE id=?').get(id).role,null)
+})
 test('bootstrap secret, same-origin, limited sessions, logout, invalid and scoped credentials',async()=>{
   const env=await makeEnv(),guest=await client(env)
   assert.equal((await guest('/api/session/setup','POST',login)).status,403)

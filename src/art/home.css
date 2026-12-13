@@ -32,38 +32,6 @@
 .dream-doll {position:absolute;aspect-ratio:1271/1238}
 .dream-doll img {position:absolute;inset:0;width:100%;height:100%}
 
-/* Thin navigation charts sit low enough to leave the original sunrise open. */
-.home-star {
-  --entry-focus:#eecb94; background:#10192b; color:#fff8eb; padding-block-start:clamp(40px,6.5vh,105px);
-  grid-template-rows:minmax(200px,1.12fr) minmax(220px,.88fr); padding-inline:max(var(--gutter),9vw);
-}
-.star-wallpaper { position:absolute; z-index:-3; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; }
-.home-star::before { content:""; z-index:-2; pointer-events:none; position:absolute; inset:0; background:linear-gradient(180deg,#0a122129,transparent 48%,#0a132b6b 68%,#0c1629c7),linear-gradient(90deg,#0d182a3d,transparent 70%); }
-.star-heading .home-words { color:#fff8e9; text-shadow:0 2px 8px #121527,0 0 30px #12172c; padding:25px 18px; }
-.star-heading .home-words::before { content:""; position:absolute; z-index:-1; inset:0 -25px; background:radial-gradient(ellipse,#11172788,transparent 74%); }
-.star-heading .home-kicker { font-family:Georgia,serif; font-size:12px; color:#f0d9b4; letter-spacing:.21em; }
-.star-heading .home-title { font-family:StarHan,"Noto Serif SC",SimSun,serif; letter-spacing:.12em; font-weight:600; }
-.star-heading .home-subtitle { font-family:StarHan,SimSun,serif; color:#fcf0e4; font-size:14px; letter-spacing:.15em; }
-.home-star .home-links { gap:0; border:1px solid #d2c7b583; background:linear-gradient(105deg,#131e32ee,#1f263ddb); box-shadow:0 14px 38px #04102255; }
-.home-star .home-entry { padding-inline:clamp(23px,3vw,80px); gap:clamp(19px,2vw,54px); }
-.home-star .home-entry:nth-child(odd) { border-right:1px solid #c9bca450; }
-.home-star .home-entry:nth-child(-n+2) { border-bottom:1px solid #c9bca450; }
-.home-star .home-entry::before,.home-star .home-entry::after { content:""; position:absolute; width:5px; height:5px; background:#bcacc0; transform:rotate(45deg); }
-.home-star .home-entry::before { top:5px; left:5px; }
-.home-star .home-entry::after { bottom:5px; right:5px; }
-.home-star .entry-art { color:#e6cdb0; width:clamp(53px,5vw,112px); height:80%; }
-.emblem-star { width:100%; height:100%; transition:filter .2s; }
-.home-star .entry-copy strong { font-family:StarHan,SimSun,serif; font-weight:600; letter-spacing:.08em; color:#f8ecdd; }
-.home-star .entry-copy > span { color:#ccd1de; }
-.home-star .entry-arrow { color:#ddc8ab; width:19px; }
-.home-star .home-entry:is(:hover,:focus-visible) { background:#98b5d520; }
-/* The sky, directory and site chrome share a palette on the home page only. */
-html[data-theme=minimal-dark] body[data-route=home] :is(#header,#footer) {
-  --shell:#070a11;--line:#1e2432;--ink:#e4eaf7;--muted:#99a4ba;--accent:#cbd9ff;
-}
-html[data-theme=minimal-light] body[data-route=home] :is(#header,#footer) {
-  --shell:#fbfcff;--line:#d3ddec;--ink:#172942;--muted:#546885;--accent:#3b577b;
-}
 .home-minimal {
   --min-ink:#eff1f9;--min-muted:#a6b0c5;--min-icon:#c2ceed;--min-hover:#111827;
   --min-line:#353d50;--min-focus:#cedcff;--min-tint:#a5bdff;
@@ -79,11 +47,20 @@ html[data-theme=minimal-light] body[data-route=home] :is(#header,#footer) {
 .home-minimal .minimal-horizon {border:1px solid transparent;color:var(--min-ink)}
 /* Keep the daylight shadow and the night sunrise on the same horizon.
    Both transforms pivot just above the summit, at 63% of the frame. */
-.home-minimal .horizon-lines {
+.horizon-lines {
   position:absolute;left:50%;top:0;transform:translateX(-50%);width:100vw;height:100%;
   overflow:hidden;container-type:size;
   mask-image:linear-gradient(transparent 6%,#000 39% 76%,#000b 87%,#0003 95%,transparent 100%);
 }
+/* The short mast uses a flatter crop of the same two hemispheres. */
+.section-mast .horizon-lines {
+  width:100%;mask-image:linear-gradient(transparent 20%,#000 44% 84%,transparent);
+}
+.section-mast .horizon-lines > div {
+  --tilt:atan2(-22cqh,18cqw);top:76%;width:62%;height:clamp(128%,26vw,235%);
+}
+.section-mast .horizon-far {left:18%}
+.section-mast .horizon-near {left:82%}
 /* Reveal the atmosphere, shadow and both surfaces together on a theme switch. */
 .horizon-lines:has(img:not(.paint-ready)) {opacity:0}
 html[data-motion=full] .horizon-lines {transition:opacity .3s ease}
@@ -105,38 +82,38 @@ html[data-motion=full] .horizon-lines {transition:opacity .3s ease}
 .horizon-far {
   left:21%;transform:translate(-50%,-63%) scaleX(-1) rotate(var(--tilt));
 }
-.skin-minimal-dark .horizon-far {
+.horizon-lines.minimal-dark .horizon-far {
   opacity:.39;
   filter:grayscale(.68) sepia(.62) hue-rotate(174deg) saturate(1.9);
 }
-.skin-minimal-light .horizon-far {opacity:.54}
+.horizon-lines.minimal-light .horizon-far {opacity:.54}
 /* The satellite strip retains its own colours. The atmosphere and the local
    eclipse follow the same ellipse as the ocean, independently of the photo. */
-.skin-minimal-light .horizon-lines {--limb:ellipse 176% 448% at 50% 511.9%}
-.skin-minimal-light .horizon-surface {
+.horizon-lines.minimal-light {--limb:ellipse 176% 448% at 50% 511.9%}
+.horizon-lines.minimal-light .horizon-surface {
   mask-image:radial-gradient(var(--limb),#000 99.92%,transparent 100.08%);
 }
-.skin-minimal-light .horizon-surface img {
+.horizon-lines.minimal-light .horizon-surface img {
   position:absolute;bottom:0;height:40%;transform:rotate(180deg);
 }
-.skin-minimal-light .horizon-lines > div::before,
-.skin-minimal-light .horizon-surface::after,
-.skin-minimal-light .horizon-near::after {
+.horizon-lines.minimal-light > div::before,
+.horizon-lines.minimal-light .horizon-surface::after,
+.horizon-lines.minimal-light .horizon-near::after {
   content:"";position:absolute;inset:0;
 }
-.skin-minimal-light .horizon-lines > div::before {
+.horizon-lines.minimal-light > div::before {
   background:radial-gradient(var(--limb),#33669a 99.93%,#648fd37f 100.28%,#8bb7f74f 101%,#a5c4fa21 102.4%,transparent 104%);
 }
-.skin-minimal-light .horizon-near {
+.horizon-lines.minimal-light .horizon-near {
   /* A broader shadow falls on the clouds below the narrow atmospheric rim. */
   --eclipse-shadow:radial-gradient(ellipse 19% 21.5% at 50% 66.2%,#030819c9,#040d20a0 18%,
     #08133166 44%,#16173922 73%,transparent);
 }
-.skin-minimal-light .horizon-surface::after {
+.horizon-lines.minimal-light .horizon-surface::after {
   background:var(--eclipse-shadow,none),
     radial-gradient(var(--limb),transparent 97.2%,#86c8ff0f 98.7%,#9edaff66 99.8%,#5095dc 100%);
 }
-.skin-minimal-light .horizon-near::after {
+.horizon-lines.minimal-light .horizon-near::after {
   background:radial-gradient(var(--limb),transparent 97.7%,#27336180 99%,#10172cc4 99.7%,#081228 99.92%,
     #010516 100%,#141931dd 100.08%,#28254769 100.45%,#674e901e 101.7%,transparent 103.5%);
   mask-image:radial-gradient(ellipse 21% 15% at 50% 64%,black 4%,#000b 38%,#0004 71%,transparent);
@@ -199,7 +176,6 @@ html[data-motion=reduced] .home-minimal .home-entry::after {transition:none}
 .scene-star .paint { object-position:center 46%; }
 .scene-star .sky-motion { z-index:1; }
 .scene-star::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#0c152778,#0c142a88 56%,#18223d22); }
-.scene-minimal-dark,.scene-minimal-light { background:transparent; }
 html[data-motion="reduced"] .art-home *,html[data-motion="off"] .art-home *,
 html[data-hidden="true"] .art-home *,html[data-page-hidden="true"] .art-home *,
 html[data-hidden="true"] .section-scene *,html[data-motion="reduced"] .section-scene * { animation-play-state:paused!important; }
@@ -208,7 +184,7 @@ html[data-hidden="true"] .section-scene *,html[data-motion="reduced"] .section-s
 }
 @media (max-width:1100px) {
   .art-home { --gutter:25px; }
-  .home-star,.home-minimal { padding-inline:5vw; }
+  .home-minimal { padding-inline:5vw; }
 }
 @media (max-height:740px) {
   .art-home { min-height:510px; padding-block:13px; row-gap:14px; }

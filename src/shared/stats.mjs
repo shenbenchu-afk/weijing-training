@@ -12,7 +12,7 @@ export const metrics = [
 function ratio(a,b,multiplier=1) {
   return Number.isFinite(a) && Number.isFinite(b) && b>0 ? a/b*multiplier : null;
 }
-export function singleMetrics(m) {
+function singleMetrics(m) {
   const ka=Number.isFinite(m.kills)&&Number.isFinite(m.assists) ? m.kills+m.assists : null;
   const minutes=Number.isFinite(m.duration) ? m.duration/60 : null;
   return {
@@ -58,7 +58,7 @@ export function summarizeComparison(matches) {
 
 // A snapshot is an account observation. A settlement is attached to exactly
 // one formal game. Never derive the latter from two unrelated observations.
-export const ranks=['黑铁','青铜','白银','黄金','铂金','翡翠','钻石','超凡大师','傲世宗师','最强王者'];
+const ranks=['黑铁','青铜','白银','黄金','铂金','翡翠','钻石','超凡大师','傲世宗师','最强王者'];
 const divisions=['IV','III','II','I'];
 export function rankScore(s) {
   const tier=ranks.indexOf(s?.rank);

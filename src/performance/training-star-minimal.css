@@ -4,18 +4,18 @@
   --star-blur:9px;--star-lit:.74;--star-shade:.43;
 }
 .dt-work[data-skin=star] {
-  --dt-ink:#f4eef7;--dt-muted:#c3bacd;--dt-rose:#f3d1a6;--dt-strong:#fff4de;
-  --dt-page:#242432;--dt-soft:#323041;--dt-rule:#524c60;--dt-input:#20202e;
-  --dt-edge:#71697d;--dt-hover:#363244;--dt-active:#41394a;
-  --dt-series-self:#f3d1a6;--dt-series-rank-platinum:#8dd5d1;--dt-series-rank-emerald:#b0cc89;
+  --dt-ink:#f4eef7;--dt-muted:#c3bacd;--dt-rose:var(--sky-accent,#f2cea7);--dt-strong:#fff4de;
+  --dt-page:color-mix(in srgb,var(--sky-paper,#252332) 77%,#352b3e);
+  --dt-rule:color-mix(in srgb,var(--sky-accent,#edcdae) 23%,#373445);
+  --dt-soft:#323041;--dt-input:#20202e;--dt-edge:#71697d;--dt-hover:#363244;--dt-active:#41394a;
+  --dt-series-self:var(--dt-rose);--dt-series-rank-platinum:#8dd5d1;--dt-series-rank-emerald:#b0cc89;
   --dt-series-rank-diamond:#a6baff;--dt-series-rank-master:#d9a5ec;
   --dt-series-rank-grandmaster:#efaa98;--dt-series-rank-challenger:#eabb72;--dt-series-history:#8ec4f1;
   --pf-good:#8bcec0;--pf-bad:#e39f98;--ts-cover-rule:#766978;--ts-cover-soft:#ded1d9;
   color-scheme:dark;
 }
 .dt-work[data-skin=star] .dt-cover {
-  overflow:hidden;display:grid;border:1px solid var(--ts-cover-rule);border-top-color:#c2aa96;border-radius:2px 16px 2px 16px;
-  background:linear-gradient(103deg,#24222fe8,#302b3bee 48%,#464052df 82%,#514759da);box-shadow:0 6px 19px #0c091b30;
+  overflow:hidden;border:0;border-top:1px solid #ac958c;border-radius:2px 17px 2px 17px;box-shadow:none;
 }
 .dt-work[data-skin=star] .dt-emblem {
   position:relative;align-self:stretch;justify-self:center;width:clamp(34px,3.6vw,56px);
@@ -30,44 +30,36 @@
   clip-path:polygon(50% 8%,57% 40%,83% 50%,57% 57%,50% 89%,43% 57%,16% 50%,43% 42%);background:#f1d3a9;
 }
 .dt-work[data-skin=star] :is(.dt-folio,.dt-account) {
-  border-color:#756b775c;border-top-color:#b89f8fa1;border-radius:2px 13px 2px 13px;
-  background:linear-gradient(110deg,#2d2939f3,#242332f6 47%,#262634ef);
-  box-shadow:0 5px 20px #0d0b181c;
+  border:0;border-top:1px solid #978183;border-radius:2px 13px 2px 13px;box-shadow:none;
 }
 .dt-work[data-skin=star] :is(.dt-folio,.dt-account)::before {
   inset:0 14% auto 1.4%;height:1px;background:linear-gradient(90deg,#e3c5a18f,#ab9bb547 65%,transparent);
 }
-.dt-work[data-skin=star] .dt-toolbar {background:linear-gradient(90deg,#3a3244d6,#34313f88);border-bottom-color:#77708280}
+.dt-work[data-skin=star] .dt-toolbar {background:color-mix(in srgb,var(--dt-page) 89%,#a88b9e);border-bottom-color:#77708280}
 .dt-work[data-skin=star] .dt-toolbar .pf-filters {border:0;background:none}
 .dt-work[data-skin=star] .dt-track {background:linear-gradient(90deg,#1516232e,transparent 35px)}
 .dt-work[data-skin=star] :is(.dt-cover-caption h2,.dt-section-title h2,.dt-r-heading h2) {font-family:StarHan,SimSun,serif}
 .dt-work[data-skin=star] :is(.dt-account-stats dd strong,.dt-metric-value) {font-family:Georgia,StarHan,SimSun,serif}
 .dt-work[data-skin=star] select option {background:var(--dt-input);color:var(--dt-ink)}
 
-/* The horizon remains the only luminous form in the two minimal skins. Its
-   light and dark SVGs have the original unequal strokes and inner glint. */
-html[data-theme=minimal-light] .workspace-training {--ts-horizon:url('/public/assets/minimal/minimal-horizon-light.svg')}
-html[data-theme=minimal-dark] .workspace-training {--ts-horizon:url('/public/assets/minimal/minimal-horizon-dark.svg')}
-html[data-theme^=minimal] .workspace-training .section-mast {background:var(--ts-horizon) center/100% 100% no-repeat,var(--bg)}
+.dt-work[data-skin^=minimal] {
+  --dt-strong:var(--dt-ink);--dt-page:var(--bg);--dt-input:var(--surface);
+  --dt-soft:var(--sky);--dt-hover:color-mix(in srgb,var(--accent) 6%,var(--bg));
+  --dt-active:color-mix(in srgb,var(--accent) 12%,var(--bg));--ts-cover-soft:var(--dt-muted);
+}
 .dt-work[data-skin=minimal-light] {
-  --dt-ink:#202624;--dt-muted:#626d68;--dt-rose:var(--accent);--dt-strong:var(--dt-ink);
-  --dt-page:var(--bg);--dt-soft:#eef0eb;--dt-rule:var(--line);--dt-input:var(--surface);
-  --dt-edge:#9faeb0;--dt-hover:#f0f5f4;--dt-active:#e3eeec;
-  --dt-series-self:#17545b;--dt-series-rank-platinum:#436a88;--dt-series-rank-emerald:#486a34;
+  --dt-edge:#99aec8;--dt-series-self:#285990;
+  --dt-series-rank-platinum:#536b85;--dt-series-rank-emerald:#486a34;
   --dt-series-rank-diamond:#625b98;--dt-series-rank-master:#904877;
   --dt-series-rank-grandmaster:#984c3f;--dt-series-rank-challenger:#806018;--dt-series-history:#307770;
-  --pf-good:#356655;--pf-bad:#994b4b;--ts-cover-rule:#bec8ca;--ts-cover-soft:#526166;
-  color-scheme:light;
+  --pf-good:#356655;--pf-bad:#994b4b;
 }
 .dt-work[data-skin=minimal-dark] {
-  --dt-ink:#f1f3f2;--dt-muted:#a9b0af;--dt-rose:var(--accent);--dt-strong:var(--dt-ink);
-  --dt-page:var(--bg);--dt-soft:#212729;--dt-rule:var(--line);--dt-input:var(--surface);
-  --dt-edge:#667376;--dt-hover:#2c3537;--dt-active:#303d3e;
-  --dt-series-self:#b8e6df;--dt-series-rank-platinum:#93b9d3;--dt-series-rank-emerald:#adca96;
+  --dt-edge:#657d9d;--dt-series-self:#b7d7ff;
+  --dt-series-rank-platinum:#93b9d3;--dt-series-rank-emerald:#adca96;
   --dt-series-rank-diamond:#b1b2e7;--dt-series-rank-master:#deacd1;
   --dt-series-rank-grandmaster:#e8aba1;--dt-series-rank-challenger:#e4c78e;--dt-series-history:#77c9cd;
-  --pf-good:#99cbb5;--pf-bad:#e0aba1;--ts-cover-rule:#495456;--ts-cover-soft:#b8c5c5;
-  color-scheme:dark;
+  --pf-good:#99cbb5;--pf-bad:#e0aba1;
 }
 /* Minimal is set directly on the shell's canvas. Keep the same account and
    analysis measures; only the rank summary needs a horizontal division. */
@@ -101,10 +93,9 @@ html[data-theme^=minimal] .workspace-training .section-mast {background:var(--ts
 /* Keep the dataset legible through both the daylight paper and night glass. */
 .dt-work:is([data-skin=star],[data-skin^=minimal]) :is(.dt-cover-meta,.dt-cover-caption>span,.dt-account-stats dt,.dt-account-stats dd span,.dt-account-stats small) {color:var(--ts-cover-soft)}
 .dt-work:is([data-skin=star],[data-skin^=minimal]) :is(.dt-cover-caption h2,.dt-account-stats dd strong) {color:var(--dt-strong)}
-.dt-work:is([data-skin=star],[data-skin^=minimal]) .dt-account-stats>.dt-stat {border-color:var(--ts-cover-rule)}
+.dt-work[data-skin=star] .dt-account-stats>.dt-stat {border-color:var(--ts-cover-rule)}
 .dt-work:is([data-skin=star],[data-skin^=minimal]) .dt-table-scroll {scrollbar-color:var(--dt-edge) var(--dt-soft)}
 .dt-work:is([data-skin=star],[data-skin^=minimal]) .dt-cover-art:empty {display:none}
-.dt-work[data-skin^=minimal] .dt-account-stats>.dt-stat {border-color:var(--dt-rule)}
 /* These spreads have no character silhouettes crossing their outer edges.
    Keep the approved sheet width and central seam; centre each instrument
    within its leaf, with the same inset on each side. */
@@ -117,20 +108,7 @@ html[data-theme^=minimal] .workspace-training .section-mast {background:var(--ts
 }
 .dt-work:is([data-skin=star],[data-skin^=minimal]) .dt-rank .pf-lp-bar:is(:hover,[aria-pressed=true]) {background:var(--dt-active)}
 
-/* The star map takes its warm high point and its dark paper from the
-   chapter sky. The circle around the eight axes uses an astronomical rule. */
-.dt-work[data-skin=star] {
-  --dt-rose:var(--sky-accent,#f2cea7);--dt-series-self:var(--dt-rose);
-  --dt-page:color-mix(in srgb,var(--sky-paper,#252332) 77%,#352b3e);
-  --dt-rule:color-mix(in srgb,var(--sky-accent,#edcdae) 23%,#373445);
-}
-.dt-work[data-skin=star] .dt-cover {border:0;border-top:1px solid #ac958c;border-radius:2px 17px 2px 17px;box-shadow:none}
 .dt-work[data-skin=star] .dt-account-stats>.dt-stat:first-child dd strong {color:#f2d7b3}
-.dt-work[data-skin=star] :is(.dt-folio,.dt-account) {
-  border:0;border-top:1px solid #978183;box-shadow:none;
-  background:linear-gradient(108deg,color-mix(in srgb,var(--dt-page) 96%,transparent),color-mix(in srgb,var(--dt-page) 91%,transparent));
-}
-.dt-work[data-skin=star] .dt-toolbar {background:color-mix(in srgb,var(--dt-page) 89%,#a88b9e)}
 .workspace-training .dt-work[data-skin=star] .pf-choice :is(select,input) {border:0;border-bottom:1px solid #897c8b;border-radius:0;background:#292736}
 .dt-work[data-skin=star] .dt-grid-wash {fill:color-mix(in srgb,var(--dt-page) 77%,#796d89)}
 .dt-work[data-skin=star] .dt-rings {stroke:#787084;stroke-width:.8;stroke-dasharray:2 3}
@@ -159,7 +137,6 @@ html[data-theme^=minimal] .workspace-training .section-mast {background:var(--ts
    wider stroke and a darker fill so close curves remain distinguishable. */
 .dt-work[data-skin^=minimal] .dt-account-stats>.dt-stat {border:0;padding-left:0}
 .dt-work[data-skin^=minimal] .dt-account-stats :is(dt,small) {line-height:1.5}
-.dt-work[data-skin^=minimal] .dt-cover-caption h2,.dt-work[data-skin^=minimal] .dt-section-title h2 {letter-spacing:0}
 .dt-work[data-skin^=minimal] .dt-rings {stroke-width:.9}
 .dt-work[data-skin^=minimal] .dt-rim {stroke-width:1.15}
 .dt-work[data-skin^=minimal] .dt-dial-register {stroke:var(--dt-muted);stroke-width:1}
@@ -177,18 +154,18 @@ html[data-theme^=minimal] .workspace-training .section-mast {background:var(--ts
   background:transparent;border:0;border-bottom:1px solid var(--dt-edge);border-radius:0;
 }
 .dt-work[data-skin=minimal-light] .dt-grid-wash {fill:none}
-.dt-work[data-skin=minimal-light] .dt-rings {stroke:#bcc9c1}
-.dt-work[data-skin=minimal-light] .dt-spoke {stroke:#c4cec7}
-.dt-work[data-skin=minimal-light] .dt-line-ink {stroke:#365e53;stroke-width:1.65}
-.dt-work[data-skin=minimal-light] .dt-trace-self polygon {fill:#3f736510;stroke-width:2.35}
+.dt-work[data-skin=minimal-light] .dt-rings {stroke:#bbcde0}
+.dt-work[data-skin=minimal-light] .dt-spoke {stroke:#c3d1e3}
+.dt-work[data-skin=minimal-light] .dt-line-ink {stroke:var(--dt-series-self);stroke-width:1.65}
+.dt-work[data-skin=minimal-light] .dt-trace-self polygon {fill:#477ece12;stroke-width:2.35}
 .dt-work[data-skin=minimal-light] .dt-account-stats dd strong {font-weight:550}
-.dt-work[data-skin=minimal-light] .dt-metric-value {color:#263f35;font-size:clamp(32px,2.7vw,45px)}
-.dt-work[data-skin=minimal-dark] .dt-grid-wash {fill:#1c282b}
-.dt-work[data-skin=minimal-dark] .dt-rings {stroke:#516563}
-.dt-work[data-skin=minimal-dark] .dt-spoke {stroke:#4d615f;stroke-dasharray:1 4}
-.dt-work[data-skin=minimal-dark] .dt-trace-self polygon {fill:#badfd815;stroke-width:2.6}
-.dt-work[data-skin=minimal-dark] .dt-line-ink {stroke:#b4dcd4;stroke-width:1.85}
+.dt-work[data-skin=minimal-light] .dt-metric-value {color:#193962;font-size:clamp(32px,2.7vw,45px)}
+.dt-work[data-skin=minimal-dark] .dt-grid-wash {fill:#111f36}
+.dt-work[data-skin=minimal-dark] .dt-rings {stroke:#475e7f}
+.dt-work[data-skin=minimal-dark] .dt-spoke {stroke:#475b78;stroke-dasharray:1 4}
+.dt-work[data-skin=minimal-dark] .dt-trace-self polygon {fill:#b7d7ff15;stroke-width:2.6}
+.dt-work[data-skin=minimal-dark] .dt-line-ink {stroke:var(--dt-series-self);stroke-width:1.85}
 .dt-work[data-skin=minimal-dark] :is(.dt-metric-value,.dt-account-stats dd strong) {
   font-family:"Cascadia Mono",Consolas,var(--body);font-weight:500;
 }
-.dt-work[data-skin=minimal-dark] .dt-metric-value {font-size:clamp(30px,2.5vw,42px);color:#ceeae3}
+.dt-work[data-skin=minimal-dark] .dt-metric-value {font-size:clamp(30px,2.5vw,42px);color:#cee3ff}

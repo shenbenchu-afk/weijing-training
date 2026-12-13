@@ -13,7 +13,7 @@ const profile={account:'bench',region:'HN1',season:'S1'}
 const iso=ms=>new Date(ms).toISOString()
 db.prepare('INSERT INTO accounts VALUES (?,?,?,?,?,?)').run('bench','HN1','测试','S1','16.24.1',iso(epoch))
 const game=db.prepare('INSERT INTO matches VALUES(?,?,?,?,?,?,?,?,?,?,?,?)')
-const note=db.prepare('INSERT INTO articles VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+const note=db.prepare('INSERT INTO articles VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL)')
 db.exec('BEGIN')
 for(let i=0;i<count;i++){
   const start=epoch-i*3600000

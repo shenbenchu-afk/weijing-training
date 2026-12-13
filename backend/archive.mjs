@@ -9,7 +9,7 @@ const columns = {
   matches: 'id account region season game_id start_ms duration champion role data raw revision',
   snapshots: 'id account region season time data',
   cycles: 'id account round a b c revision closed_at',
-  articles: 'id account section champion opponent title body summary format version source created_at updated_at revision',
+  articles: 'id account section champion opponent title body summary format version source created_at updated_at revision role',
   article_matches: 'article_id match_id account position',
   builds: 'id account champion role system variant data revision',
   media: 'id mime size width height sha256 crc32 created_at',

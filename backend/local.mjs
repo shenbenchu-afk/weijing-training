@@ -34,7 +34,7 @@ async function migrate(db){
     await db.batch([...parts.map(q=>db.prepare(q)),db.prepare('INSERT INTO d1_migrations (name) VALUES (?)').bind(name)])
   }
 }
-export async function loadSource(bucket,dir,info){
+async function loadSource(bucket,dir,info){
   const prefix='releases/'+info.release+'/'
   const file=join(dir,'source.zip')
   const existing=await bucket.get(prefix+'source.json')

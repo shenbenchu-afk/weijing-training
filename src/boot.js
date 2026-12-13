@@ -1,5 +1,6 @@
 import {projectAvailable,supportedTheme} from './project/device.js';
 import {sceneURL} from './project/gallery.js';
+import {phone} from './mobile/viewport.js';
 import { backdropSizes, backgroundURL, candidates, chapterSizes, homeSizes, limitedConnection, portraitMedia, srcSet } from './art/delivery.js';
 
 // Test the actual 4:4:4 + alpha decoder locally. Both preloads and page images
@@ -19,7 +20,6 @@ function supportsAvif(){
 (() => {
   const root=document.documentElement;
   const version=document.querySelector('meta[name="wj-build"]').content;
-  const phone=matchMedia('(max-width: 899.98px), (pointer: coarse) and (max-width: 1024px) and (max-height: 540px)');
   const small=phone.matches;
   const media={limited:limitedConnection(navigator.connection),avif:false}
   const mediaReady=supportsAvif().then(ok=>{media.avif=ok})
@@ -95,7 +95,9 @@ function supportsAvif(){
     hint(rows[0].url,'image',{imageSrcset:srcSet(rows),imageSizes:sizes||backdropSizes(pack),fetchPriority:'high'})
   }
   function artHints(){
-    if(page==='home'){
+    if(theme.startsWith('minimal-')){
+      picture(theme,homeSizes.minimal)
+    }else if(page==='home'){
       if(theme==='arena'||theme==='dream'){
         const hero=theme==='arena'?'arena-home':'dream-home-restored'
         picture(theme==='arena'?'env-arena-stage-finals':'env-dream-garden')
@@ -103,8 +105,6 @@ function supportsAvif(){
       }else if(theme==='star'){
         const key=small?'phone-home':'star-home'
         picture(key,homeSizes[key])
-      }else if(theme.startsWith('minimal-')){
-        picture(theme,homeSizes.minimal)
       }
     }else if(theme==='arena'){
       if(chapter)picture('hall-'+page)
@@ -154,7 +154,7 @@ function supportsAvif(){
       if(theme==='arena')style('art/arena-opening')
     }
     if(!opening&&['training','matches','settings'].includes(page))style('management/management')
-    if(art||page==='home')mediaReady.then(artHints)
+    if(theme!=='project'&&page!=='settings')mediaReady.then(artHints)
     font('noto-sans-sc-ui')
     if(art)font(theme==='star'?'noto-serif-star':'zcool-'+theme)
     if(page==='settings')style('settings')
@@ -238,8 +238,7 @@ function supportsAvif(){
       if(!image.complete)await image.decode();
       if(!image.naturalWidth)throw Error('绘画未能解码');
     }
-    if(image.classList.contains('paint'))image.classList.add('paint-ready');
-    if(image.closest('.arena-opening'))image.classList.add('ao-ready');
+    if(image.dataset.readyClass)image.classList.add(image.dataset.readyClass);
   }
   function stylesReady(){
     const list=[...document.querySelectorAll('link[rel="stylesheet"][href]')].filter(el=>!el.media||matchMedia(el.media).matches);

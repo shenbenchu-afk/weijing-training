@@ -116,7 +116,10 @@
   width:91%;height:88%;top:74%;left:77%;
   transform:translate(-50%,-63%) rotate(-16deg);
 }
-#main .home-minimal .horizon-far {display:none}
+#main .horizon-far {display:none}
+#main .section-mast .horizon-near {
+  left:89%;top:78%;width:73%;height:clamp(104%,32vw,152%);--tilt:clamp(-21deg,atan2(-22cqh,18cqw),-9deg);
+}
 #main .home-minimal .home-title {font-family:var(--body);margin-top:0;letter-spacing:.1em}
 #main .home-minimal .home-links {grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:0}
 #main .home-minimal .home-entry {padding:0 4px;gap:clamp(12px,4vw,25px)}

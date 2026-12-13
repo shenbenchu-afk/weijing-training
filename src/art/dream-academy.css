@@ -27,7 +27,7 @@ html[data-theme=dream] body[data-section=heroes] {
 
 .workspace.dream-interior.workspace-heroes {
   --ink:#1e364c;--muted:#4a6077;--accent:#205d82;--raspberry:#1c627d;
-  --surface:#fffcf3;--line:#c2d1d8;--gold:#af824d;--academy-rule:#c99e5e;
+  --surface:#fffcf3;--line:#c2d1d8;
   background:#accad8;
 }
 .workspace.dream-interior.workspace-heroes::before {background:none}

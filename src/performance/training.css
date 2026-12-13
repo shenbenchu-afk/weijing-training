@@ -19,7 +19,7 @@
 /* The satin cover belongs to Gwen. The ruled ivory spread below belongs to
    the records. Its gutter and margins carry through both rows of analysis. */
 .workspace.dream-interior.dream-route-training {
-  --dt-ink:#4c3042;--dt-muted:#795f69;--dt-rose:#923859;--dt-rule:#dec4ca;--dt-jade:#41776f;
+  --dt-ink:#4c3042;--dt-muted:#795f69;--dt-rose:#923859;--dt-rule:#dec4ca;
   --dt-page:#fffaf5;--dt-pad:clamp(20px,2.15vw,36px);
   background:linear-gradient(180deg,#f3d6df 0,#f7e9eb 720px,#f4e1e5 100%);
 }

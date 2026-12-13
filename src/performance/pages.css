@@ -20,64 +20,21 @@
 .pf-root button:disabled {cursor:default;opacity:.65}
 .pf-root a {text-decoration:none}
 .pf-root a:hover,.pf-root summary:hover {color:var(--accent)}
-.pf-training-layout,.pf-record-layout,.pf-detail-layout {display:grid;gap:var(--pf-gap);align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.pf-training-layout {grid-template-areas:"overview overview" "radar trend" "detail detail" "snap snap"}
-.pf-record-layout {grid-template-columns:minmax(0,1fr);grid-template-areas:"cycle" "history"}
-.pf-detail-layout {grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "score" "related"}
-.pf-overview {grid-area:overview}.pf-radar-panel {grid-area:radar}.pf-trend-panel {grid-area:trend}
-.pf-comparison {grid-area:detail}.pf-snapshots {grid-area:snap}
+.pf-record-layout,.pf-detail-layout {display:grid;gap:var(--pf-gap);align-items:start;grid-template-columns:minmax(0,1fr)}
+.pf-record-layout {grid-template-areas:"cycle" "history"}
+.pf-detail-layout {grid-template-areas:"head" "score" "related"}
 .pf-cycle {grid-area:cycle}.pf-history {grid-area:history}
 .pf-match-head {grid-area:head}.pf-scoreboard {grid-area:score}.pf-related {grid-area:related}
 .pf-panel {background:var(--pf-paper);border:1px solid var(--pf-edge);border-radius:var(--pf-radius);padding:var(--pf-pad);min-width:0}
 .pf-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:28px;margin-bottom:18px}
 .pf-root h2 {font:600 clamp(19px,1.45vw,24px)/1.3 var(--display,var(--body));letter-spacing:.02em;color:var(--ink)}
 .pf-root h3 {font-size:15px}
-.pf-kind,.pf-count,.pf-cycle-round,.pf-note,.pf-account-line,.pf-root small,.pf-status,.pf-field-name,.pf-root dt {color:var(--muted)}
-.pf-kind,.pf-count,.pf-cycle-round,.pf-note,.pf-root small,.pf-account-line {font-size:12px}
+.pf-count,.pf-cycle-round,.pf-note,.pf-root small,.pf-status,.pf-field-name,.pf-root dt {color:var(--muted)}
+.pf-count,.pf-cycle-round,.pf-note,.pf-root small {font-size:12px}
 .pf-filters {display:flex;align-items:end;flex-wrap:wrap;gap:12px 24px;padding:0 0 20px;margin-bottom:var(--pf-gap);border-bottom:1px solid var(--line)}
 .pf-choice {display:inline-flex;gap:8px;align-items:center;font-size:13px}
 .pf-choice select,.pf-choice input {appearance:auto;border:1px solid var(--pf-edge);background:var(--pf-paper);border-radius:var(--pf-radius);padding:6px 10px;min-height:34px;font:inherit}
 .pf-choice select:focus,.pf-choice input:focus {border-color:var(--accent)}
-.pf-stats {display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:20px}
-.pf-stats>div+div {border-left:1px solid var(--pf-edge);padding-left:clamp(16px,3vw,55px)}
-.pf-stats dt {font-size:13px}
-.pf-stats dd {display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
-.pf-stats strong {font:600 clamp(26px,2.6vw,43px)/1.5 var(--body);letter-spacing:-.035em}
-.pf-account-line {margin-top:10px!important}
-.pf-radar-stage {position:relative;display:grid;place-items:center}
-.pf-radar {display:block;width:100%;max-width:490px;max-height:320px;overflow:visible}
-.pf-gridline {fill:none;stroke:var(--pf-edge);stroke-width:1}
-.pf-axislabel {fill:var(--muted);font:12px var(--body)}
-.pf-series-self {--series:var(--accent)}
-.pf-series-ordinary {--series:#a1b2cb}
-.pf-series-current {--series:#adc2ff}
-.pf-series-challenger {--series:#f0c27c}
-.pf-series-custom {--series:#d4a9d5}
-.pf-root:is([data-skin=dream],[data-skin=minimal-light]) .pf-series-ordinary {--series:#536b72}
-.pf-root:is([data-skin=dream],[data-skin=minimal-light]) .pf-series-current {--series:#3a6692}
-.pf-root:is([data-skin=dream],[data-skin=minimal-light]) .pf-series-challenger {--series:#99652c}
-.pf-root:is([data-skin=dream],[data-skin=minimal-light]) .pf-series-custom {--series:#764b9f}
-.pf-radar-area,.pf-partial {stroke:var(--series);stroke-width:1.65px;fill:none}
-.pf-series-self .pf-radar-area {fill:var(--series);fill-opacity:.13;stroke-width:2.5}
-.pf-series-ordinary .pf-radar-area {stroke-dasharray:3 3}
-.pf-series-challenger .pf-radar-area {stroke-dasharray:7 3}
-.pf-series-custom .pf-radar-area {stroke-dasharray:2 3}
-.pf-series circle {fill:var(--series)}
-.pf-chart-empty {position:absolute;padding:6px 14px;background:var(--pf-paper);font-size:13px;color:var(--muted);border:1px solid var(--pf-edge)}
-.pf-radar-tools {display:flex;flex-direction:column;align-items:start;gap:14px;padding-top:12px;border-top:1px solid var(--pf-edge)}
-.pf-legend {display:flex;flex-wrap:wrap;gap:8px 16px}
-.pf-key {display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
-.pf-key i {height:2px;width:12px;background:var(--series)}
-.pf-key input {margin:0;accent-color:var(--series);width:14px;height:14px}
-.pf-key:has(input:checked) {color:var(--ink)}
-.pf-trend-svg {display:block;width:100%;margin:16px auto 6px;overflow:visible}
-.pf-segment {stroke:var(--accent);stroke-width:2.2px}
-.pf-point {stroke:var(--accent);stroke-width:1.5;fill:var(--pf-paper)}
-.pf-datapoint {cursor:pointer}
-.pf-datapoint[aria-pressed=true] .pf-point {fill:var(--accent);stroke-width:3}
-.pf-trend-readout {display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:12px 0 0;border-top:1px solid var(--pf-edge);font-size:13px}
-.pf-trend-readout time {color:var(--muted)}
-.pf-trend-readout a {margin-left:auto;color:var(--accent)}
 .pf-table-wrap {max-width:100%;overflow:auto}
 .pf-table {width:100%;border-collapse:collapse;font-size:13px;text-align:right;white-space:nowrap}
 .pf-table :is(th,td) {padding:9px 12px;border-bottom:1px solid var(--pf-edge)}
@@ -152,40 +109,25 @@
 .pf-trinket {margin-left:3px}
 .pf-unassigned {margin-top:18px!important}
 
-/* On the arena sheet the stamp, radar and data rail read as a match broadcast. */
-.pf-root[data-skin=arena] .pf-training-layout {grid-template-areas:"radar overview" "radar trend" "detail detail" "snap snap";grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}
+/* Arena match records */
 .pf-root[data-skin=arena] .pf-panel {border-radius:0;border-width:1px 0 0;background:linear-gradient(115deg,color-mix(in srgb,var(--surface) 96%,var(--accent)),var(--surface) 85%)}
 .pf-root[data-skin=arena] .pf-heading h2 {display:flex;gap:10px;align-items:center}
 .pf-root[data-skin=arena] .pf-heading h2:before {content:"";width:4px;height:16px;background:var(--accent);transform:skew(-16deg)}
-.pf-root[data-skin=arena] .pf-stats {gap:12px;grid-template-columns:1.2fr .9fr 1fr}
-.pf-root[data-skin=arena] .pf-stats>div+div {padding-left:12px}
-.pf-root[data-skin=arena] .pf-stats strong {font-size:clamp(25px,2.2vw,36px)}
 .pf-root[data-skin=arena] .pf-cycle-link {border-width:1px 0 1px 3px;border-left-color:var(--accent)}
 .pf-root[data-skin=arena] .pf-history-row:hover .pf-row-arrow {transform:translate(2px,-2px)}
 
 /* The dream ledger opens like a spread; curved tabs and stitched rules echo the costumes. */
 .pf-root[data-skin=dream] {--pf-radius:15px;--pf-paper:#fffaf7}
-.pf-root[data-skin=dream] .pf-training-layout {grid-template-areas:"overview overview" "radar trend" "snap trend" "detail detail";grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
 .pf-root[data-skin=dream] .pf-panel {border-radius:20px 7px 20px 7px;box-shadow:0 3px 0 color-mix(in srgb,var(--line) 40%,transparent)}
 .pf-root[data-skin=dream] .pf-heading {border-bottom:1px dashed var(--pf-edge);padding-bottom:10px}
-.pf-root[data-skin=dream] .pf-overview {display:grid;grid-template-columns:minmax(155px,.7fr) 2fr;column-gap:24px;align-items:center}
-.pf-root[data-skin=dream] .pf-overview .pf-heading {display:block;border:0;margin:0}
-.pf-root[data-skin=dream] .pf-overview .pf-kind {display:block;margin-top:6px}
-.pf-root[data-skin=dream] .pf-account-line {grid-column:2}
 .pf-root[data-skin=dream] .pf-portrait {border-radius:50%;box-shadow:0 0 0 2px var(--pf-paper),0 0 0 3px var(--pf-edge)}
 .pf-root[data-skin=dream] .pf-cycle-link {border-style:dashed}
 .pf-root[data-skin=dream] .pf-tabs button {border-radius:40px}
 .pf-root[data-skin=dream] .pf-history-head,.pf-root[data-skin=dream] .pf-history-row {grid-template-columns:minmax(118px,1.13fr) .5fr 1.1fr .55fr .85fr .65fr 17px;gap:7px}
 
-/* A compact telemetry rail sits alongside the larger eight-axis plot. */
+/* Star match records */
 .pf-root[data-skin=star] {--pf-paper:color-mix(in srgb,var(--surface) 94%,transparent);--pf-edge:#46566d}
-.pf-root[data-skin=star] .pf-training-layout {grid-template-areas:"radar overview" "radar trend" "detail snap";grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
-.pf-root[data-skin=star] .pf-radar-panel {padding:18px;grid-area:radar}
 .pf-root[data-skin=star] .pf-panel {border-radius:3px 18px 3px 18px;border-top-color:color-mix(in srgb,var(--accent) 65%,var(--pf-edge))}
-.pf-root[data-skin=star] .pf-overview {display:block}
-.pf-root[data-skin=star] .pf-overview .pf-heading {margin-bottom:16px}
-.pf-root[data-skin=star] .pf-overview .pf-account-line {margin-top:10px!important}
-.pf-root[data-skin=star] .pf-trend-panel .pf-trend-svg {max-height:190px}
 .pf-root[data-skin=star] .pf-record-layout {grid-template-areas:"history cycle";grid-template-columns:minmax(0,3fr) minmax(225px,1fr)}
 .pf-root[data-skin=star] .pf-cycle-slots {grid-template-columns:1fr}
 .pf-root[data-skin=star] .pf-cycle-link {border-radius:24px 0 0 24px}
@@ -194,10 +136,6 @@
 /* Minimal uses a ruled document, with high-density data on the same baseline. */
 .pf-root[data-skin^=minimal] {--pf-paper:var(--bg);--pf-radius:3px}
 .pf-root[data-skin^=minimal] .pf-panel {border:0;border-top:1px solid var(--pf-edge);padding:18px 0}
-.pf-root[data-skin^=minimal] .pf-training-layout {grid-template-areas:"overview overview" "radar trend" "detail snap";grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr)}
-.pf-root[data-skin^=minimal] .pf-overview {display:flex;align-items:center;gap:clamp(20px,3.5vw,64px);flex-wrap:wrap}
-.pf-root[data-skin^=minimal] .pf-overview .pf-heading {display:grid;gap:0;margin:0}
-.pf-root[data-skin^=minimal] .pf-stats {flex:1}
 .pf-root[data-skin^=minimal] .pf-history-row,.pf-root[data-skin^=minimal] .pf-table td {padding-block:9px}
 .pf-root[data-skin^=minimal] .pf-tabs button {border:0;border-radius:0}
 .pf-root[data-skin^=minimal] .pf-tabs button[aria-pressed=true] {box-shadow:0 2px 0 currentColor;background:transparent}
@@ -205,10 +143,8 @@
 @container performance (max-width: 1080px) {
   .pf-root[data-skin=star] .pf-record-layout {grid-template-areas:"cycle" "history";grid-template-columns:minmax(0,1fr)}
   .pf-root[data-skin=star] .pf-cycle-slots {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pf-root[data-skin=star] .pf-training-layout {grid-template-areas:"radar overview" "radar trend" "detail detail" "snap snap";grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @container performance (max-width: 810px) {
-  .pf-root[data-skin] .pf-training-layout {grid-template-areas:"overview overview" "radar trend" "detail detail" "snap snap";grid-template-columns:repeat(2,minmax(0,1fr))}
   .pf-sides,.pf-lane-pair {grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:9px}
   .pf-history-head,.pf-history-row {grid-template-columns:minmax(106px,1.12fr) .45fr 1.05fr .5fr .86fr .53fr 13px;gap:7px}
   .pf-player-title {flex-wrap:wrap}.pf-player-kda {font-size:13px}
@@ -219,12 +155,8 @@
 }
 
 /* The rank curve, per-game settlements and inference share the same scope. */
-.pf-rank-panel .pf-heading {margin-bottom:9px}
-.pf-rank-scope {font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.pf-rank-curve .pf-trend-svg {max-height:143px;margin:5px auto 2px}
-.pf-rank-curve .pf-trend-readout {padding-top:6px}
 .pf-lp-history,.pf-lp-verdict {margin-top:16px;padding-top:12px;border-top:1px solid var(--pf-edge)}
-.pf-lp-history h3,.pf-lp-verdict h3,.pf-metric-head h3 {font-size:15px;line-height:1.5}
+.pf-lp-history h3,.pf-lp-verdict h3 {font-size:15px;line-height:1.5}
 .pf-lp-strip {position:relative;display:flex;align-items:stretch;gap:3px;height:51px;margin:5px 0}
 .pf-lp-strip::before {position:absolute;content:"";inset:50% 0 auto;height:1px;background:var(--pf-edge);pointer-events:none}
 .pf-lp-bar {position:relative;flex:1;min-width:0;background:transparent;border:0;padding:0;color:var(--ink)}
@@ -240,6 +172,3 @@
 .pf-rank-evidence {margin-top:8px;padding-top:0;border:0}
 .pf-rank-evidence summary {font-size:12px;color:var(--accent)}
 .pf-rank-evidence p {margin-top:6px}
-.pf-metric-trend {margin:10px 0 18px;padding-bottom:15px;border-bottom:1px solid var(--pf-edge);min-width:0}
-.pf-metric-head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.pf-metric-trend .pf-trend-svg {max-height:165px;margin:6px auto}

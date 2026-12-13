@@ -2,7 +2,7 @@
 // keeps neither a stored role nor a cached credential.
 import {validatePlan} from '../performance/cycle.js';
 
-export class ManagementError extends Error {
+class ManagementError extends Error {
   constructor(status,message){super(message);this.status=status;}
 }
 export const can=(session,permission)=>session?.role==='admin'&&Array.isArray(session.permissions)&&session.permissions.includes(permission);

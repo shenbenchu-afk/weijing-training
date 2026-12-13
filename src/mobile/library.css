@@ -232,7 +232,21 @@
 #main :is(.lib-minimal-dark,.lib-minimal-light) .lib-lane-layout > .lib-panel { padding-inline: 0 }
 #main .lib-lane-index .lib-section-head { margin-bottom: 8px; padding-bottom: 7px }
 #main .lib-lane-index .lib-section-head h2 { font-size: 17px }
-#main .lib-lane-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(76px,1fr)); gap: 6px }
+#main .lib-lane-roles {padding-top:5px}
+#main :is(.lib-lane-note,.lib-lane-roles) {scroll-margin-top:12px}
+#main .lib-change-opponent {
+  display:flex;align-items:center;gap:3px;flex:none;margin-left:auto;min-height:44px;
+  padding:0 4px;border:0;background:none;color:inherit;font:500 13px var(--body);
+}
+#main .lib-change-opponent svg {width:15px;transform:rotate(180deg)}
+#main .lib-lane-role {gap:4px;min-height:44px;font-size:14px}
+#main .lib-lane-role svg {width:14px;height:14px}
+#main .lib-lane-role small {display:none}
+#main .lib-lane-find {min-height:44px}
+#main .lib-lane-search {font-size:16px}
+#main .lib-lane-list {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#main .lib-lane-pages {justify-content:center;gap:22px;padding-top:2px}
+#main .lib-lane-pages button {min-width:44px;min-height:44px}
 #main .lib-opponent {
   flex-direction: column;
   align-items: center;
@@ -245,9 +259,8 @@
 }
 #main .lib-opponent[aria-current] { background: color-mix(in srgb,var(--reading-key) 10%, transparent) }
 #main .lib-opponent img { width: 38px; height: 38px }
-#main .lib-opponent .lib-arrow { display: none }
+#main .lib-opponent span {max-width:100%;font-size:13px;text-align:center}
 #main .lib-lane-dl { gap: 10px 13px }
 #main .lib-lane-dl dd { font-size: 15px; line-height: 1.72 }
 #main .lib-lane-note .lib-related { border-top: 1px solid var(--reading-rule); margin-top: 14px }
-#main .lib-lane-note .lib-back { display: flex; width: fit-content }
 #main .lib-lane-note .lib-text-link { font-size: 15px }

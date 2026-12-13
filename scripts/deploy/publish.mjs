@@ -45,7 +45,7 @@ async function send(path,body,headers={}){
   }
 }
 
-async function publishFiles(){
+async function uploadFiles(){
   for(const [name,path,meta] of [['source','source.zip',info],['helper','WJSync.exe',info.helper]]){
     const bytes=await file(path)
     if(bytes.length!==meta.size||sha(bytes)!==meta.sha256)throw Error('Artifact integrity: '+path)
@@ -56,8 +56,6 @@ async function publishFiles(){
     }
     console.log('Verified private artifact',name,bytes.length)
   }
-  const entry=await send('/release',JSON.stringify(info))
-  if(entry.indexed!==GITHUB_SHA)throw Error('Uncommitted release')
 }
 
 async function publishAssets(){
@@ -111,12 +109,16 @@ const migrations=[]
 for(const name of (await readdir(dir)).filter(n=>n.endsWith('.sql')).sort()){
   migrations.push({name,sql:await readFile(join(dir,name),'utf8')})
 }
-const {applied}=await send('/migrations',JSON.stringify(migrations))
-console.log('New migrations',applied)
-const session=await publishAssets()
-await publishFiles()
 const worker=await readFile(join(dist,'dist','worker.js'))
 const rules=await readFile(join(site,'_headers'))
+// Keep the current schema in place during the large uploads. The uploaded
+// objects become a release only after the additive migration succeeds.
+const session=await publishAssets()
+await uploadFiles()
+const {applied}=await send('/migrations',JSON.stringify(migrations))
+console.log('New migrations',applied)
+const entry=await send('/release',JSON.stringify(info))
+if(entry.indexed!==GITHUB_SHA)throw Error('Uncommitted release')
 await send('/mcp',worker)
 await health(MCP_ORIGIN)
 await send('/site',worker,{'X-Asset-Session':session,'X-Asset-Headers':rules.toString('base64')})

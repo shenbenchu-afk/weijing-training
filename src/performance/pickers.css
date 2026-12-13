@@ -1,7 +1,50 @@
+.dt-hero-field,.dt-hero-field .dt-add-hero {display:flex;align-items:center;gap:6px}
+.dt-hero-field {min-width:0}
+.dt-hero-field .dt-add-hero {
+  flex:none;justify-content:center;min-height:31px;padding:0 8px;gap:3px;color:var(--dt-rose);
+  font:550 13px/1 var(--body);border:1px solid transparent;border-radius:var(--border-radius);
+  background:color-mix(in srgb,var(--dt-rose) 8%,transparent);
+}
+.dt-add-hero svg {width:15px;height:15px}
+.dt-hero-field .dt-add-hero:is(:hover,:focus-visible) {border-color:currentColor}
+.dt-work .dt-hero-search {
+  position:fixed;inset:0;margin:auto;width:min(510px,calc(100vw - 28px));max-width:none;
+  height:min(528px,calc(100dvh - 36px));max-height:none;overflow:hidden;
+  padding:clamp(14px,3vw,22px);color:var(--dt-ink);background:var(--dt-page);
+  border:1px solid var(--dt-rule);border-radius:var(--border-radius);
+  box-shadow:0 15px 64px #020a1e40;
+}
+.dt-hero-search[open] {display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:12px}
+.dt-hero-search::backdrop {background:#08112673;backdrop-filter:blur(4px)}
+.dt-hero-heading,.dt-hero-input {display:flex;align-items:center;gap:9px}
+.dt-hero-heading {justify-content:space-between}
+.dt-hero-heading h3 {font:600 20px/1.4 var(--display)}
+.dt-hero-input {
+  color:var(--dt-muted);padding:0 11px;min-height:42px;border-radius:var(--border-radius);
+  border:1px solid var(--dt-rule);background:var(--dt-input,#fffbf8);
+}
+.dt-hero-input:focus-within {border-color:var(--dt-rose);color:var(--dt-rose)}
+.dt-work .dt-hero-input input[type=search] {
+  flex:1;min-width:0;padding:0;background:none;border:0;color:var(--dt-ink);outline:0;font:400 16px/1.4 var(--body);
+}
+.dt-hero-input input::placeholder {color:var(--dt-muted)}
+.dt-hero-status {color:var(--dt-muted);font-size:13px;line-height:1.55}
+.dt-hero-results {
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(139px,1fr));align-content:start;
+  gap:3px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--dt-rule) transparent;
+}
+.dt-hero-results button {
+  display:flex;align-items:center;gap:8px;background:transparent;border:0;padding:7px;min-height:44px;
+  font:500 14px/1.3 var(--body);text-align:left;border-radius:var(--border-radius);
+}
+.dt-hero-results .pf-icon {border-radius:50%}
+.dt-hero-results button:is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--dt-rose) 10%,transparent);outline-offset:-2px;color:var(--dt-rose);
+}
 /* The controls keep native type-ahead, option groups and form semantics.
    Browsers with customizable select can also paint the open top layer. */
 @supports (appearance:base-select) and selector(select::picker(select)) {
-  :is(.workspace-training .dt-work,.global-settings .pref-field) select {
+  .workspace-training .dt-work select {
     --menu-paper:var(--dt-page,var(--field-paper));
     --menu-ink:var(--dt-ink,var(--ink));
     --menu-muted:var(--dt-muted,var(--muted));
@@ -11,19 +54,18 @@
     --menu-radius:3px;
     --menu-hover:color-mix(in srgb,var(--menu-key) 9%,var(--menu-paper));
   }
-  [data-theme=dream] :is(.workspace-training .dt-work,.global-settings .pref-field) select {
+  [data-theme=dream] .workspace-training .dt-work select {
     --menu-paper:#fffaf0;--menu-ink:#593545;--menu-muted:#775965;--menu-key:#883c59;
     --menu-active:#f3dfdd;--menu-rule:#c6a3a1;--menu-radius:3px 12px 4px 8px;
   }
-  [data-theme=star] :is(.workspace-training .dt-work,.global-settings .pref-field) select {
+  [data-theme=star] .workspace-training .dt-work select {
     --menu-paper:#1b2c32;--menu-ink:#f4ead8;--menu-muted:#cdbeaa;
     --menu-key:#a4dce0;--menu-active:#2c474c;--menu-rule:#a28b66;--menu-radius:2px 8px 2px 4px;
   }
-  html[data-theme] .workspace.workspace-training .dt-work[data-skin] .pf-choice select,
-  html[data-theme] .global-settings .pref-field select {appearance:base-select;align-items:center}
-  .workspace-training .dt-work .pf-choice select:has(optgroup) {min-inline-size:clamp(115px,11.8vw,152px)}
+  html[data-theme] .workspace.workspace-training .dt-work[data-skin] .pf-choice select {appearance:base-select;align-items:center}
+  .dt-work .dt-hero-field select {min-inline-size:106px;max-inline-size:139px}
   .workspace-training .dt-track .pf-choice select {min-inline-size:94px}
-  :is(.workspace-training .dt-work,.global-settings .pref-field) select::picker(select) {
+  .workspace-training .dt-work select::picker(select) {
     appearance:base-select;box-sizing:border-box;max-block-size:min(294px,40dvh);
     min-inline-size:anchor-size(width);margin-block:3px;padding:4px;
     color:var(--menu-ink);background:var(--menu-paper);border:1px solid var(--menu-rule);
@@ -31,26 +73,35 @@
     scrollbar-width:thin;scrollbar-color:var(--menu-rule) var(--menu-paper);overscroll-behavior:contain;
     font:500 13px/1.5 var(--body);
   }
-  :is(.workspace-training .dt-work,.global-settings .pref-field) select::picker-icon {color:var(--menu-key);font-size:10px}
+  .workspace-training .dt-work select::picker-icon {color:var(--menu-key);font-size:10px}
   /* The star trigger already carries its own engraved brass arrow. */
   html[data-theme=star] .workspace-training .dt-work select::picker-icon {display:none}
-  :is(.workspace-training .dt-work[data-skin],.global-settings .pref-field) select option {
+  .workspace-training .dt-work[data-skin] select option {
     display:flex;align-items:center;gap:8px;min-height:30px;padding:4px 9px;
     color:var(--menu-ink);background:var(--menu-paper);border-radius:2px;font-weight:400;
     cursor:pointer;
   }
-  :is(.workspace-training .dt-work[data-skin],.global-settings .pref-field) select option:is(:hover,:focus-visible) {
+  .workspace-training .dt-work[data-skin] select option:is(:hover,:focus-visible) {
     color:var(--menu-ink);background:var(--menu-hover);outline:1px solid var(--menu-rule);outline-offset:-1px;
   }
-  :is(.workspace-training .dt-work[data-skin],.global-settings .pref-field) select option:checked {
+  .workspace-training .dt-work[data-skin] select option:checked {
     color:var(--menu-key);background:var(--menu-active);font-weight:650;
   }
-  :is(.workspace-training .dt-work,.global-settings .pref-field) select option::checkmark {order:1;margin-inline-start:auto;color:var(--menu-key)}
-  .workspace-training .dt-work select optgroup {padding:4px;border-top:1px solid var(--menu-rule);color:var(--menu-muted);font-weight:600}
-  .workspace-training .dt-work select optgroup option {margin-inline:0}
+  .workspace-training .dt-work select option::checkmark {order:1;margin-inline-start:auto;color:var(--menu-key)}
+  .dt-work .dt-hero-field select::picker(select) {
+    width:274px;max-block-size:min(348px,52dvh);padding:7px;
+  }
+  .dt-hero-field select optgroup {
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:5px;
+    padding-top:7px;border-top:1px solid var(--menu-rule);color:var(--menu-muted);font-weight:500;
+  }
+  .dt-hero-field select optgroup legend {grid-column:1/-1;font-size:12px;padding:1px 9px 4px}
+  .dt-hero-field select optgroup option {margin:0}
+  .dt-hero-field select:open optgroup option::before {
+    content:"";width:26px;height:26px;border-radius:50%;background:var(--portrait) center/cover;
+  }
 }
 @media (forced-colors:active) {
-  html[data-theme] .workspace.workspace-training .dt-work[data-skin] .pf-choice select,
-  html[data-theme] .global-settings .pref-field select {appearance:auto}
-  :is(.workspace-training .dt-work,.global-settings .pref-field) select::picker(select) {appearance:auto}
+  html[data-theme] .workspace.workspace-training .dt-work[data-skin] .pf-choice select {appearance:auto}
+  .workspace-training .dt-work select::picker(select) {appearance:auto}
 }

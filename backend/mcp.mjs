@@ -1,4 +1,5 @@
 import {json,asError,readJSON,check,plain} from './common.mjs'
+import {ROLE_NAMES} from '../src/shared/definitions.mjs'
 
 const s={type:'string'},n={type:'integer'},bool={type:'boolean'}
 const text=description=>({...s,description})
@@ -21,10 +22,12 @@ const patch={role,season,win:bool,kills:n,deaths:n,assists:n,damage:n,cs:n,gold:
   participants:list({type:'object',description:'每人含 champion、team、isSelf，须有唯一本人席位。可附 KDA、装备和 rankAtMatch。'}),
   rankSettlement:obj({deltaLP:n,source:text('仅实际单局结算，不能填写快照差值'),kind:choice('regular','special'),rank:s,division:s,lp:n},['deltaLP','source'])}
 const matchIds=list(s)
+const lane=choice(...Object.keys(ROLE_NAMES))
 const article={account,section:choice('reviews','insights','heroes','matchups'),title:s,summary:s,
   body:text('Markdown 或纯文本。图片用上传返回的 /api/media/{id}，禁用任意 HTML。'),
-  format:choice('text','markdown'),matchIds,mediaIds:list(s),champion,opponent:s,source:s,version:s}
-const build={account,champion,role:choice('mid','top','bot','jungle','support'),system:text('配置短 ID'),variant:text('默认 standard'),
+  format:choice('text','markdown'),matchIds,mediaIds:list(s),champion,opponent:s,
+  role:{...lane,description:'仅 matchups 使用。填写己方分路 top 上路，jungle 打野，mid 中路，bot 下路，support 辅助。'},source:s,version:s}
+const build={account,champion,role:lane,system:text('配置短 ID'),variant:text('默认 standard'),
   name:s,version:s,skills:list(choice('Q','W','E')),primary:list(n),secondary:list(n),shards:list(n),
   spellSets:list(obj({spells:list(s),condition:s},['spells','condition'])),starters:list(n),items:list(n),
   alternatives:list({type:'array',description:'[装备数字 ID, 适用条件]',items:{anyOf:[n,s]}}),vs:s,comp:s,note:s,source:s}
@@ -58,12 +61,12 @@ tool('set_preferences','只改所传筛选字段，历史终点须配合起点�
 get('list_heroes','读取英雄池与技能资料。','heroes')
 get('search_catalog','查询 Data Dragon 16.24.1 英雄、技能、装备、符文或召唤师技能，20 条一页。','catalog',{kind:choice('champion','skill','item','rune','spell'),q:s,page},['kind'])
 get('list_articles','文章与攻略，每页 20 篇。reviews 对局复盘、insights 游戏理解、heroes 英雄理解、matchups 对线博弈。','articles',
-  {account,section:article.section,champion,opponent:s,matchId:s,q:s,page},['account'])
+  {account,section:article.section,champion,opponent:s,role:article.role,matchId:s,q:s,page},['account'])
 get('list_builds','每页 40 套完整出装与符文，可按分路和配置过滤。','builds',{account,champion,role:build.role,system:s,variant:s,page},['account'])
 get('list_analyses','查看保存的分析结论和当时证据，每页 20 条。','analyses',{...fields,kind},['account'])
 get('list_benchmarks','查询有来源的段位参考，每页 20 条。','benchmarks',{region,rank:bench.rank,page})
 for(const [name,table,label,props,required] of [
-  ['article','articles','文章。复盘需 matchIds，英雄文章需 champion，对位还需 opponent',article,['account','section','title','body']],
+  ['article','articles','文章。复盘需 matchIds，英雄文章需 champion，对位还需 opponent 和己方分路 role',article,['account','section','title','body']],
   ['build','builds','整套配置。依次给出 4 主、2 副、3 碎片，多套技能，QWE 优先级及有序六件装备',build,['account','champion','role','system','version','name','skills','primary','secondary','shards','spellSets','starters','items','note']],
   ['analysis','analyses','分析。保存服务端实时计算的依据，仅允许后续编辑点评',{account,season,kind,comment:s,...filter},['account','kind']],
   ['benchmark','benchmarks','段位基准。支持 420 逐场均值及有来源的 external-reference 聚合参考',bench,['region','version','rank','date','source','scope','hero','position','values']]

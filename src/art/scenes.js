@@ -13,10 +13,10 @@ export function artImage(key, { className = '', alt = '', sizes = '36vw', priori
 }
 
 function sceneKey(ctx) {
-  const {theme,route,section,params=[]}=ctx;
+  const {theme,route,section}=ctx;
   if (route === 'settings') return null;
-  if (route === 'home') return theme.startsWith('minimal-') ? theme :
-    ({arena:'arena-home',dream:'dream-home-restored',star:'star-home'})[theme];
+  if (theme.startsWith('minimal-')) return theme;
+  if (route === 'home') return ({arena:'arena-home',dream:'dream-home-restored',star:'star-home'})[theme];
   if (theme === 'arena' || theme === 'dream') {
     return assignedFigure(ctx)?.key || null;
   }
@@ -29,7 +29,7 @@ function sceneKey(ctx) {
 }
 
 function sceneSizes(theme, key, ctx) {
-  if (ctx.route==='home' && theme.startsWith('minimal-')) return homeSizes.minimal;
+  if (theme.startsWith('minimal-')) return homeSizes.minimal;
   if(key==='star-home' && phone.matches)return homeSizes['phone-home'];
   if(homeSizes[key])return homeSizes[key];
   if (key === 'arena-training') return arenaTrainingSizes;
@@ -72,8 +72,23 @@ export async function preloadScene(ctx) {
   hinted = link;
 }
 
+// Both crops share a single responsive image on the home and section pages.
+export function horizon(theme) {
+  const arcs = element('div', 'horizon-lines ' + theme);
+  arcs.setAttribute('aria-hidden', 'true');
+  for (const side of ['far', 'near']) {
+    const arc = element('div', 'horizon-' + side);
+    const surface = element('div', 'horizon-surface');
+    surface.append(artImage(theme, {sizes: homeSizes.minimal}));
+    arc.append(surface);
+    arcs.append(arc);
+  }
+  return arcs;
+}
+
 export function renderScene(ctx) {
   const {theme} = ctx;
+  if (theme.startsWith('minimal-')) return horizon(theme);
   const layer = element('div', 'section-scene scene-' + theme);
   layer.setAttribute('aria-hidden', 'true');
   const key = sceneKey(ctx);

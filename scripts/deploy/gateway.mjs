@@ -72,7 +72,7 @@ export async function migrate(db,files){
   return {applied}
 }
 
-async function putPart(req,env,job,path){
+async function putPart(req,env,path){
   const part=path.match(/^\/part\/(source|helper)\/([a-f0-9]{64})\/(\d{1,2})$/)
   requireValue(part)
   const [,kind,sha,index]=part
@@ -157,7 +157,7 @@ export default {
     try{
       if(path==='/migrations')return answer(await migrate(env.DB,await req.json()))
       if(path==='/manifest'||path==='/upload')return await assets(req,env,job,path==='/manifest')
-      if(path.startsWith('/part/'))return await putPart(req,env,job,path)
+      if(path.startsWith('/part/'))return await putPart(req,env,path)
       if(path==='/release')return await recordRelease(env,job,await req.json())
       if(path==='/mcp'||path==='/site')return await deploy(req,env,job,path==='/site')
       if(path==='/prune')return await prune(env,job)

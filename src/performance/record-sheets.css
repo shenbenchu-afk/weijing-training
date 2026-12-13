@@ -185,7 +185,7 @@
 
 /* Both minimal pages expose one typographic grid. Daylight uses paper rules
    and dark ink; the dark version separates the active reading line in tone. */
-.workspace :is(.pf-records,.pf-match)[data-skin^=minimal] {--archive-number:"Segoe UI","Microsoft YaHei",sans-serif}
+.workspace :is(.pf-records,.pf-match)[data-skin^=minimal] {--archive-accent:var(--accent);--archive-rule:var(--line);--archive-number:"Segoe UI","Microsoft YaHei",sans-serif}
 .workspace .pf-records[data-skin^=minimal] :is(.pf-history-head,.pf-history-row) {padding-inline:8px}
 .workspace .pf-records[data-skin^=minimal] .pf-start-time {gap:1px 10px}
 .workspace .pf-records[data-skin^=minimal] .pf-tabs {padding:0;margin-bottom:0;border:0;gap:12px}
@@ -198,19 +198,19 @@
 .workspace .pf-match[data-skin^=minimal] .pf-marker {background:var(--archive-hover);color:var(--archive-accent);border:0;padding:2px 6px}
 .workspace .pf-match[data-skin^=minimal] .pf-lane {font-weight:600}
 .workspace :is(.pf-records,.pf-match)[data-skin=minimal-light] {
-  --archive-accent:#294d44;--archive-rule:#d3dad4;--team-blue:#376c7b;--team-red:#974f4f;
+  --team-blue:#376c7b;--team-red:#974f4f;
 }
-.workspace .pf-records[data-skin=minimal-light] .pf-history-head {background:#eaf0e9;color:#4e5c54}
-.workspace .pf-records[data-skin=minimal-light] .pf-tabs button[aria-pressed=true] {color:#152d25;box-shadow:inset 0 -2px #365c4b}
+.workspace .pf-records[data-skin=minimal-light] .pf-history-head {background:var(--sky);color:var(--muted)}
+.workspace .pf-records[data-skin=minimal-light] .pf-tabs button[aria-pressed=true] {color:var(--ink);box-shadow:inset 0 -2px var(--accent)}
 .workspace .pf-match[data-skin=minimal-light] .pf-lead-score strong {font-weight:500}
 .workspace :is(.pf-records,.pf-match)[data-skin=minimal-dark] {
-  --archive-accent:#b2dcd2;--archive-rule:#354047;--team-blue:#9ccdd3;--team-red:#dca8a8;
+  --team-blue:#9ccdd3;--team-red:#dca8a8;
   --archive-number:"Cascadia Mono",Consolas,"Microsoft YaHei",monospace;
 }
-.workspace .pf-records[data-skin=minimal-dark] .pf-history-head {background:#202a2b;color:#becac8}
+.workspace .pf-records[data-skin=minimal-dark] .pf-history-head {background:var(--sky);color:var(--muted)}
 .workspace .pf-records[data-skin=minimal-dark] .pf-tabs button[aria-pressed=true] {color:var(--archive-accent);box-shadow:inset 0 -2px currentColor}
 .workspace .pf-records[data-skin=minimal-dark] .pf-status::before {border-radius:1px}
-.workspace .pf-match[data-skin=minimal-dark] .pf-player-self .pf-player-title {background:#1c2d2d}
+.workspace .pf-match[data-skin=minimal-dark] .pf-player-self .pf-player-title {background:var(--sky)}
 @container performance (max-width:810px) {
   .workspace .pf-records .pf-start-time {gap:0 4px}
   .workspace .pf-records[data-skin] :is(.pf-history-row,.pf-history-head) {padding-inline:4px}

@@ -58,7 +58,7 @@ function cyclePanel(ctx,data,saved,reload) {
   }
   node.append(progress,stages);return node;
 }
-async function historyPanel(ctx,data,state) {
+async function historyPanel(ctx,state) {
   const list=el('div','pf-history-list');
   const count=el('span','pf-count');count.setAttribute('role','status');
   const node=panel('pf-history','历史战绩',count);
@@ -128,7 +128,7 @@ export async function records(ctx) {
   const state=recordViews.get(ctx.account)||{filter:'全部',page:1};recordViews.set(ctx.account,state);
   const root=el('div','pf-root pf-records');root.dataset.skin=ctx.theme;
   const data={matches:[]};
-  const [history,plan]=await Promise.all([historyPanel(ctx,data,state),ctx.account?ctx.management.readCycle(ctx.account).catch(()=>null):null]);
+  const [history,plan]=await Promise.all([historyPanel(ctx,state),ctx.account?ctx.management.readCycle(ctx.account).catch(()=>null):null]);
   const update=(plan,focus=false)=>{
     data.cycle=plan;
     data.matches=data.cycle?.slots.filter(Boolean)||[];

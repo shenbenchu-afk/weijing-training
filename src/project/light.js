@@ -112,7 +112,7 @@ export function pavement(g,t,start,leftColor,rightColor,cursor=null) {
 
 // Drifting warm ash or tiny defocused airborne dust. Keeping the same particles
 // across frames avoids flicker when a user rests on an entrance.
-export function dust(g,t,color,wind,level=1,leftOnly=false) {
+function dust(g,t,color,wind,level=1,leftOnly=false) {
   for(let i=0;i<44;i++) {
     const d=(i*127%43)/43;
     const p=(i*.3571+t*(.03+.12*d))%1;

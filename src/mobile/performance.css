@@ -96,10 +96,10 @@
 #main .dt-work .pf-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #main .dt-work .pf-choice {display:flex;gap:6px;min-width:0}
 #main .dt-work .pf-filters .pf-choice {flex-direction:column;align-items:stretch}
-#main .dt-work .pf-filters .pf-choice:nth-child(2) {
-  grid-column:1/-1;grid-row:2;
-  flex-direction:row;align-items:center;gap:12px;
-}
+#main .dt-work .dt-hero-field {grid-column:1/-1;grid-row:2;gap:9px}
+#main .dt-work .dt-hero-field .pf-choice {flex:1;flex-direction:row;align-items:center;gap:10px}
+#main .dt-work .dt-hero-field .dt-add-hero {min-height:44px;font-size:14px}
+#main .dt-work .dt-hero-search .dt-focus-close {width:44px;height:44px}
 #main .dt-work .pf-choice select {
   min-width:0;max-width:100%;flex:1 1 auto;min-height:44px;
   appearance:auto;padding-inline:7px;

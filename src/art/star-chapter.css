@@ -232,10 +232,6 @@
 .workspace.star-workspace.workspace-training .dt-work[data-skin=star] :is(.dt-folio,.dt-account) {
   background:linear-gradient(110deg,#282638f0,#1d2232e8 55%,#252535db);
 }
-.workspace.star-workspace .pf-root[data-skin=star] .pf-training-layout {
-  grid-template-areas:"radar overview" "radar trend" "detail snap";
-  grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
-}
 .workspace.star-workspace .pf-root[data-skin=star] .pf-record-layout {
   grid-template-columns:minmax(0,2.8fr) minmax(277px,1fr);
   grid-template-areas:"history cycle";
@@ -251,7 +247,6 @@
   display:grid;padding:clamp(16px,1.45vw,31px);gap:18px;border-top:2px solid var(--sky-accent);
 }
 .workspace.star-workspace .lib-star .lib-index-bar .lib-tabs {display:grid;gap:4px}
-.workspace.star-workspace .lib-star .lib-index-bar .lib-search {width:100%}
 .workspace.star-workspace .lib-star .lib-read-layout {
   display:block;max-width:840px;margin-inline:auto;
 }
@@ -262,11 +257,6 @@
 }
 .workspace.star-workspace .lib-star .lib-single-reading {max-width:840px;margin-inline:auto}
 @media(min-width:1580px) {
-  .workspace.star-workspace .pf-root[data-skin=star] .pf-training-layout {
-    grid-template-areas:"radar overview overview" "radar trend snap" "detail detail detail";
-    grid-template-columns:minmax(0,1.04fr) minmax(0,1fr) minmax(0,.86fr);
-  }
-  .workspace.star-workspace .pf-root .pf-radar {width:100%;max-height:380px;max-width:570px}
   .workspace.star-workspace .lib-star .lib-portrait {width:60px;height:60px}
 }
 @media(max-width:1150px) {
@@ -336,12 +326,10 @@ html[data-motion=reduced] .workspace.star-workspace .scene-star :is(.star-exposu
 html[data-motion=reduced] .workspace.star-workspace .scene-star::after,
 html[data-motion=reduced] .workspace.star-workspace.chapter-view .chapter-mast .section-motto {transition:none}
 
-
 /* Brass fittings are attached to the reading instruments. Pigment in the
    open field still comes from the assigned illustration on each page. */
 .workspace.star-workspace {
-  --cast-brass:#ba9867;--brass-light:#ebcc95;--brass-shadow:#66513e;
-  --enamel-light:#32494b;--enamel-dark:#1b2c35;--crystal:#9fded9;
+  --cast-brass:#ba9867;--brass-light:#ebcc95;
   --brass-joint:url('./star-brass-joint.svg');
 }
 .workspace.star-workspace .section-motto {
@@ -516,10 +504,10 @@ html[data-motion=reduced] .workspace.star-workspace.chapter-view .chapter-mast .
 .workspace.star-workspace .library-page.lib-star .lib-index-bar .lib-tab:is(:hover,:focus-visible,[aria-current]) {
   background:linear-gradient(90deg,#274c54,#273741f7);color:#ffe6ba;border-color:#cfb683;
 }
-.workspace.star-workspace .library-page.lib-star .lib-lane-note>.lib-section-head h2 {
-  display:flex;align-items:center;gap:12px;
+.star-workspace .lib-lane-index .lib-section-head h2 {
+  display:flex;align-items:center;gap:9px;
 }
-.workspace.star-workspace .library-page.lib-star .lib-lane-note>.lib-section-head h2::before {
-  content:"";display:inline-block;width:34px;height:34px;border-radius:50%;border:1px solid #cfb683;
+.star-workspace .lib-lane-index .lib-section-head h2::before {
+  content:"";display:inline-block;width:22px;height:22px;border-radius:50%;border:1px solid #cfb683;
   background:url('/public/assets/relics/special-delivery.webp') center/cover;
 }

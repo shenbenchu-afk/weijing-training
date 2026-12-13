@@ -282,8 +282,11 @@ async function contents(ctx) {
   const [name,cn,en]=sections[ctx.section];
   const head=el('div','section-mast'+(!isTop ? ' detail-mast' : ''),headerScene);
   const crumb=el('div','page-crumb',link('','#/','首页'),el('span','','/'),link('','#/'+ctx.section,name));
-  const profile=el('div','mast-account',el('b','','游戏档案'),ctx.account?(ctx.profile.regionLabel||ctx.profile.region)+' · '+ctx.profile.gameName:'尚未同步');
-  head.append(crumb,el('div','section-motto',el(isTop ? 'h1':'p','motto-cn',cn),el('span','motto-en',en)),profile);
+  head.append(crumb,el('div','section-motto',el(isTop ? 'h1':'p','motto-cn',cn),el('span','motto-en',en)));
+  // The minimal training summary already identifies the active account.
+  if (ctx.route!=='training' || !ctx.theme.startsWith('minimal-')) {
+    head.append(el('div','mast-account',el('b','','游戏档案'),ctx.account?(ctx.profile.regionLabel||ctx.profile.region)+' · '+ctx.profile.gameName:'尚未同步'));
+  }
   fragment.append(head);
   const body=el('div','workspace-body');
   fragment.append(body);
@@ -367,9 +370,11 @@ async function render({homeEntry=null,guestMode=false}={}) {
     previous.route==='hero' && previous.params[0]===current.params[0] && previous.params[1]==='build';
   const articleTab=route=>route.route==='hero' && (!route.params[1] || route.params[1]==='article');
   const sameNotes=!samePath && articleTab(current) && articleTab(previous) && current.params[0]===previous.params[0];
+  const sameLane=!samePath && current.route==='hero' && previous.route==='hero' &&
+    current.params[0]===previous.params[0] && current.params[1]==='lane' && previous.params[1]==='lane';
   const sameDirectory=['arena','dream'].includes(activeTheme()) && previous.route==='reviews' && current.route==='reviews' &&
     [previous,current].every(route=>!route.params.length || route.params.join('/')==='insights') && !homeEntry;
-  const keepPosition=samePath || sameBuild || sameNotes || sameDirectory;
+  const keepPosition=samePath || sameBuild || sameNotes || sameLane || sameDirectory;
   const buildNav=sameBuild && ['lib-build-roles','lib-build-configs','lib-build-orders']
     .find(group=>document.activeElement?.closest('.'+group));
   if (current.route==='settings' && lastPath && !lastPath.startsWith('/settings')) beforeSettings=lastPath;
@@ -407,14 +412,15 @@ async function render({homeEntry=null,guestMode=false}={}) {
     if(token!==generation) return;
     // When only the text changes, keep the decoded foreground in place.
     // A tab change shouldn't turn the lights off and fade the players back in.
-    if(sameDirectory || ((sameBuild || sameNotes) && ctx.theme==='dream')){
+    if(sameDirectory || sameLane || ((sameBuild || sameNotes) && ctx.theme==='dream')){
       for(const panel of page.querySelectorAll('.library-margin-art[data-art]')) {
         const old=main.querySelector('.library-margin-art[data-art="'+panel.dataset.art+'"]');
         if(old)panel.replaceWith(old);
       }
       const sky='.dream-interior > :is(.dream-garden-window,.dream-garden-backdrop)';
       const previousSky=main.querySelector(sky);
-      if(previousSky)page.querySelector(sky)?.replaceWith(previousSky);
+      if(previousSky&&main.querySelector('[data-backdrop]')?.dataset.backdrop===page.dataset.backdrop)
+        page.querySelector(sky)?.replaceWith(previousSky);
     }
     main.replaceChildren(page); main.dataset.path=current.path; main.removeAttribute('aria-busy');
     if(window.wjBoot?.active)await window.wjBoot.show(()=>token===generation);
@@ -425,7 +431,11 @@ async function render({homeEntry=null,guestMode=false}={}) {
         const group=main.querySelector('.'+buildNav);
         (group?.querySelector('[aria-current]') || group?.querySelector('a'))?.focus({preventScroll:true});
       }
-      window.scrollTo(0,y);
+      // On narrow screens the note follows the entire opponent picker.
+      const reading=sameLane && phone.matches && current.params[3] && current.params[3]!==previous.params[3];
+      const note=reading && main.querySelector('.lib-lane-note');
+      if(note)note.scrollIntoView({block:'start'});
+      else window.scrollTo(0,y);
     }
     else { main.focus({preventScroll:true}); window.scrollTo(0,returnY); }
   } catch(error) {

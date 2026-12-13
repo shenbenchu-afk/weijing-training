@@ -4,12 +4,11 @@ import { cherryFall, gardenBackdrop } from './dream-home.js';
 // The illustration belongs to the working spread. Moving the original DOM
 // nodes keeps tab state, reading links and form handlers intact.
 const pin = (sheet, scene, part) => {
-  if (!sheet) return false;
+  if (!sheet) return;
   const stage = document.createElement('div');
   stage.className = 'dream-counter dream-sheet-' + part;
   sheet.before(stage);
   stage.append(scene,sheet);
-  return true;
 };
 
 const illustrationScenes = {

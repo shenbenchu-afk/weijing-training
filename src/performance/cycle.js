@@ -1,8 +1,8 @@
 // A cycle references three fixed positions in formal history. There are no
 // review flags or dates here. Both are read from the current records.
-export const CYCLE_SIZE=3;
+const CYCLE_SIZE=3;
 export const MAX_ROUND=999999;
-export function emptyPlan(round=1) {
+function emptyPlan(round=1) {
   return {round,matchIds:Array(CYCLE_SIZE).fill(null),revision:0};
 }
 export function validatePlan({round,matchIds,revision}={},available) {

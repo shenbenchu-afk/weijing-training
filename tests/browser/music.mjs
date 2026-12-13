@@ -130,7 +130,9 @@ try{
     assert.equal((await read(p)).lines.arena,'B');
     await p.reload();await ready(p,'arena');
     assert.equal(await cycle(p).getAttribute('data-line'),'B');
-    await p.locator('.music-track h2').click();
+    // A new page can require a fresh gesture. The music panel handles its
+    // own buttons, so exercise gesture recovery outside those controls.
+    await p.locator('.appearance-content .pref-title h2').click();
     await playing(p,'arena','B');
     await pick(p,'minimal-dark');await playing(p,'minimal-dark','A');
     await button(p,'B').click();await playing(p,'minimal-dark','B');

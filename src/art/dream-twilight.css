@@ -24,7 +24,7 @@ html[data-theme=dream]:has(body[data-route=hero]) {background:#131c40}
 [data-theme=dream] body[data-route=hero] .lib-dream .lib-dialog::backdrop {background:#100e37ae;backdrop-filter:blur(4px)}
 .dream-interior.workspace-heroes.workspace.dream-route-hero {
   --ink:#fbf3ff;--muted:#d1cde9;--accent:#ffdda8;--raspberry:#ffddb7;
-  --line:#a2a3ce5e;--gold:#f5cd8b;--surface:#24234a;
+  --line:#a2a3ce5e;--surface:#24234a;
   --night-rim:#e1b4bfab;--night-shadow:inset 0 1px 0 #fff2fb1a,0 9px 24px #0a124e42;
   background:#101d43;overflow:clip;
 }

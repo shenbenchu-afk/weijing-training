@@ -39,7 +39,7 @@ export function gameAwards(ranked) {
   });
   area.append(strip,steps?.node||output);return area;
 }
-export function rankComment(r,{accountScope=false}={}) {
+export function rankComment(r) {
   const box=el('section','pf-lp-verdict');box.append(el('h3','','隐藏分点评'),el('p','pf-lp-assessment',r.verdict));
   if(!r.points.length)return box;
   const facts=[];
@@ -57,7 +57,7 @@ export function rankComment(r,{accountScope=false}={}) {
     enemy?'对手 '+enemy.count+' 人次，'+enemy.range:''
   ].filter(Boolean).join('，以及')+'。阵容段位仅作辅助参考。'));
   else info.append(el('p','','所选对局没有可用的队友或对手段位。'));
-  info.append(el('p','',(accountScope?'取账号本赛季最近的单双排，最多 20 场。':'本次筛选中，本赛季最多取最近 20 场。')+r.known+' / '+r.points.length+' 场有来源明确的单场结算，特殊结算不参与胜负均值。'),
+  info.append(el('p','','取账号本赛季最近的单双排，最多 20 场。'+r.known+' / '+r.points.length+' 场有来源明确的单场结算，特殊结算不参与胜负均值。'),
     el('p','','胜负各有至少 3 场常规结算，并覆盖至少一半所选对局时，才给出方向判断。均值差小于 3 LP 时描述为接近。隐藏分倾向由公开结算推测，游戏未提供精确 MMR。'));
   box.append(info);return box;
 }

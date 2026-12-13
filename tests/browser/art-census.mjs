@@ -42,6 +42,8 @@ async function check(theme,width,height,dpr){
         i.loading='eager'
         try{await i.decode()}catch{if(!i.naturalWidth&&i.src)broken.push(i.src)}
       }))
+      const scene=document.querySelector('.dream-garden-backdrop');
+      if(scene?.getClientRects().length && !scene.classList.contains('garden-ready'))broken.push('hidden backdrop')
       for(const el of document.querySelectorAll('[style]')){
         for(const [,u] of el.style.cssText.matchAll(/url\("([^"]+)"\)/g))list.push(u)
       }
@@ -72,10 +74,9 @@ async function check(theme,width,height,dpr){
   async function ready(path){
     await page.waitForFunction(path=>!window.wjBoot?.active&&document.querySelector('main')?.dataset.path==='/'+path&&!document.querySelector('main[aria-busy],.workspace-body[aria-busy]'),path)
     await inspect()
+    if(theme.startsWith('minimal-')&&!path.startsWith('settings'))await checkHorizon()
   }
-  await page.goto(base+'/#/')
-  await ready('')
-  if(theme.startsWith('minimal-')){
+  async function checkHorizon(){
     const view=await page.locator('.horizon-far,.horizon-near').evaluateAll(arcs=>arcs.map(arc=>{
       const img=arc.querySelector('img')
       const style=getComputedStyle(arc)
@@ -95,7 +96,7 @@ async function check(theme,width,height,dpr){
       assert.ok(view[0].opacity>0&&view[0].opacity<view[1].opacity,label()+' subdued left horizon')
       assert.notEqual(view[0].position,view[1].position,label()+' separate arcs')
       const [l,t,r,b]=view[0].bounds, [x,y,z,w]=view[1].bounds
-      const center=await page.locator('.minimal-horizon .home-words').evaluate(el=>{
+      const center=await page.locator('.minimal-horizon .home-words,.section-motto').evaluate(el=>{
         const box=el.getBoundingClientRect()
         return (box.left+box.right)/2
       })
@@ -109,6 +110,8 @@ async function check(theme,width,height,dpr){
       assert.notEqual(view[0].surface,view[1].surface,label()+' shadow on the near clouds only')
     }
   }
+  await page.goto(base+'/#/')
+  await ready('')
   for(const path of ['training','matches','reviews','heroes']){
     route=path+'-intro'
     await page.locator('.entry-'+path).click()
@@ -123,7 +126,7 @@ async function check(theme,width,height,dpr){
     await page.evaluate(()=>location.hash='#/')
     await ready('')
   }
-  for(const path of ['match/'+ids.at(-1),'reviews/insights','review/'+review,'hero/Sylas','hero/Sylas/lane','hero/Sylas/lane/Orianna',
+  for(const path of ['match/'+ids.at(-1),'reviews/insights','review/'+review,'hero/Sylas','hero/Sylas/lane','hero/Sylas/lane/Orianna','hero/Sylas/lane/top/Orianna',
     'hero/Sylas/build','hero/Sylas/build/top/burst/standard','settings','settings/profile','settings/connection']){
     route=path.split('/').slice(0,path.startsWith('review/')||path.startsWith('match/')?1:4).join('/')
     await page.evaluate(p=>location.hash='#/'+p,path)

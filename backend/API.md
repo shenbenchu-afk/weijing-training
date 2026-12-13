@@ -89,13 +89,17 @@ GET `/api/training-cycle?account=…` 返回 `{id,account,round,matchIds,slots,r
 
 ## 阅读及研究
 
-`GET /api/articles` 必传 account，可选 section、champion、opponent、matchId、q、page，返回 `{articles,page,hasMore}`，每页 20 篇。POST 同路径新增，PUT `/api/articles/:id` 按完整正文替换，DELETE 带 revision。GET 单篇包含 matches、matchIds、mediaIds、createdAt、updatedAt、date（北京时间）、status=completed。写入立即公开，只有 reviews 参与进度。编辑时漏传的引用会移除。
+`GET /api/articles` 必传 account，可选 section、champion、opponent、role、matchId、q、page，返回 `{articles,page,hasMore}`，每页 20 篇。POST 同路径新增，PUT `/api/articles/:id` 按完整正文替换，DELETE 带 revision。GET 单篇包含 matches、matchIds、mediaIds、createdAt、updatedAt、date（北京时间）、status=completed。写入立即公开，只有 reviews 参与进度。编辑时漏传的引用会移除。
 
 ```json
 {"account":"example_account","section":"reviews","title":"先锋团","format":"markdown","body":"## 决策\n先看兵线。","matchIds":["本站战绩 UUID"],"mediaIds":[]}
 ```
 
 title 至多 160 字，body 至多 180 KiB，format 默认 markdown，另可为 text。summary、source、version 可选。每篇最多关联同账号 12 场和 24 张图片。reviews 至少关联一场，insights 无分类，heroes 需 champion，matchups 需 champion 和 opponent。正文只存内容，图示和美术由当前主题处理。
+
+对位文章的 `role` 使用 top（上路）、jungle（打野）、mid（中路）、bot（下路）或 support（辅助）。新增时请明确传入，旧客户端省略时默认为中路，编辑时省略则保留原分路。同一对手可在不同分路分别保存多篇文章。旧记录读取时优先参考标题标注，再按已知的上路对位和中路默认值归类，不改动原文。传入明确的分路即可校正。
+
+对线目录使用 `GET /api/articles?account=…&section=matchups&champion=Sylas&view=lane`，可追加 `&role=mid`。每页最多 100 条，返回 id、title、opponent 和 role。按 hasMore 翻页，选中后再读正文。
 
 支持 Markdown 表格、公式源文本、mermaid、dot、graphviz、svg、chart、rift 围栏。拒绝正文 HTML、危险协议、事件属性、交互式图示及未经托管的图片。静态 SVG 仅允许基础图形围栏。前端仍应保持 Markdown-it 禁用 HTML、DOMPurify、严格图示沙箱和不执行不受信任指令的数学渲染。不得将正文直接插入 innerHTML。公式是否排版取决于前端阅读器。
 

@@ -50,14 +50,9 @@ export function createLibrary(signal){
       const hero=read('heroes/'+encodeURIComponent(champion),{},signal)
       const [base,articles,matchups,builds]=await Promise.all([hero,
         section==='article'?list(account,'heroes',{champion}):[],
-        section==='lane'?list(account,'matchups',{champion}):[],
+        section==='lane'?list(account,'matchups',{champion,view:'lane'}):[],
         account&&['build','lane'].includes(section)?pages('builds',{account,champion},signal):[]])
-      const opponents=new Map()
-      for(const note of matchups){
-        if(!opponents.has(note.opponent))opponents.set(note.opponent,{key:note.opponent,articles:[]})
-        opponents.get(note.opponent).articles.push(note)
-      }
-      return {...base,articles,opponents:[...opponents.values()],builds:builds.filter(b=>b.account===account)}
+      return {...base,articles,matchups,builds:builds.filter(b=>b.account===account)}
     }
   }
 }

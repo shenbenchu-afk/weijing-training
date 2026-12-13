@@ -1,35 +1,39 @@
 /* The painted rim is the only horizon. The stage frames it in home.js. */
 .home-star {
+  --entry-focus:#eecb94;background:#10192b;color:#fff8eb;
   padding-inline:clamp(45px,7vw,168px);padding-bottom:clamp(25px,5.8vh,88px);
   grid-template-rows:minmax(206px,1.3fr) minmax(200px,.7fr);
 }
+@media (height > 740px) { .home-star {padding-top:clamp(40px,6.5vh,105px)} }
 .home-star::before {
+  content:"";z-index:-2;pointer-events:none;position:absolute;inset:0;
   background:linear-gradient(0deg,#091428cc,transparent 56%),linear-gradient(180deg,#080f272e,transparent 39%);
 }
-.home-star .star-wallpaper {inset:50% auto auto 50%;transform:translate(-50%,-50%)}
-.home-star .star-heading .home-words {text-shadow:0 2px 4px #071132,0 1px 15px #0a1234,0 0 18px #0a1534}
-.home-star .star-heading .home-words::before {background:radial-gradient(ellipse closest-side,#08122cb5 30%,#09173690 66%,transparent);inset:-12px -60px}
-.home-star .star-heading .home-kicker {display:flex;align-items:center;justify-content:center;gap:12px}
+.home-star .star-wallpaper {position:absolute;z-index:-3;width:100%;height:100%;object-fit:cover;inset:50% auto auto 50%;transform:translate(-50%,-50%)}
+.home-star .star-heading .home-words {color:#fff8e9;padding:25px 18px;text-shadow:0 2px 4px #071132,0 1px 15px #0a1234,0 0 18px #0a1534}
+.home-star .star-heading .home-words::before {content:"";position:absolute;z-index:-1;background:radial-gradient(ellipse closest-side,#08122cb5 30%,#09173690 66%,transparent);inset:-12px -60px}
+.star-heading .home-title {font-family:StarHan,"Noto Serif SC",SimSun,serif;letter-spacing:.12em;font-weight:600}
+.star-heading .home-subtitle {font-family:StarHan,SimSun,serif;color:#fcf0e4;letter-spacing:.15em}
+.home-star .star-heading .home-kicker {font-family:Georgia,serif;color:#f0d9b4;letter-spacing:.21em;display:flex;align-items:center;justify-content:center;gap:12px}
 .home-star .home-kicker::before,.home-star .home-kicker::after {
   content:"";height:1px;width:clamp(16px,2.1vw,42px);
   background:linear-gradient(90deg,transparent,#e6d1adab);
 }
 .home-star .home-kicker::after {transform:rotate(180deg)}
 .home-star .home-links {
-  gap:clamp(8px,1.4vh,22px) clamp(30px,5vw,110px);border:0;box-shadow:none;background:none;
+  gap:clamp(8px,1.4vh,22px) clamp(30px,5vw,110px);
 }
 .home-star .home-entry {
   --starlight:#f0d4aa;
-  border:0;padding-inline:clamp(14px,1.5vw,36px);gap:clamp(16px,1.8vw,33px);isolation:isolate;
+  padding-inline:clamp(14px,1.5vw,36px);gap:clamp(16px,1.8vw,33px);isolation:isolate;
   background:linear-gradient(95deg,#0a162bd9,#17203bbd 65%,#17203945);
   transition:background-color .2s,box-shadow .2s;
 }
 .home-star .entry-matches {--starlight:#e9aed9}
 .home-star .entry-reviews {--starlight:#99e5cf}
 .home-star .entry-heroes {--starlight:#edcba6}
-.home-star .home-entry:nth-child(n){border:0}
 .home-star .home-entry::before,.home-star .home-entry::after {
-  content:"";position:absolute;inset:auto;transform:none;height:1px;pointer-events:none;
+  content:"";position:absolute;height:1px;pointer-events:none;
 }
 .home-star .home-entry::before {
   top:0;left:0;width:100%;
@@ -39,7 +43,7 @@
   bottom:0;left:0;width:85%;background:linear-gradient(90deg,#d5d6e133,transparent);
 }
 .home-star .home-entry:is(:hover,:focus-visible) {
-  background-color:#46608b38;box-shadow:inset 2px 0 var(--starlight);--entry-focus:var(--starlight);
+  background:#46608b38;box-shadow:inset 2px 0 var(--starlight);--entry-focus:var(--starlight);
 }
 .home-star .entry-art {
   position:relative;
@@ -56,6 +60,7 @@
 @media (prefers-reduced-motion:no-preference) {
   html[data-motion=full] .home-star .home-entry:is(:hover,:focus-visible) .emblem-star {transform:translateY(-2px) rotate(-4deg)}
 }
+.home-star .entry-copy strong {font-family:StarHan,SimSun,serif;font-weight:600;letter-spacing:.08em;color:#f8ecdd}
 .home-star .entry-copy>span {color:#e0e7f1}
 .home-star .entry-arrow {
   width:26px;height:26px;padding:4px;border:1px solid #c8cde475;border-radius:50%;
@@ -116,7 +121,6 @@
 .star-workspace .lib-star .lib-review-index,.star-workspace .lib-star .lib-read-layout,.star-workspace .lib-star .lib-build{grid-template-columns:minmax(0,1fr)}
 .star-workspace .lib-star .lib-index-bar{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 14px}
 .star-workspace .lib-star .lib-index-bar .lib-tabs{display:flex;flex-wrap:wrap;gap:2px}
-.star-workspace .lib-star .lib-index-bar .lib-search{width:min(100%,218px)}
 .star-workspace.workspace-reviews:has(.lib-review-index){--ledge:max(66%,780px)}
 .star-workspace .lib-star .lib-review-index{
   display:grid;grid-template-columns:clamp(112px,12vw,195px) minmax(0,1fr);align-items:start;
@@ -139,11 +143,8 @@
 .star-workspace .library-page{--page-pad:clamp(17px,1.7vw,34px)}
 .star-workspace .pf-root[data-skin=star] .pf-cycle-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
 .star-workspace .pf-root[data-skin=star] .pf-cycle-link{padding:9px;flex-wrap:wrap}
-.star-workspace .pf-root[data-skin=star] .pf-training-layout{grid-template-areas:"radar overview" "radar trend" "detail detail" "snap snap";grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-.star-workspace .pf-root .pf-overview .pf-stats{gap:12px}
-.star-workspace .pf-root .pf-overview .pf-stats>div+div{padding-left:12px}
 .star-workspace .lib-article-link{column-gap:clamp(8px,1.3vw,30px)}
-@media(max-width:1220px){.star-workspace{--inset:2vw}.star-workspace .pf-root .pf-stats strong{font-size:26px}}
+@media(max-width:1220px){.star-workspace{--inset:2vw}}
 
 /* Each reading surface borrows its edge light from the visible painting.
    The text side stays dense and the edge facing the scene lets colour through. */
