@@ -76,6 +76,7 @@ export async function oauthRoute(req,env){
     return json({resource,authorization_servers:[origin],scopes_supported:['mcp'],bearer_methods_supported:['header']})
   if(p==='/.well-known/oauth-authorization-server'&&req.method==='GET')return json({
     issuer:origin,authorization_endpoint:origin+'/oauth/authorize',token_endpoint:origin+'/oauth/token',
+    authorization_response_iss_parameter_supported:true,
     response_types_supported:['code'],grant_types_supported:['authorization_code','refresh_token'],scopes_supported:['mcp'],
     code_challenge_methods_supported:['S256'],token_endpoint_auth_methods_supported:env.MCP_CLIENT_SECRET?['client_secret_basic','client_secret_post']:['none']
   })
