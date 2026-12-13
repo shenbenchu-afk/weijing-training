@@ -15,14 +15,15 @@ const paths={
 function roleTabs(champion,groups,active){
   const nav=el('nav','lib-lane-roles');
   nav.setAttribute('aria-label','选择分路');
+  // Show only lanes that contain matchup articles for this champion.
   for(const [role,name] of Object.entries(ROLE_NAMES)){
     const count=groups.get(role)?.size||0;
+    if(!count)continue;
     const mark=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});
     mark.append(svg('path',{d:paths[role]}));
     const target=link('lib-lane-role','#/hero/'+champion+'/lane/'+role,mark,name,el('small','',String(count)));
     target.setAttribute('aria-label',name+'，'+count+' 名对位英雄');
     if(role===active)target.setAttribute('aria-current','page');
-    if(!count)target.classList.add('is-empty');
     nav.append(target);
   }
   return nav;
@@ -43,8 +44,11 @@ export function laneSelection(study,parts,head){
   const [opponent,articleId,extra]=scoped?rest:parts;
   if(extra)return null;
   const order=['mid',...Object.keys(ROLE_NAMES).filter(r=>r!=='mid')];
-  const role=scoped?requested:order.find(r=>opponent?
-    groups.get(r)?.get(opponent)?.some(a=>!articleId||a.id===articleId):groups.has(r))||'mid';
+  const requestedHasMatchup=scoped&&groups.has(requested)&&(!opponent||
+    groups.get(requested)?.get(opponent)?.some(a=>!articleId||a.id===articleId));
+  const matchingRole=opponent?order.find(r=>
+    groups.get(r)?.get(opponent)?.some(a=>!articleId||a.id===articleId)):null;
+  const role=requestedHasMatchup?requested:matchingRole||order.find(r=>groups.has(r))||'mid';
   const opponents=groups.get(role)||new Map();
   const key=opponent||opponents.keys().next().value;
   const articles=opponents.get(key)||[];
