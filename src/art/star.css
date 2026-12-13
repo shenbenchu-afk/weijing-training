@@ -229,6 +229,25 @@
 .comet-filament-body{stroke:currentColor;stroke-width:2.3;opacity:.93}
 .comet-filament-light{stroke:#fff5ff;stroke-width:1.25;stroke-dasharray:5 45;opacity:.96}
 .comet-filament-rim{stroke:color-mix(in srgb,currentColor 55%,white);stroke-width:1.05;stroke-dasharray:11 39}
+/* Light travels within the painted trails. Their silhouettes stay anchored. */
+@media (prefers-reduced-motion:no-preference) {
+  html[data-motion=full] .comet-train {
+    animation:comet-wake var(--period) ease-in-out var(--delay) infinite alternate;
+  }
+  html[data-motion=full] .sky-tail::before {
+    animation:comet-glow var(--period) ease-in-out var(--delay) infinite alternate;
+  }
+  html[data-motion=full] .comet-filament {
+    animation:comet-current calc(var(--period) * .68) linear var(--delay) infinite;
+  }
+  html[data-motion=full] .comet-filament-rim {
+    animation-duration:calc(var(--period) * .87);
+    animation-delay:calc(var(--delay) - 1.7s);
+  }
+}
+@keyframes comet-wake {from{opacity:.78} to{opacity:1}}
+@keyframes comet-glow {from{opacity:.55} to{opacity:.98}}
+@keyframes comet-current {from{stroke-dashoffset:0} to{stroke-dashoffset:100}}
 .sky-point{position:absolute;top:var(--y);left:var(--x);width:2px;height:2px;background:#eee5da;border-radius:50%;animation:star-twinkle 4.2s ease-in-out var(--delay) infinite alternate}
 .sky-streak{
   position:absolute;top:var(--entry);left:calc(100% + 12px);height:1px;width:64px;transform-origin:left center;
@@ -241,7 +260,8 @@
   from {transform:translate3d(0,0,0) rotate(var(--tilt))}
   39%, to {transform:translate3d(calc(-1 * var(--run)),var(--fall),0) rotate(var(--tilt))}
 }
-html[data-hidden=true] .sky-motion :is(.sky-point,.sky-streak){animation-play-state:paused!important}
+html[data-hidden=true] .sky-motion *,
+html[data-hidden=true] .sky-tail::before{animation-play-state:paused!important}
 html[data-motion=reduced] .sky-point{animation:none}
 html[data-motion=reduced] .sky-streak{display:none}
 @media(prefers-reduced-motion:reduce){.sky-point{animation:none}.sky-streak{display:none}}

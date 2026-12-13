@@ -14,19 +14,23 @@ async function verifyStarHomeMotion(viewport) {
   const mobile=viewport.width<900;
   const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'});
   try {
-    await page.addInitScript(()=>localStorage.setItem('unfinished.v3.preferences',JSON.stringify({theme:'star'})));
+    await page.addInitScript(()=>{
+      if (!localStorage.getItem('unfinished.v3.preferences')) localStorage.setItem('unfinished.v3.preferences',JSON.stringify({theme:'star'}));
+    });
     await page.goto(base+'/#/');
-    await page.waitForFunction(()=>document.querySelector('.home-star .sky-motion') && !window.wjBoot?.active);
-    const result=await page.locator('.sky-motion').evaluate(async sky=>{
+    const waitForSky=()=>page.waitForFunction(()=>document.querySelector('.home-star .sky-motion') && !window.wjBoot?.active);
+    await waitForSky();
+    const sampleSky=()=>page.locator('.sky-motion').evaluate(async sky=>{
       const tails=[...sky.querySelectorAll('.sky-tail')];
       const streak=sky.querySelector('.sky-streak');
       const moving=streak?.getAnimations().some(animation=>animation.playState==='running');
       const bounds=sky.getBoundingClientRect();
-      const animations=sky.getAnimations({subtree:true});
+      const mode=document.documentElement.dataset.motion;
+      const animations=sky.getAnimations({subtree:true}).filter(animation=>animation.playState==='running');
       for(const animation of animations) animation.pause();
       await Promise.all(animations.map(animation=>animation.ready));
       // Sample the full cycle without making the test wait for each flight.
-      const frames=[0,.16,.32,.75,.99].map(phase=>{
+      const frames=(mode==='full'?[0,.16,.32,.75,.99]:[0]).map(phase=>{
         for(const animation of animations) {
           const {delay,duration}=animation.effect.getTiming();
           animation.currentTime=delay+duration*phase;
@@ -37,20 +41,53 @@ async function verifyStarHomeMotion(viewport) {
             const trail=tail.querySelector('.comet-train');
             const visible=trail?.checkVisibility({opacityProperty:true,visibilityProperty:true}) &&
               head.left>=bounds.left && head.right<=bounds.right && head.top>=bounds.top && head.bottom<=bounds.bottom;
-            return [head.x,head.y,visible];
+            const wake=trail.getBoundingClientRect();
+            const highlight=trail.querySelector('.comet-filament-light');
+            return {
+              bounds:[head.x,head.y,head.width,head.height,wake.x,wake.y,wake.width,wake.height],
+              visible,
+              highlight:getComputedStyle(highlight).strokeDashoffset,
+              halo:getComputedStyle(tail,'::before').opacity,
+              wake:getComputedStyle(trail).opacity
+            };
           }),
           streakX:streak?.getBoundingClientRect().left
         };
       });
-      return {frames,moving,width:bounds.width,mode:document.documentElement.dataset.motion};
+      for(const animation of animations) animation.play();
+      return {frames,moving,width:bounds.width,mode,running:animations.length};
     });
+    const result=await sampleSky();
     assert.equal(result.mode,'full');
     const stars=result.frames[0].stars;
     assert.equal(stars.length,4);
-    assert.ok(stars.every(([, ,visible])=>visible),'四道常驻流星的星头和尾迹应可见');
-    for(const frame of result.frames) assert.deepEqual(frame.stars,stars,'常驻流星应固定在画面里');
+    for(const frame of result.frames) {
+      assert.deepEqual(frame.stars.map(star=>star.bounds),stars.map(star=>star.bounds),'四道常驻流星的星头和尾迹应固定在画面里');
+      assert.ok(frame.stars.every(star=>star.visible && Number(star.halo)>0 && Number(star.wake)>0),'星头和尾迹应持续可见');
+    }
+    for(const index of stars.keys()) {
+      for(const field of ['highlight','halo','wake']) {
+        const values=result.frames.map(frame=>frame.stars[index][field]);
+        assert.ok(new Set(values).size>1,`第 ${index+1} 道流星应保留 ${field} 光效`);
+      }
+    }
     const positions=result.frames.map(frame=>frame.streakX);
     assert.ok(result.moving && Math.max(...positions)-Math.min(...positions)>result.width,'过境流星应划过画面');
+    const verifyReduced=async()=>{
+      await page.waitForFunction(()=>document.documentElement.dataset.motion==='reduced');
+      const reduced=await sampleSky();
+      assert.equal(reduced.running,0,'减少动态效果时天空应静止');
+      assert.deepEqual(reduced.frames[0].stars.map(star=>star.bounds),stars.map(star=>star.bounds));
+      assert.ok(reduced.frames[0].stars.every(star=>star.visible && Number(star.halo)>0 && Number(star.wake)>0));
+      assert.equal(await page.locator('.sky-streak').first().isVisible(),false);
+    };
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await verifyReduced();
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.evaluate(()=>localStorage.setItem('unfinished.v3.preferences',JSON.stringify({theme:'star',reduceMotion:true})));
+    await page.reload();
+    await waitForSky();
+    await verifyReduced();
   } finally {await page.close();}
 }
 
