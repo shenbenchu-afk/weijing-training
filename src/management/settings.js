@@ -155,6 +155,22 @@ function revoke(ctx,key,owner,removed){
     dialog.close();removed();tell('密钥已撤销。');
   },view.cancel);
 }
+const oauthStages={
+  pending:'已发出授权码，等待客户端换取令牌',
+  expired:'授权码已过期，未完成令牌交换',
+  unexpected_secret:'客户端应选择 none，并清空 OAuth 客户端密钥',
+  invalid_client:'客户端 ID 或认证方式不匹配',
+  mixed_auth:'客户端同时提交了两种认证方式',
+  duplicate:'客户端重复提交了授权参数',
+  invalid_scope:'授权范围应为 mcp',
+  unsupported_grant_type:'客户端提交的授权类型不受支持',
+  resource:'请求的 MCP 地址与授权地址不一致',
+  redirect:'客户端回调地址与授权时不一致',
+  verifier:'PKCE 验证失败，请从客户端重新发起关联',
+  server_error:'服务端签发令牌失败',
+  token:'已签发访问令牌，等待客户端读取工具',
+  tools:'客户端已请求工具列表'
+};
 export function mcpSettings(ctx) {
   if(!ctx.can('mcp:manage'))return null;
   const panel=el('section','mcp-settings');
@@ -172,8 +188,13 @@ export function mcpSettings(ctx) {
       }));
       remove.setAttribute('aria-label','撤销 '+key.name);
       const stamp=new Date(key.createdAt).toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'});
-      list.append(el('div','mcp-key',el('strong','',key.name),el('code','','•••• '+key.suffix),
-        el('span','key-scope',scopeName(key.scope)),el('time','',stamp),remove));
+      const row=el('div','mcp-key',el('strong','',key.name),el('code','','•••• '+key.suffix),
+        el('span','key-scope',scopeName(key.scope)),el('time','',stamp),remove);
+      if(Object.hasOwn(oauthStages,key.oauthStage)){
+        const when=new Date(key.oauthAt).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+        row.append(el('div','key-connection','OAuth · '+when+' · '+oauthStages[key.oauthStage]));
+      }
+      list.append(row);
     }
   }
   const create=btn('solid-action','创建密钥',()=>newKey(ctx,create,key=>{keys.unshift(key);paint();ctx.changed('keys');}),'plus');
@@ -187,7 +208,7 @@ export function mcpSettings(ctx) {
       keys=data.keys;
       panel.replaceChildren(el('h3','','MCP 连接地址'),copyLine(data.endpoint,'MCP 连接地址','复制地址'),
         el('h3','','同步助手网站地址'),copyLine(location.origin,'同步助手网站地址','复制地址'),
-        el('div','mcp-heading',el('h3','','授权密钥'),count,create),list);
+        el('div','mcp-heading',el('h3','','授权密钥'),count,btn('manage-text','刷新状态',read,'refresh'),create),list);
       paint();
     }catch(error){
       if(active&&token===latest)panel.replaceChildren(el('p','admin-hint',error.message),btn('quiet-action','重新读取',read,'refresh'));

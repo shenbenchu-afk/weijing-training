@@ -86,7 +86,10 @@ export async function sessionRoute(req,env,actor,path){
 export async function credentialsRoute(req,env,path){
   const base='/api/admin/mcp'
   if(req.method==='GET'&&path===base){
-    const keys=await all(env,'SELECT id,name,scope,suffix,created_at AS createdAt FROM credentials ORDER BY created_at DESC')
+    const keys=await all(env,`SELECT c.id,c.name,c.scope,c.suffix,c.created_at AS createdAt,
+      CASE WHEN s.stage='pending' AND s.code_expires<=? THEN 'expired' ELSE s.stage END AS oauthStage,
+      s.updated_at AS oauthAt FROM credentials c LEFT JOIN oauth_status s ON s.credential=c.id
+      ORDER BY c.created_at DESC`,Date.now())
     return json({endpoint:env.MCP_ENDPOINT||new URL(req.url).origin+'/mcp',keys})
   }
   if(req.method==='POST'&&path===base+'/keys'){
@@ -99,7 +102,12 @@ export async function credentialsRoute(req,env,path){
     return json({key,secret},201)
   }
   if(req.method==='DELETE'&&/^\/api\/admin\/mcp\/keys\/[\w-]+$/.test(path)){
-    if(!(await run(env,'DELETE FROM credentials WHERE id=?',path.split('/').pop())).meta.changes)fail(404,'not_found','密钥不存在。')
+    const keyId=path.split('/').pop()
+    const [,removed]=await env.DB.batch([
+      stmt(env,'DELETE FROM oauth_status WHERE credential=?',keyId),
+      stmt(env,'DELETE FROM credentials WHERE id=?',keyId)
+    ])
+    if(!removed.meta.changes)fail(404,'not_found','密钥不存在。')
     return json(null,204)
   }
   fail(404,'not_found','密钥接口不存在。')

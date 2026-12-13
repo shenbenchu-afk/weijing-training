@@ -162,7 +162,7 @@ try{
   await guest.keyboard.press('Escape')
   await go(desk,'settings/connection')
   for(const scope of ['read','read_write','sync']){
-    await desk.locator('.mcp-heading button').click()
+    await desk.getByRole('button',{name:'创建密钥',exact:true}).click()
     await desk.locator('input[name=keyName]').fill('临时-'+scope)
     await desk.locator('input[name=scope][value='+scope+']').check()
     await desk.locator('.manage-dialog .solid-action').click()

@@ -129,7 +129,11 @@ export async function handleMcp(req,env,actor,business){
     serverInfo:{name:'weijing-training',version:'1.0.0'},capabilities:{tools:{listChanged:false}}})
   if(method==='ping')return success({})
   const allowed=t=>t&&(t.method==='GET'||actor.scope==='read_write')
-  if(method==='tools/list')return success({tools:[...registry.values()].filter(allowed).map(({method,route,...entry})=>entry)})
+  if(method==='tools/list'){
+    if(actor.oauth)await env.DB.prepare("UPDATE oauth_status SET stage='tools',updated_at=? WHERE credential=? AND stage='token'")
+      .bind(Date.now(),actor.id).run()
+    return success({tools:[...registry.values()].filter(allowed).map(({method,route,...entry})=>entry)})
+  }
   if(method!=='tools/call')return error(-32601,'Method not found')
   const t=registry.get(params.name),args=params.arguments===undefined?{}:params.arguments
   if(!allowed(t))return error(-32602,'无此工具或密钥无权调用。')

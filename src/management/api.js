@@ -96,7 +96,8 @@ export function managementClient({onExpired=()=>{},transport=fetch}={}) {
     async mcp(){
       const {endpoint,keys}=await request('admin/mcp');
       if(!Array.isArray(keys)||typeof endpoint!=='string')throw new ManagementError(502,'无法读取授权列表。');
-      return {endpoint,keys:keys.map(({id,name,scope,createdAt,suffix})=>({id,name,scope,createdAt,suffix}))};
+      return {endpoint,keys:keys.map(({id,name,scope,createdAt,suffix,oauthStage,oauthAt})=>
+        ({id,name,scope,createdAt,suffix,oauthStage,oauthAt}))};
     },
     createKey:(name,scope)=>request('admin/mcp/keys','POST',{name,scope}),
     revokeKey:id=>request('admin/mcp/keys/'+encodeURIComponent(id),'DELETE')
