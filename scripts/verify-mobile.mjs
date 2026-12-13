@@ -81,6 +81,14 @@ async function verify(theme) {
         assert.equal(await loc('.horizon-far').isVisible(),false,theme+' '+width+' 手机首页隐藏左弧');
         assert.equal(await loc('.horizon-near').isVisible(),true,theme+' '+width+' 手机首页保留右弧');
       }
+      if(path==='hero/Sylas/lane') {
+        const inset=await loc('.lib-lane-note .lib-prose').evaluate(body=>{
+          const card=body.closest('.lib-lane-note').getBoundingClientRect();
+          const text=body.getBoundingClientRect();
+          return Math.min(text.left-card.left,card.right-text.right);
+        });
+        assert.ok(inset>=14,theme+' '+width+' 对线正文贴边 '+inset+'px');
+      }
       const issues=await page.evaluate(()=>{
         const bad=[],root=document.documentElement;
         if(root.scrollWidth>root.clientWidth+1)

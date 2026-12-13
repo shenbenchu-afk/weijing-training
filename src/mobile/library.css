@@ -229,7 +229,7 @@
 #main :is(.lib-minimal-dark,.lib-minimal-light) .lib-hero-head { padding: 0; border: 0 }
 #main .lib-lane-layout { grid-template-columns: minmax(0,1fr) }
 #main .lib-lane-layout > :is(.lib-lane-index,.lib-lane-note) { grid-area: auto; padding: var(--page-pad) }
-#main :is(.lib-minimal-dark,.lib-minimal-light) .lib-lane-layout > .lib-panel { padding-inline: 0 }
+#main :is(.lib-minimal-dark,.lib-minimal-light) .lib-lane-layout > .lib-lane-index { padding-inline: 0 }
 #main .lib-lane-index .lib-section-head { margin-bottom: 8px; padding-bottom: 7px }
 #main .lib-lane-index .lib-section-head h2 { font-size: 17px }
 #main .lib-lane-roles {padding-top:5px}
