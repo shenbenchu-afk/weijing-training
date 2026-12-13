@@ -10,6 +10,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
+using Microsoft.Win32.SafeHandles;
 using Row=System.Collections.Generic.Dictionary<string,object>;
 
 namespace Wj {
@@ -25,6 +26,13 @@ namespace Wj {
 
         [DllImport("iphlpapi.dll")]
         static extern uint GetExtendedTcpTable(IntPtr table, ref int size, bool order, int family, int tableClass, uint reserved);
+        const uint ProcessQueryLimitedInformation=0x1000;
+        [DllImport("kernel32.dll")]
+        static extern SafeProcessHandle OpenProcess(uint access,bool inherit,int pid);
+        [DllImport("kernel32.dll")]
+        static extern bool ProcessIdToSessionId(int pid,out int session);
+        [DllImport("kernel32.dll",CharSet=CharSet.Unicode,ExactSpelling=true,SetLastError=true)]
+        static extern bool QueryFullProcessImageNameW(SafeProcessHandle process,uint flags,StringBuilder path,ref int size);
 
         // Match the IPv4 listener to the verified client process. Never send to an unchecked port.
         static int Owner(int port) {
@@ -48,13 +56,28 @@ namespace Wj {
                 return verified;
             } finally { Marshal.FreeHGlobal(table); }
         }
-        static string DirectoryOf(int pid) {
+        internal static string SessionImagePath(int pid) {
             if(pid<=0) return null;
-            using(var process=Process.GetProcessById(pid)) {
-                if(process.SessionId!=Process.GetCurrentProcess().SessionId ||
-                    !new[]{"LeagueClient","LeagueClientUx"}.Contains(process.ProcessName,StringComparer.OrdinalIgnoreCase)) return null;
-                return Path.GetDirectoryName(process.MainModule.FileName);
+            using(var handle=OpenProcess(ProcessQueryLimitedInformation,false,pid))
+            using(var current=Process.GetCurrentProcess()) {
+                int session;
+                if(handle.IsInvalid||!ProcessIdToSessionId(pid,out session)||session!=current.SessionId) return null;
+                // Some client builds allow image-path queries but deny main-module enumeration.
+                for(int capacity=512;capacity<=32768;capacity*=2) {
+                    var path=new StringBuilder(capacity);
+                    int size=capacity;
+                    if(QueryFullProcessImageNameW(handle,0,path,ref size)) return path.ToString();
+                    if(Marshal.GetLastWin32Error()!=122) return null;
+                }
+                return null;
             }
+        }
+        internal static string DirectoryOf(int pid) {
+            var path=SessionImagePath(pid);
+            var name=Path.GetFileName(path);
+            if(!String.Equals(name,"LeagueClient.exe",StringComparison.OrdinalIgnoreCase) &&
+                !String.Equals(name,"LeagueClientUx.exe",StringComparison.OrdinalIgnoreCase)) return null;
+            return Path.GetDirectoryName(path);
         }
         LocalClient(int pid,int number,string password) {
             directory=DirectoryOf(pid);

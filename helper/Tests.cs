@@ -307,6 +307,10 @@ namespace Wj {
                 else if(args.Length==1&&args[0]=="--settlements") OfflineSettlement();
                 else {
                     Mappings(); RankChecks();
+                    using(var current=System.Diagnostics.Process.GetCurrentProcess()) {
+                        Assert(String.Equals(LocalClient.SessionImagePath(current.Id),Application.ExecutablePath,StringComparison.OrdinalIgnoreCase),"limited-access image path in current session");
+                        Assert(LocalClient.DirectoryOf(current.Id)==null,"only League client executables may own the game endpoint");
+                    }
                     Assert(Site.Normalize("https://example.invalid/")=="https://example.invalid","origin");
                     Reject(()=>Site.Normalize("http://example.invalid"),"external HTTP");
                     Reject(()=>Site.Normalize("https://example.invalid/path"),"base path");
