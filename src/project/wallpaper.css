@@ -82,10 +82,16 @@ html[data-theme=project]:has(body[data-route=training]) {scrollbar-gutter:auto}
 }
 .pj-wall-album:popover-open {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
 .pj-wall-album::backdrop {background:#010609b3;backdrop-filter:blur(6px)}
+.pj-wall-album[aria-busy]:popover-open {
+  width:auto;grid-template-columns:1fr;animation:none;
+  padding:18px 32px;color:#e7f2f3;font:500 14px/1.5 var(--body);letter-spacing:.12em;
+}
+.pj-wall-album[aria-busy]::before {content:'正在加载壁纸…'}
+.pj-wall-album[aria-busy] .pj-wall-item {display:none}
 .pj-wall-album .pj-wall-item {
   display:grid;align-items:end;position:relative;isolation:isolate;
   padding:0;overflow:hidden;aspect-ratio:16/9;
-  background:#0b1419;color:inherit;border:0;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--ink-light) 19%,#0b1419),#0b1419 70%);color:inherit;border:0;
   border-radius:3px;
 }
 .pj-wall-item>img,.pj-wall-item::before {

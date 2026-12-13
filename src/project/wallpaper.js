@@ -1,6 +1,6 @@
 import {el,icon,tell} from '../ui.js';
 import {attachWeather} from './weather.js';
-import {transmit} from './signal.js';
+import {prepareScene,transmit} from './signal.js';
 
 import {paintings, prefKey, artURL, savedIndex} from './gallery.js';
 
@@ -99,6 +99,7 @@ export function trainingWall(ctx,fragment,body) {
   const first=new Image();
   first.fetchPriority='high';
   first.src=artURL(paintings[index][0]);
+  if(!window.wjBoot?.active)ctx.waitFor(prepareScene(first));
   show(index,first);
   const cancelEntry=transmit(scene,first,null,.7);
   if(cancelEntry)ctx.onCleanup(cancelEntry);
@@ -109,10 +110,14 @@ export function trainingWall(ctx,fragment,body) {
     ignoreClick=!!document.querySelector('#header .header-popover, :popover-open');
   };
   hit.onclick=e=>{if (!e.detail || !ignoreClick) setClean(!clean);ignoreClick=false;};
-  picker.addEventListener('beforetoggle',e=>{
-    if (e.newState!=='open' || picker.childElementCount) return;
-    paintings.forEach(([id,name],i)=>{
+  // Load only thumbnails on intent. Keep native popover dismissal and focus
+  // even when the connection is too slow to show the sheet on first click.
+  async function prepareAlbum(){
+    if (picker.childElementCount || signal.aborted) return;
+    picker.setAttribute('aria-busy','true');
+    const thumbs=paintings.map(([id,name],i)=>{
       const thumb=new Image();
+      thumb.onerror=()=>{thumb.hidden=true;};
       thumb.src=artURL('thumbs/'+id);
       thumb.alt='';thumb.draggable=false;
       const choice=button('pj-wall-item',name,thumb);
@@ -121,12 +126,24 @@ export function trainingWall(ctx,fragment,body) {
       choice.setAttribute('aria-pressed',String(i===index));
       choice.onclick=()=>{picker.hidePopover();update(i);select.focus({preventScroll:true});};
       picker.append(choice);
+      return thumb;
     });
+    await prepareScene(...thumbs);
+    if(signal.aborted)return;
+    picker.removeAttribute('aria-busy');
+    if(picker.matches(':popover-open'))picker.children[index]?.focus({preventScroll:true});
+  }
+  if(navigator.onLine && !navigator.connection?.saveData){
+    select.addEventListener('pointerenter',prepareAlbum,{once:true,signal});
+    select.addEventListener('focus',prepareAlbum,{once:true,signal});
+  }
+  picker.addEventListener('beforetoggle',e=>{
+    if(e.newState==='open')prepareAlbum();
   });
   picker.addEventListener('toggle',()=>{
     const open=picker.matches(':popover-open');
     select.setAttribute('aria-expanded',String(open));
-    if (open) picker.children[index]?.focus({preventScroll:true});
+    if (open && !picker.hasAttribute('aria-busy')) picker.children[index]?.focus({preventScroll:true});
   });
   document.addEventListener('keydown',event=>{
     if(event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey ||

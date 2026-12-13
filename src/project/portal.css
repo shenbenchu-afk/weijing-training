@@ -106,6 +106,10 @@ html[data-theme=project]:has(body[data-route=archive]) {scrollbar-gutter:auto}
   background:linear-gradient(90deg,#fff9,transparent);
 }
 .pj-welcome:active .pj-message {color:#ffc7b3}
+.pj-welcome[aria-busy],#main[aria-busy] .pj-stage a {cursor:progress}
+.pj-welcome[aria-busy] .pj-prompt::after {
+  background:linear-gradient(90deg,var(--burn),#ffc7b3 55%,transparent);
+}
 .pj-choices {position:absolute;inset:0;pointer-events:none}
 .pj-choices[aria-hidden=true] {visibility:hidden;opacity:0}
 .pj-zone {

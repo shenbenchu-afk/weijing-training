@@ -451,6 +451,59 @@ async function business(page) {
   assert.equal(await page.locator('.pf-tabs [aria-pressed=true]').textContent(),'已复盘');
 }
 
+async function slowArtwork(page) {
+  const art=['clash','twilight','akali','thumbs/yi'];
+  const gates=new Map(art.map(id=>[id,Promise.withResolvers()]));
+  await page.route('**/public/assets/project/**',async route=>{
+    const id=new URL(route.request().url()).pathname.split('/project/')[1].replace(/\.webp$/,'');
+    const gate=gates.get(id);
+    if(gate)await gate.promise;
+    await route.continue();
+  });
+  try {
+    await page.goto(base+'/#/',{waitUntil:'domcontentloaded'});
+    await ready(page,'');
+    const welcome=page.locator('.pj-welcome');
+    await welcome.press('Enter');
+    await page.locator('.pj-welcome[aria-busy]').waitFor();
+    assert.ok(await page.locator('.pj-overdrive').isVisible());
+    assert.equal(await page.locator('.pj-choices').isVisible(),false);
+    await page.keyboard.press('Escape');
+    assert.equal(await welcome.getAttribute('aria-busy'),null);
+    await welcome.click();
+    gates.get('clash').resolve();
+    await page.locator('.pj-skyline[data-open=true]').waitFor();
+    assert.ok(await page.locator('.pj-clash').evaluate(img=>img.naturalWidth>0));
+    await page.locator('.pj-archive .pj-link').click();
+    await page.locator('main[aria-busy] .pj-clash').waitFor();
+    assert.equal(await page.locator('.pj-vault').count(),0);
+    gates.get('twilight').resolve();
+    await ready(page,'archive');
+    assert.ok(await page.locator('.pj-twilight').evaluate(img=>img.naturalWidth>0));
+    const firstWall=page.waitForRequest('**/project/akali.webp');
+    await page.evaluate(()=>{location.hash='#/training';});
+    await firstWall;
+    assert.equal(await page.locator('.pj-instrument').count(),0);
+    gates.get('akali').resolve();
+    await ready(page,'training');
+    assert.ok(await page.locator('.pj-wall-art').evaluate(img=>img.naturalWidth>0));
+    const open=page.locator('.pj-wall-select'),sheet=page.locator('.pj-wall-album');
+    await open.click();
+    await page.locator('.pj-wall-album[aria-busy]:popover-open').waitFor();
+    assert.equal(await sheet.locator('.pj-wall-item:visible').count(),0);
+    await page.keyboard.press('Escape');
+    await sheet.waitFor({state:'hidden'});
+    gates.get('thumbs/yi').resolve();
+    await page.locator('.pj-wall-album:not([aria-busy])').waitFor({state:'attached'});
+    assert.equal(await sheet.isVisible(),false,'关闭后不得自行重新展开');
+    await open.click();
+    await sheet.locator('.pj-wall-item[aria-pressed=true]:focus').waitFor();
+    assert.equal(await sheet.locator('.pj-wall-item:visible img').evaluateAll(images=>images.filter(i=>i.naturalWidth>0).length),12);
+  } finally {
+    for(const gate of gates.values())gate.resolve();
+  }
+}
+
 async function portal(page) {
   const stage=page.locator('.pj-stage');
   const box=async (name)=>{
@@ -681,6 +734,7 @@ try {
   await run('壁纸、风机、图集、弹窗与栏目横幅的开关和绘制回收',{reducedMotion:'no-preference'},sceneLifecycle);
   await run('复盘目录、键盘跳转、关联对局和窄屏阅读',{},readingIndex);
   await run('英雄研究与战斗档案按主题隔离',{theme:'minimal-dark'},routes);
+  await run('慢网下封面、双入口、战斗档案、训练和壁纸选择完整呈现',{serviceWorkers:'block'},slowArtwork);
   for(const [width,height] of [[900,720],[1366,768],[1920,1080],[2560,1080]]){
     await run('首页与战斗档案的分区点击、键盘操作及返回 '+width+'×'+height,
       {width,height,reducedMotion:width===1366?'no-preference':'reduce'},portal);

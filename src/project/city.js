@@ -1,7 +1,7 @@
 import {flight} from './shuttle.js';
 import {el} from '../ui.js';
 import {spot,streak,trace,interference,flare,width,height} from './light.js';
-import {transmit} from './signal.js';
+import {prepareScene,transmit} from './signal.js';
 
 const ramps=[
   [903,365,969,351,1051,348,1132,359,1201,387,1244,423],
@@ -61,6 +61,7 @@ export function illuminate(ctx,heading) {
   const blue=ctx.section==='reviews';
   const plate=new Image();
   plate.src='/public/assets/project/'+(blue?'harbor':'chapters')+'.webp';
+  if(!window.wjBoot?.active)ctx.waitFor(prepareScene(plate));
   const canvas=el('canvas','pj-city');canvas.setAttribute('aria-hidden','true');
   heading.prepend(canvas);
   const g=canvas.getContext('2d');

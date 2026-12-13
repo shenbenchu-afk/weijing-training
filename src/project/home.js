@@ -1,7 +1,7 @@
 import {el, icon, link} from '../ui.js';
 import {arrow, mouse} from './marks.js';
 import {attachAtmosphere} from './light.js';
-import {transmit} from './signal.js';
+import {prepareScene,transmit} from './signal.js';
 
 const names = {training:'训练首页', archive:'战斗档案', matches:'排位记录', reviews:'复盘中心'};
 const art = '/public/assets/project/';
@@ -51,16 +51,19 @@ function cover(stage, state, signal) {
   const menu = el('nav','pj-choices',entrance('training'),entrance('archive'));
   menu.setAttribute('aria-label','源计划 · A-01');
   stage.append(welcome,menu);
-  const fit = fitSplit(stage, stage.querySelector('.pj-scene'),signal);
+  const scene=stage.querySelector('.pj-scene');
+  const cover=scene.querySelector('.pj-overdrive'),duel=scene.querySelector('.pj-clash');
+  const fit=fitSplit(stage,scene,signal);
+  let request=0;
 
   function reveal(open) {
+    ++request;
+    welcome.removeAttribute('aria-busy');
     state.revealed = open;
     stage.dataset.open = String(open);
     stage.classList.toggle('pj-cutting',open && stage.isConnected);
     if (stage.isConnected) {
       if (open) fit();
-      const scene=stage.querySelector('.pj-scene');
-      const cover=scene.querySelector('.pj-overdrive'),duel=scene.querySelector('.pj-clash');
       transmit(scene,open?duel:cover,open?cover:duel,open?1:.75);
     }
     if (open && navigator.onLine && !navigator.connection?.saveData && !stage.dataset.hinted) {
@@ -76,15 +79,20 @@ function cover(stage, state, signal) {
   // Synchronize the initial transmission hiccup with the logotype.
   welcome.querySelector('.pj-lockup').addEventListener('animationstart',event=>{
     if (event.animationName!=='pj-glitch' || state.revealed) return;
-    const scene=stage.querySelector('.pj-scene');
-    transmit(scene,scene.querySelector('.pj-overdrive'),null,.53);
+    transmit(scene,cover,null,.53);
   },{signal});
-  welcome.addEventListener('click',event=>{
+  welcome.addEventListener('click',async event=>{
+    if (welcome.hasAttribute('aria-busy')) return;
+    const ticket=++request;
+    welcome.setAttribute('aria-busy','true');
+    duel.fetchPriority='high';
+    await prepareScene(duel);
+    if (signal.aborted || ticket!==request) return;
     reveal(true);
     if (event.detail===0) menu.querySelector('a').focus({preventScroll:true});
-  });
+  },{signal});
   document.addEventListener('keydown',event=>{
-    if (event.key==='Escape' && state.revealed && !document.querySelector('.header-popover')) {
+    if (event.key==='Escape' && (state.revealed || welcome.hasAttribute('aria-busy')) && !document.querySelector('.header-popover')) {
       reveal(false);
       welcome.focus({preventScroll:true});
     }
@@ -132,6 +140,10 @@ export function projectHome(ctx, state) {
     const stop=transmit(scene,scene.querySelector('.pj-twilight'),null,.92);
     if(stop)ctx.onCleanup(stop);
   } else cover(stage,state,events.signal);
+  if (!window.wjBoot?.active) {
+    const visible=vault?'.pj-twilight':state.revealed?'.pj-clash':'.pj-overdrive, .pj-logotype';
+    ctx.waitFor(prepareScene(...stage.querySelectorAll(visible)));
+  }
   // Dismissing a theme picker should not also activate a full-screen link.
   let dismissOnly=false;
   stage.addEventListener('pointerdown',()=>{

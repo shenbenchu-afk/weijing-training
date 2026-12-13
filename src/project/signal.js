@@ -6,6 +6,16 @@ const width=960, height=540;
 const running=new WeakMap();
 const enabled=()=>!document.hidden && document.documentElement.dataset.motion==='full';
 
+// Keep the previous scene while the next one decodes. A slow or unavailable
+// decorative image must never hold the controls hostage. Initial navigation
+// has its own loading screen with retry support.
+export function prepareScene(...images) {
+  let timer;
+  const limit=new Promise(resolve=>{timer=setTimeout(resolve,3000);});
+  const ready=Promise.allSettled(images.map(image=>image.decode()));
+  return Promise.race([ready,limit]).finally(()=>clearTimeout(timer));
+}
+
 function plane() {
   const canvas=document.createElement('canvas');
   canvas.width=width;
