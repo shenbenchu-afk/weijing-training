@@ -80,26 +80,31 @@ function historyWindow(history,{historyStart:requestedStart, historyEnd:requeste
 // missing version labels leaves all rank series empty, as in the PC report.
 async function rankReferences(env,filters,summary,asOf) {
   const {region,hero,position,range} = filters;
-  const rows = !summary.version ? [] : await all(env,`
+  const rows = await all(env,`
     WITH refs AS (
       SELECT id, data, row_number() OVER (
         PARTITION BY json_extract(data,'$.rank')
-        ORDER BY json_extract(data,'$.date') DESC, json_extract(data,'$.updatedAt') DESC, id DESC
+        ORDER BY CASE WHEN json_extract(data,'$.kind')='external-reference' THEN 1 ELSE 0 END, CASE WHEN json_extract(data,'$.position')=? THEN 0 ELSE 1 END, json_extract(data,'$.date') DESC, json_extract(data,'$.updatedAt') DESC, id DESC
       ) AS seq
       FROM benchmarks
-      WHERE region=? AND json_extract(data,'$.version')=? AND json_extract(data,'$.date')<=?
-      AND json_extract(data,'$.hero')=? AND json_extract(data,'$.position')=?
-      AND (json_extract(data,'$.range') IS NULL OR json_extract(data,'$.range')=?)
-      AND (json_extract(data,'$.season') IS NULL OR json_extract(data,'$.season')=?)
+      WHERE json_extract(data,'$.date')<=? AND (
+      (coalesce(json_extract(data,'$.kind'),'strict')='strict' AND region=? AND json_extract(data,'$.version')=?
+       AND json_extract(data,'$.hero')=? AND json_extract(data,'$.position')=?
+       AND (json_extract(data,'$.range') IS NULL OR json_extract(data,'$.range')=?)
+       AND (json_extract(data,'$.season') IS NULL OR json_extract(data,'$.season')=?))
+      OR (json_extract(data,'$.kind')='external-reference' AND json_extract(data,'$.aggregation')='source-aggregate'
+       AND json_extract(data,'$.hero')=? AND (json_extract(data,'$.position')=? OR json_extract(data,'$.position')='all')
+       AND (json_extract(data,'$.range') IS NULL OR json_extract(data,'$.range')=?)
+       AND (json_extract(data,'$.season') IS NULL OR json_extract(data,'$.season')=?)))
     ) SELECT refs.id, refs.data, v.revision FROM archive_version v
       LEFT JOIN refs ON refs.seq=1 WHERE v.id=1`,
-    region, summary.version, iso(Date.parse(asOf)+8*3600000).slice(0,10), hero, position, range, summary.season);
-  if (summary.version) checkRevision(summary.dataRevision,rows[0]?.revision);
+    position, iso(Date.parse(asOf)+8*3600000).slice(0,10), region, summary.version??null, hero, position, range, summary.season??null, hero, position, range, filters.season??null);
+  checkRevision(summary.dataRevision,rows[0]?.revision);
   const available = rows.filter(row=>row.id!==null).map(row=>({id:row.id,...JSON.parse(row.data)}));
   return Object.entries(rankNames).map(([group,id])=>{
     const reference = available.find(ref=>ref.rank===group) ?? null;
     const values = reference?.values ?? metricMap(()=>null);
-    const reason = !summary.sampleCount ? '当前筛选没有已结束的单双排。'
+    const reason = reference ? (!Object.values(values).every(Number.isFinite) ? '部分指标缺失。' : '') : !summary.sampleCount ? '当前筛选没有已结束的单双排。'
       : !summary.version ? '版本缺失或跨版本，无法匹配可靠参照。'
       : !reference ? '暂无与本次筛选口径一致的'+group+'基准。'
       : !Object.values(values).every(Number.isFinite) ? '部分指标缺失。' : '';

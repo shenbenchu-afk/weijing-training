@@ -30,7 +30,7 @@ const build={account,champion,role:choice('mid','top','bot','jungle','support'),
   alternatives:list({type:'array',description:'[装备数字 ID, 适用条件]',items:{anyOf:[n,s]}}),vs:s,comp:s,note:s,source:s}
 const metricMap=obj(Object.fromEntries(['kda','dpm','cspm','gpm','share','conversion','survival','ka'].map(k=>[k,{type:['number','null']}])) )
 const bench={region,season,version:s,rank:choice('铂金','翡翠','钻石','超凡大师','傲世宗师','最强王者'),date:text('YYYY-MM-DD 采样日期'),
-  source:text('公开可核对的 HTTPS 来源，无查询串'),scope:text('采样口径和适用范围'),hero,position,range,values:metricMap,counts:metricMap,sampleCount:n}
+  source:text('公开可核对的 HTTPS 来源'),scope:text('采样口径和适用范围'),hero,position,range,values:metricMap,counts:metricMap,sampleCount:n,kind:choice('strict','external-reference'),queueId:{type:['integer','null'],enum:[420,null]},aggregation:choice('per-game-mean','source-aggregate'),queueScope:s,rankMethod:s,metricMethods:obj(Object.fromEntries(['kda','dpm','cspm','gpm','share','conversion','survival','ka'].map(k=>[k,{type:['string','null']}])))}
 const registry=new Map()
 function tool(name,description,method,route,properties={},required=[]){
   registry.set(name,{name,description,inputSchema:obj(properties,required),
@@ -66,7 +66,7 @@ for(const [name,table,label,props,required] of [
   ['article','articles','文章。复盘需 matchIds，英雄文章需 champion，对位还需 opponent',article,['account','section','title','body']],
   ['build','builds','整套配置。依次给出 4 主、2 副、3 碎片，多套技能，QWE 优先级及有序六件装备',build,['account','champion','role','system','version','name','skills','primary','secondary','shards','spellSets','starters','items','note']],
   ['analysis','analyses','分析。保存服务端实时计算的依据，仅允许后续编辑点评',{account,season,kind,comment:s,...filter},['account','kind']],
-  ['benchmark','benchmarks','段位基准。只接受有真实来源的 420 逐场均值，缺失项省略',bench,['region','version','rank','date','source','scope','hero','position','values']]
+  ['benchmark','benchmarks','段位基准。支持 420 逐场均值及有来源的 external-reference 聚合参考',bench,['region','version','rank','date','source','scope','hero','position','values']]
 ]){
   get('get_'+name,'按 ID 读取'+label+'。',table+'/:id',{id},['id'])
   tool('create_'+name,'新增'+label+'。','POST',table,props,required)

@@ -78,19 +78,26 @@ async function report(env,kind,input,page=1) {
 
 function benchmark(input) {
   shape(input,['rank','region','version','hero','position','range','season','date','scope',
-    'source','sampleCount','values','counts','queueId','aggregation']);
+    'source','sampleCount','values','counts','queueId','aggregation','kind','queueScope','rankMethod','metricMethods']);
+  const kind = input.kind===undefined ? 'strict' : one(input.kind,'kind',['strict','external-reference']);
+  const external = kind==='external-reference';
   const rank = one(input.rank,'rank',Object.keys(rankNames));
   const region = label(input.region,'region',64);
   const version = label(input.version,'version',80);
-  if (input.queueId!==undefined && input.queueId!==420) reject('仅接受单双排（420）。');
-  if (input.aggregation!==undefined && input.aggregation!=='per-game-mean') reject('请使用逐场均值。');
+  if (external) {
+    if (input.queueId!=null || input.aggregation!=='source-aggregate') reject('外部参考须声明 source-aggregate，queueId 为 null。');
+  } else {
+    if (input.queueId!==undefined && input.queueId!==420) reject('仅接受单双排（420）。');
+    if (input.aggregation!==undefined && input.aggregation!=='per-game-mean') reject('请使用逐场均值。');
+    if (['queueScope','rankMethod','metricMethods'].some(k=>input[k]!==undefined)) reject('来源方法仅用于外部参考。');
+  }
   if (input.hero===undefined || input.position===undefined) reject('必须指定英雄与分路口径。');
   const {hero,position,range} = filters(input);
   const season = input.season===undefined ? undefined : label(input.season,'season',40);
   const source = label(input.source,'source',1024);
   let url;
   try { url = new URL(source); } catch { reject('请提供可核对的公开 HTTPS 来源。'); }
-  if (!/^https:\/\//i.test(source) || url.username || url.password || url.search || url.hash ||
+  if (!/^https:\/\//i.test(source) || url.username || url.password || (!external && url.search) || url.hash || [...url.searchParams.keys()].some(k=>/password|passwd|secret|token|credential|authorization|api[-_]?key|signature|^auth$|^key$|^sig$|^x-amz-/i.test(k)) ||
       /[\s\\]/.test(source)) reject('来源必须为无密码、查询串和片段的 HTTPS 地址。');
   const scope = label(input.scope,'scope',600);
   const date = input.date;
@@ -113,8 +120,14 @@ function benchmark(input) {
         || (count===0)!==(values[id]===null))) reject('指标样本数与指标值或总样本数不一致。');
     return count;
   });
-  return {rank,region,version,hero,position,range,season,date,scope,source,
-    queueId:420,aggregation:'per-game-mean',sampleCount,values,counts};
+  let metadata = input.kind===undefined ? {} : {kind};
+  if (external) {
+    shape(input.metricMethods,statKeys);
+    metadata={kind,queueScope:label(input.queueScope,'queueScope',120),rankMethod:label(input.rankMethod,'rankMethod',240),
+      metricMethods:metricMap(({id})=>input.metricMethods[id]==null && values[id]===null ? null : label(input.metricMethods[id],'metricMethods.'+id,240))};
+  }
+  return {rank,region,version,hero,position,range,season,date,scope,source,...metadata,
+    queueId:external?null:420,aggregation:external?'source-aggregate':'per-game-mean',sampleCount,values,counts};
 }
 
 async function analysis(env,input) {

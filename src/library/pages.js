@@ -1,3 +1,4 @@
+const guidePriority = note => note.title?.includes('完整攻略') ? 0 : note.title?.includes('八维参考') ? 1 : 2;
 import { CATALOG_VERSION, catalogIcon, loadCatalog } from './catalog.js';
 import {HERO_IDS, HERO_NAMES, ROLE_NAMES} from '../shared/definitions.mjs';
 import { readBody } from './reader.js';
@@ -188,7 +189,7 @@ function detailButton(row,kind,extra='',scope='') {
 // Hero understanding is one reading surface. A saved article address simply
 // selects a different note on that surface, including links from older builds.
 async function heroNotes(ctx,study,parts) {
-  const notes=[...(study.articles || [])].sort((a,b)=>(b.date || '').localeCompare(a.date || ''));
+  const notes=[...(study.articles || [])].sort((a,b)=>guidePriority(a)-guidePriority(b)||(b.date || '').localeCompare(a.date || ''));
   if(!notes.length)return empty('暂无英雄理解文章');
   const index=parts.length ? notes.findIndex(note=>note.id===parts[0]) : 0;
   if(parts.length>1 || index<0)return missing(heroPath(study.id),'查看现有攻略笔记');
