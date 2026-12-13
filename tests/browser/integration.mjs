@@ -29,9 +29,23 @@ async function ready(p,route){
   assert.equal(await p.locator('.missing-state,.chapter-load-status').count(),0,route+' failed')
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,route+' overflow')
 }
-async function go(p,route=''){
+async function go(p,route='',expected=route){
   await p.goto(site.origin+'/#/'+route,{waitUntil:'domcontentloaded'})
-  await ready(p,route)
+  await ready(p,expected)
+  assert.equal(new URL(p.url()).hash,'#/'+expected)
+}
+async function checkLanes(p,champion,counts,active){
+  const tabs=p.locator('.lib-lane-role')
+  const base='#/hero/'+champion+'/lane/'
+  assert.deepEqual(await tabs.evaluateAll(nodes=>nodes.map(n=>[
+    n.getAttribute('href'),Number(n.querySelector('small').textContent)
+  ])),Object.entries(counts).map(([role,count])=>[base+role,count]))
+  assert.equal(await p.locator('.lib-lane-role.is-empty').count(),0)
+  assert.equal(await p.locator('.lib-lane-role[aria-current]').getAttribute('href'),base+active)
+  assert.equal(await p.locator('.lib-lane-note').count(),1)
+  assert.ok(await tabs.evaluateAll(nodes=>nodes.every(n=>n.offsetWidth>0 &&
+    n.scrollWidth<=n.clientWidth+1) && Math.abs(nodes.at(-1).getBoundingClientRect().right-
+    nodes[0].parentElement.getBoundingClientRect().right)<2),'分路栏有空列或内容溢出')
 }
 async function login(p){
   await go(p,'settings')
@@ -124,8 +138,8 @@ try{
   await guest.locator('details.lib-related summary').tap()
   assert.equal(await guest.locator('details.lib-related[open] .lib-related-match').count(),1)
   await go(guest,'hero/Sylas/lane/Orianna')
-  assert.equal(await guest.locator('.lib-lane-role').count(),3)
-  assert.equal(await guest.locator('.lib-lane-role.is-empty').count(),0)
+  const sylas={top:1,jungle:1,mid:2}
+  await checkLanes(guest,'Sylas',sylas,'mid')
   assert.match(await guest.locator('.lib-lane-role[aria-current]').innerText(),/中路/)
   assert.equal(await guest.locator('.lib-lane-note .lib-tab').count(),2)
   await guest.locator('.lib-lane-note .lib-tab:not([aria-current])').tap()
@@ -147,11 +161,40 @@ try{
     const bounds=await guest.locator('.lib-lane-roles').boundingBox()
     assert.ok(bounds.y>=0 && bounds.y+bounds.height<guest.viewportSize().height-62)
   }
-  assert.equal(await guest.locator('.lib-lane-role[href$="/support"]').count(),0)
-  await go(guest,'hero/Sylas/lane/support')
+  // An empty lane is replaced in-place. The requested path never becomes ready.
+  await go(guest,'hero/Sylas/lane/support','hero/Sylas/lane/mid')
+  await checkLanes(guest,'Sylas',sylas,'mid')
+  await guest.goBack()
+  await ready(guest,'hero/Sylas/lane/jungle/Orianna')
+  assert.equal(await guest.locator('.lib-lane-note .lib-read-title').innerText(),'野区入口的视野')
+  await guest.goForward()
   await ready(guest,'hero/Sylas/lane/mid')
-  assert.equal(await guest.locator('.lib-lane-role[href$="/support"]').count(),0)
-  assert.ok(await guest.locator('.lib-lane-note').count())
+  await guest.locator('.lib-opponent[href$="/Ahri"]').tap()
+  await ready(guest,'hero/Sylas/lane/mid/Ahri')
+  await guest.locator('.lib-change-opponent').tap()
+  await guest.locator('.lib-opponent[href$="/Orianna"]').tap()
+  await ready(guest,'hero/Sylas/lane/mid/Orianna')
+  assert.equal(await guest.locator('.lib-lane-note .lib-tab').count(),2)
+  await guest.goBack()
+  await ready(guest,'hero/Sylas/lane/mid/Ahri')
+  await guest.reload()
+  await ready(guest,'hero/Sylas/lane/mid/Ahri')
+  await checkLanes(guest,'Sylas',sylas,'mid')
+  assert.equal(await guest.locator('.lib-lane-note .lib-read-title').innerText(),'魅惑与位移')
+  for(const p of [desk,guest]){
+    await p.goto('about:blank')
+    await go(p,'hero/Syndra/lane/jungle','hero/Syndra/lane/mid')
+    await checkLanes(p,'Syndra',{mid:6,bot:1},'mid')
+    assert.equal(await p.locator('.lib-lane-role small:visible').count(),2)
+    await p.locator('.lib-lane-role[href$="/bot"]').click()
+    await ready(p,'hero/Syndra/lane/bot')
+    await checkLanes(p,'Syndra',{mid:6,bot:1},'bot')
+    assert.equal(await p.locator('.lib-lane-note .lib-read-title').innerText(),'辛德拉对位 Ashe')
+    await go(p,'hero/Azir/lane')
+    assert.equal(await p.locator('.lib-lane-roles,.lib-lane-role').count(),0)
+    assert.equal(await p.locator('.lib-lane-empty').innerText(),'暂无对位记录')
+  }
+  console.log('PC 和手机分路筛选、旧地址纠正、换对手、前进后退和刷新通过。')
   await go(guest,'hero/Sylas/build')
   assert.equal(await guest.locator('.lib-build-configs a').count(),2)
   await guest.locator('.lib-build-configs a',{hasText:'电刑'}).tap()

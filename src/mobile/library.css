@@ -239,9 +239,11 @@
   padding:0 4px;border:0;background:none;color:inherit;font:500 13px var(--body);
 }
 #main .lib-change-opponent svg {width:15px;transform:rotate(180deg)}
-#main .lib-lane-role {gap:4px;min-height:44px;font-size:14px}
+#main .lib-lane-role {gap:4px;min-height:44px;font-size:14px;container-type:inline-size}
 #main .lib-lane-role svg {width:14px;height:14px}
-#main .lib-lane-role small {display:none}
+@container (max-width:74px) {
+  #main .lib-lane-role small {display:none}
+}
 #main .lib-lane-find {min-height:44px}
 #main .lib-lane-search {font-size:16px}
 #main .lib-lane-list {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}

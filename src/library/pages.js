@@ -3,7 +3,7 @@ import {HERO_IDS, HERO_NAMES, ROLE_NAMES} from '../shared/definitions.mjs';
 import { readBody } from './reader.js';
 import { bindAssetPreviews, describeAsset, showAssetDetails } from './previews.js';
 import { keystoneName, resolveBuilds } from './builds.js';
-import { laneSelection, opponentIndex } from './matchups.js';
+import { laneSelection, roleTabs, opponentIndex } from './matchups.js';
 import { champions } from '../performance/service.js';
 import { btn, el } from '../ui.js';
 import { phone } from '../mobile/viewport.js';
@@ -216,10 +216,12 @@ async function heroNotes(ctx,study,parts) {
     await readBody(note.body || note.summary || '',note.format,note.title,ctx.readingSurface,ctx.signal),relatedMatches(note.matches));
 }
 async function laneContent(ctx,study,parts,head) {
-  const current=laneSelection(study,parts,head);
+  const current=laneSelection(study,parts);
   if(!current)return missing(heroPath(study.id,'lane'),'返回对线博弈');
-  const {role,key,articles,id,base,name}=current;
-  if(!key)return append(el('section','lib-panel lib-lane-empty'),empty(ROLE_NAMES[role]+'暂无对位记录'));
+  const {role,key,articles,id,base,name,replacement}=current;
+  if(replacement)ctx.replacePathOnCommit(replacement);
+  if(!key)return append(el('section','lib-panel lib-lane-empty'),empty('暂无对位记录'));
+  head.append(roleTabs(study.id,current));
   const record=await ctx.library.findArticle(ctx.account,id);
   if(!record || record.section!=='matchups' || record.champion!==study.id || record.opponent!==key || record.role!==role)
     return missing(heroPath(study.id,'lane'),'查看已有对位');

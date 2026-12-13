@@ -1,5 +1,5 @@
 .lib-lane-roles {
-  grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
   width:100%;padding-top:6px;border-top:1px solid var(--reading-rule);
 }
 .lib-lane-role {
@@ -8,7 +8,6 @@
 }
 .lib-lane-role svg {width:17px;height:17px;fill:currentColor;flex:none}
 .lib-lane-role small {font:500 12px/1.5 var(--body);font-variant-numeric:tabular-nums}
-.lib-lane-role.is-empty:not([aria-current]) {color:var(--muted)}
 .lib-lane-role::after {
   content:"";position:absolute;inset:auto 18% 0;height:2px;background:currentColor;
   transform:scaleX(0);transition:transform .18s;

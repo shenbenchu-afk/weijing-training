@@ -381,8 +381,10 @@ async function render({homeEntry=null,guestMode=false}={}) {
   lastPath=current.path;
   applyTheme();
   const ready=[];
+  let replacementPath;
   const ctx={...current,theme:activeTheme(),profile:{},account:null,accounts:[],pref,
     waitFor(promise){ready.push(promise);},
+    replacePathOnCommit(path){replacementPath=path;},
     guestMode,showOpening:!project&&homeEntry===current.route, enterFromHome,loadStyle,changeTheme,changePreferences:commit,missing,
     onCleanup(fn) {if(token===generation) cleanups.push(fn); else fn();}
   };
@@ -410,6 +412,13 @@ async function render({homeEntry=null,guestMode=false}={}) {
     const page=await contents(ctx);
     await Promise.all(ready);
     if(token!==generation) return;
+    // A fallback resolved from async data replaces only the entry we are mounting.
+    if(replacementPath && replacementPath!==current.path){
+      if(readRoute().path!==current.path)return;
+      history.replaceState(history.state,'','#'+replacementPath);
+      current=readRoute();
+      lastPath=current.path;
+    }
     // When only the text changes, keep the decoded foreground in place.
     // A tab change shouldn't turn the lights off and fade the players back in.
     if(sameDirectory || sameLane || ((sameBuild || sameNotes) && ctx.theme==='dream')){

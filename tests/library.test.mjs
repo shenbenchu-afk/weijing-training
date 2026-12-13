@@ -5,7 +5,38 @@ import {HERO_IDS,ROLE_NAMES} from '../src/shared/definitions.mjs';
 import {iconPath} from '../src/shared/catalog.mjs';
 import { assignedFigure } from '../src/art/figure-assignments.js';
 import { resolveBuilds, keystoneName } from '../src/library/builds.js';
+import {laneSelection} from '../src/library/matchups.js';
 import { worldToMap } from '../src/library/reader.js';
+
+test('分路按有攻略的对手去重，旧链接保留对手和具体笔记',()=>{
+  const study={id:'Sylas',matchups:[
+    {role:'top',opponent:'Orianna',id:'top-1'},
+    {role:'mid',opponent:'Orianna',id:'mid-1'},
+    {role:'mid',opponent:'Orianna',id:'mid-2'},
+    {role:'mid',opponent:'Ahri',id:'mid-3'}
+  ]};
+  const select=(...parts)=>laneSelection(study,parts);
+  const fallback=select('support');
+  assert.equal(fallback.replacement,'/hero/Sylas/lane/mid');
+  assert.equal(fallback.groups.size,2);
+  assert.equal(fallback.opponents.size,2);
+  assert.equal(fallback.articles.length,2);
+  assert.equal(select('top','Orianna').id,'top-1');
+  assert.equal(select('Orianna','top-1').role,'top');
+  assert.equal(select('Orianna','top-1').replacement,null);
+  assert.equal(select('bot','Orianna','top-1').replacement,'/hero/Sylas/lane/top/Orianna/top-1');
+  assert.equal(select('mid','Orianna','unknown'),null);
+});
+
+test('没有中路时选有记录的分路，完全没有对位时不生成默认分路',()=>{
+  const study={id:'Ahri',matchups:[{role:'support',opponent:'Lux',id:'note'}]};
+  assert.equal(laneSelection(study,['mid']).replacement,'/hero/Ahri/lane/support');
+  assert.equal(laneSelection(study,['support']).replacement,null);
+  const empty=laneSelection({id:'Ahri',matchups:[]},['top']);
+  assert.equal(empty.groups.size,0);
+  assert.equal(empty.role,undefined);
+  assert.equal(empty.replacement,'/hero/Ahri/lane');
+});
 
 test('峡谷世界坐标转换到图片时纵轴反转',()=>{
   assert.deepEqual(worldToMap(-120,-120),[0,100]);

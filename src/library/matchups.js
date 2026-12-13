@@ -12,12 +12,11 @@ const paths={
   support:'M2 6h7l3 4 3-4h7l-4 5h-3l-3 10-3-10H6z M9 3h6l-3 4z'
 };
 
-function roleTabs(champion,groups,active){
+export function roleTabs(champion,{groups,role:active}){
   const nav=el('nav','lib-lane-roles');
   nav.setAttribute('aria-label','选择分路');
-  // Show only lanes that contain matchup articles for this champion.
   for(const [role,name] of Object.entries(ROLE_NAMES)){
-    const count=groups.get(role)?.size||0;
+    const count=groups.get(role)?.size;
     if(!count)continue;
     const mark=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});
     mark.append(svg('path',{d:paths[role]}));
@@ -31,9 +30,11 @@ function roleTabs(champion,groups,active){
 
 // Legacy links omit the role. A specific note ID takes priority when the
 // same champion pair is covered in several lanes.
-export function laneSelection(study,parts,head){
+const priority=['mid',...Object.keys(ROLE_NAMES).filter(role=>role!=='mid')];
+export function laneSelection(study,parts){
   const groups=new Map();
   for(const row of study.matchups){
+    if(!Object.hasOwn(ROLE_NAMES,row.role)||!row.opponent||!row.id)continue;
     if(!groups.has(row.role))groups.set(row.role,new Map());
     const opponents=groups.get(row.role);
     if(!opponents.has(row.opponent))opponents.set(row.opponent,[]);
@@ -43,20 +44,21 @@ export function laneSelection(study,parts,head){
   const scoped=Object.hasOwn(ROLE_NAMES,requested);
   const [opponent,articleId,extra]=scoped?rest:parts;
   if(extra)return null;
-  const order=['mid',...Object.keys(ROLE_NAMES).filter(r=>r!=='mid')];
-  const requestedHasMatchup=scoped&&groups.has(requested)&&(!opponent||
-    groups.get(requested)?.get(opponent)?.some(a=>!articleId||a.id===articleId));
-  const matchingRole=opponent?order.find(r=>
-    groups.get(r)?.get(opponent)?.some(a=>!articleId||a.id===articleId)):null;
-  const role=requestedHasMatchup?requested:matchingRole||order.find(r=>groups.has(r))||'mid';
-  const opponents=groups.get(role)||new Map();
+  const root='/hero/'+study.id+'/lane';
+  if(!groups.size)return {groups,replacement:scoped?root:null};
+  const matches=role=>opponent
+    ? groups.get(role)?.get(opponent)?.some(row=>!articleId||row.id===articleId)
+    : groups.has(role);
+  const role=scoped&&matches(requested)?requested:priority.find(matches);
+  if(!role)return null;
+  const opponents=groups.get(role);
   const key=opponent||opponents.keys().next().value;
-  const articles=opponents.get(key)||[];
-  const id=articleId||articles[0]?.id;
-  if(key&&!articles.some(a=>a.id===id))return null;
-  head.append(roleTabs(study.id,groups,role));
-  const base='/hero/'+study.id+'/lane/'+role+'/';
-  return {role,key,articles,id,opponents,base,name:champions[key]||HERO_NAMES[key]||key};
+  const articles=opponents.get(key);
+  const id=articleId||articles[0].id;
+  const base=root+'/'+role+'/';
+  // Keep valid legacy addresses. Repair explicit stale roles without losing a note ID.
+  const replacement=scoped&&requested!==role?root+'/'+[role,...rest].map(encodeURIComponent).join('/'):null;
+  return {groups,replacement,role,key,articles,id,opponents,base,name:champions[key]||HERO_NAMES[key]||key};
 }
 
 export function opponentIndex({opponents,key,base}){

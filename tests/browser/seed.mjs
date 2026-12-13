@@ -55,6 +55,11 @@ export async function seed(origin,password,n=25,readerTest=false) {
   }
   let rich
   if(readerTest){
+    for(const opponent of ['Akali','Yone','Sylas','Orianna','Ahri','Viktor','Ashe']){
+      const role=opponent==='Ashe'?'bot':'mid'
+      await request('articles',{account,section:'matchups',champion:'Syndra',opponent,role,
+        title:'辛德拉对位 '+opponent,body:'分路检查 '+role})
+    }
     for(let i=0;i<13;i++)await request('articles',{account,section:'reviews',title:'目录分页检查 '+i,body:'记录正文',matchIds:[ids.at(-1)]})
     const body=[
       '```mermaid','flowchart LR','A[Push] --> B[River]','```','',

@@ -11,7 +11,7 @@ const captures=process.env.WJ_CAPTURES
 const issues=[]
 let total=0
 const domains=new Set()
-const routes=['','training','matches','reviews','reviews/insights','heroes','hero/Sylas','hero/Sylas/lane','hero/Sylas/build','settings','settings/backup','settings/connection']
+const routes=['','training','matches','reviews','reviews/insights','heroes','hero/Sylas','hero/Sylas/lane','hero/Syndra/lane','hero/Sylas/build','settings','settings/backup','settings/connection']
 async function check(width,height){
   const mobile=width<900
   // Private browsing disables PWA installation. Give each device its own
@@ -76,6 +76,18 @@ async function inspect(p,width){
     for(const path of routes){
       await p.evaluate(path=>location.hash='#/'+path,path)
       await ready(path)
+      if(path.endsWith('/lane')){
+        const lanes=await p.locator('.lib-lane-role').evaluateAll(tabs=>tabs.map(tab=>[
+          tab.getAttribute('aria-label'),Number(tab.querySelector('small').textContent)
+        ]))
+        console.log(width,theme,path,lanes.map(([name])=>name))
+        assert.ok(lanes.every(([,count])=>count>0),path+' 显示了空分路')
+        assert.equal(await p.locator('.lib-lane-role[aria-current]').count(),lanes.length?1:0)
+        assert.equal(await p.locator('.lib-lane-note').count(),lanes.length?1:0)
+        if(captures)await p.locator('.lib-hero-head').screenshot({
+          path:join(captures,[engine,width,theme,path.split('/')[1]].join('-')+'.png'),animations:'disabled'
+        })
+      }
       if(path==='settings/backup'){
         assert.equal(await p.locator('[data-archive]').count(),0)
         const links=await p.locator('.archive-choice a').evaluateAll(xs=>xs.map(x=>new URL(x.href).pathname.split('/').pop()))
