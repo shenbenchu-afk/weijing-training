@@ -116,13 +116,7 @@
   width:91%;height:88%;top:74%;left:77%;
   transform:translate(-50%,-63%) rotate(-16deg);
 }
-#main .skin-minimal-light .horizon-far {
-  width:132%;height:93%;top:69%;left:-21%;
-  transform:translate(-50%,-63%) scaleX(-1);
-  mask-image:linear-gradient(90deg,transparent 2%,black 23% 36%,transparent 45%),
-    linear-gradient(transparent 40%,black 63% 73%,transparent 88%);
-}
-#main .skin-minimal-dark .horizon-far {display:none}
+#main .home-minimal .horizon-far {display:none}
 #main .home-minimal .home-title {font-family:var(--body);margin-top:0;letter-spacing:.1em}
 #main .home-minimal .home-links {grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:0}
 #main .home-minimal .home-entry {padding:0 4px;gap:clamp(12px,4vw,25px)}

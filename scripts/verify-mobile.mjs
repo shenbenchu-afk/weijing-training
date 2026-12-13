@@ -77,6 +77,10 @@ async function verify(theme) {
     await page.setViewportSize({width,height});
     for(const path of paths) {
       await go(path);
+      if(!path && theme.startsWith('minimal-')) {
+        assert.equal(await loc('.horizon-far').isVisible(),false,theme+' '+width+' 手机首页隐藏左弧');
+        assert.equal(await loc('.horizon-near').isVisible(),true,theme+' '+width+' 手机首页保留右弧');
+      }
       const issues=await page.evaluate(()=>{
         const bad=[],root=document.documentElement;
         if(root.scrollWidth>root.clientWidth+1)

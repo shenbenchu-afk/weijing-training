@@ -48,11 +48,11 @@ async function* inputs(folder){
   }
 }
 // A and B use site-local, content-addressed streams. The two minimal skins
-// share only the original track. Trim B to the measured loudness of its pair.
+// share only the original track. Keep Enemy at unity to preserve the loud intro.
 const soundtracks={
   arena: ['arena','arenaAlt',-3.9],
   dream: ['dream','dreamAlt',-3],
-  star: ['star','starAlt',-7.7],
+  star: ['star','starAlt',0],
   project: ['project','projectAlt',-1.5],
   'minimal-dark': ['minimal','minimalDarkAlt',-5.9],
   'minimal-light': ['minimal','minimalLightAlt',-4.1]

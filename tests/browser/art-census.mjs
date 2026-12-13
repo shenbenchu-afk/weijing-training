@@ -89,11 +89,11 @@ async function check(theme,width,height,dpr){
     assert.equal(view.length,2,label())
     assert.equal(view[0].src,view[1].src,label()+' should share the same image')
     assert.ok(view[0].src.includes('/'+artwork[theme].stem+'-'),label())
-    assert.ok(view[0].opacity>0&&view[0].opacity<view[1].opacity,label()+' subdued left horizon')
-    assert.notEqual(view[0].position,view[1].position,label()+' separate arcs')
     assert.equal(view[1].visible,true,label()+' right horizon')
-    assert.equal(view[0].visible,theme!=='minimal-dark'||width>=900,label()+' left horizon')
+    assert.equal(view[0].visible,width>=900,label()+' left horizon')
     if(width>=900){
+      assert.ok(view[0].opacity>0&&view[0].opacity<view[1].opacity,label()+' subdued left horizon')
+      assert.notEqual(view[0].position,view[1].position,label()+' separate arcs')
       const [l,t,r,b]=view[0].bounds, [x,y,z,w]=view[1].bounds
       const center=await page.locator('.minimal-horizon .home-words').evaluate(el=>{
         const box=el.getBoundingClientRect()

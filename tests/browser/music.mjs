@@ -10,7 +10,7 @@ const executablePath=[process.env.CHROME_PATH,process.env.CHROME_BIN,'C:/Program
 const browser=await chromium.launch({executablePath});
 const bank={
   arena:['arena','arenaAltVorbis',.6383], dream:['dream','dreamAlt',.7079],
-  star:['star','starAlt',.4121], project:['projectVorbis','projectAlt',.8414],
+  star:['star','starAlt',1], project:['projectVorbis','projectAlt',.8414],
   'minimal-light':['minimal','minimalLightAlt',.6237], 'minimal-dark':['minimal','minimalDarkAlt',.507]
 };
 const storage='unfinished.v4.music';
@@ -168,6 +168,8 @@ try{
     await toggle(p).tap();
     await p.locator('#settings-theme-star').tap();await ready(p,'star');
     assert.equal(await cycle(p).getAttribute('data-line'),'A');
+    await cycle(p).tap();await playing(p,'star','B',50);
+    await toggle(p).tap();
     await p.locator('.music-reset').tap();
     assert.deepEqual(await read(p),{enabled:false,volume:50,lines:{}});
     assert.equal(await p.evaluate(()=>testPlayers[0].paused),true);
