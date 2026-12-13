@@ -28,6 +28,7 @@ try{
   await run('scripts/verify-entry.mjs')
   await run('scripts/verify-ability-focus.mjs')
   await run('scripts/verify-mobile.mjs')
+  await run('tests/browser/project.mjs')
   await run('tests/browser/art-census.mjs',join(work,'census.json'))
   if(process.env.WJ_MEASURE)await run('tests/browser/measure.mjs',process.env.WJ_MEASURE)
   await site.close()

@@ -1,3 +1,5 @@
+import {projectAvailable} from './project/device.js';
+
 const NS = 'http://www.w3.org/2000/svg';
 const strokes = {
   expand:'M9 4H4v5 M15 4h5v5 M4 15v5h5 M20 15v5h-5',
@@ -59,13 +61,19 @@ export const themes = [
   { id:'arena', name:'未境', color:'#15151c' },
   { id:'dream', name:'绮梦', color:'#fff8f4' },
   { id:'star', name:'逐星', color:'#0e182a' },
+  { id:'project', name:'源计划 · A-01', color:'#081014' },
   { id:'minimal-dark', name:'极简深色', shortName:'深色', color:'#15171a' },
   { id:'minimal-light', name:'极简浅色', shortName:'浅色', color:'#f6f6f2' }
 ];
 export const themeGroups = [
   {label:'极简皮肤', choices:['minimal-light','minimal-dark']},
-  {label:'艺术主题', choices:['arena','dream','star']}
-].map(group => ({...group, choices:group.choices.map(id=>themes.find(theme=>theme.id===id))}));
+  {label:'艺术主题', choices:['arena','dream','star','project']}
+].map(group => ({
+  label:group.label,
+  get choices() {
+    return group.choices.filter(id=>id!=='project'||projectAvailable()).map(id=>themes.find(theme=>theme.id===id));
+  }
+}));
 export const sections = {
   training:['训练首页','风起今朝','THIS IS OUR MOMENT'],
   matches:['排位记录','无畏竞巅峰','CRAZY IS OUR GAME'],

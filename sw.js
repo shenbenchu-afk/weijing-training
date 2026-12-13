@@ -9,7 +9,7 @@ const tabs=new Map()
 let previous=null
 function allowed(url,manifest=WJ.hashes){
   if(url.origin!==origin||url.username||url.password||!Object.hasOwn(manifest,url.pathname))return false
-  if(url.pathname==='/')return !url.search||/^\?homeEntry=(training|matches|reviews|heroes)$/.test(url.search)
+  if(url.pathname==='/')return !url.search||url.search==='?theme=project'||/^\?homeEntry=(training|matches|reviews|heroes)$/.test(url.search)
   return !url.search||/^\?v=[\w.-]{1,64}$/.test(url.search)
 }
 async function valid(response,hash){
@@ -47,7 +47,7 @@ async function resource(url,manifest=WJ.hashes,warming=false){
 async function prepare(paths,required=false){
   const cache=await caches.open(storeName)
   const keys=[]
-  const urls=[...new Set(paths)].slice(0,120).map(s=>new URL(s,origin)).filter(url=>allowed(url)&&!url.pathname.endsWith('.mp3'))
+  const urls=[...new Set(paths)].slice(0,120).map(s=>new URL(s,origin)).filter(url=>allowed(url)&&!url.pathname.startsWith('/bundle/music/'))
   for(let i=0;i<urls.length;i+=6){
     await Promise.all(urls.slice(i,i+6).map(async url=>{
       const key=storageKey(url.pathname)
@@ -97,7 +97,7 @@ function partial(response,range,size,live){
   const send=body=>new Response(body,{status:206,headers})
   // A Blob-backed cache hit releases the active worker immediately, even while a looping player is open.
   if(live&&first===0&&last===size-1)return send(response.body)
-  return response.blob().then(blob=>send(blob.slice(first,last+1,'audio/mpeg')))
+  return response.blob().then(blob=>send(blob.slice(first,last+1,blob.type)))
 }
 async function music(request,url,manifest){
   const rangeHeader=request.headers.get('range')
@@ -127,7 +127,7 @@ self.addEventListener('fetch',event=>{
      (url.pathname!=='/'&&!/^\/(?:src\/|public\/assets\/|bundle\/|manifest\.webmanifest$)/.test(url.pathname)))return
   const manifest=req.mode!=='navigate'&&tabs.get(event.clientId)===previous?.version&&previous ?previous.hashes:WJ.hashes
   if(!allowed(url,manifest))return
-  if(url.pathname.endsWith('.mp3')){
+  if(url.pathname.startsWith('/bundle/music/')){
     const streamed=music(req,url,manifest)
     event.waitUntil(streamed.then(row=>row.saved).catch(()=>{}))
     event.respondWith(streamed.then(row=>row.result).catch(()=>fetch(req)))

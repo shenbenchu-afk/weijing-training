@@ -63,7 +63,8 @@ export function setTrack(theme) {
   activeAttempt = null;
   songKey = key;
   audio.pause();
-  audio.src = WJ_TRACKS[key];
+  const track=key==='project' && audio.canPlayType('audio/ogg; codecs="vorbis"') ? 'projectVorbis' : key;
+  audio.src = WJ_TRACKS[track];
   setState('waiting');
   start();
 }

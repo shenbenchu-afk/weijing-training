@@ -131,6 +131,7 @@ function flowPalette(surface) {
       ['#14233d','#213b56','#afcfff','#f2f6ff'],
     dream:document.body.dataset.section==='reviews' && surface!=='twilight' ?
       ['#f9f5fd','#eee3f3','#85619a','#422b58'] : ['#242341','#36345f','#d2b2d8','#fff0e5'],
+    project:['#0c171c','#1d343b','#8cd9d1','#f3f7f3'],
     star:['#121f35','#243650','#f3d7a9','#fff5e5'],
     'minimal-light':['#f8fbfa','#f0f5f6','#4c6c6a','#203d40'],
     'minimal-dark':['#192022','#273135','#9fc8c5','#f4f9f8']

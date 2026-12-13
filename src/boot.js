@@ -1,3 +1,5 @@
+import {projectAvailable,supportedTheme} from './project/device.js';
+import {sceneURL} from './project/gallery.js';
 import { backdropSizes, backgroundURL, candidates, chapterSizes, homeSizes, limitedConnection, portraitMedia, srcSet } from './art/delivery.js';
 
 // Test the actual 4:4:4 + alpha decoder locally. Both preloads and page images
@@ -26,12 +28,14 @@ function supportsAvif(){
   let visited;
   try{
     const pref=JSON.parse(localStorage.getItem('unfinished.v3.preferences'));
-    if(['arena','dream','star','minimal-light','minimal-dark'].includes(pref?.theme))root.dataset.theme=pref.theme;
+    if(['arena','dream','star','minimal-light','minimal-dark','project'].includes(pref?.theme))root.dataset.theme=pref.theme;
     if(pref?.reduceMotion)root.dataset.motion='reduced';
   }catch{}
-  const theme=root.dataset.theme
+  const theme=supportedTheme(root.dataset.theme,new URL(location.href).searchParams.get('theme')==='project')
+  root.dataset.theme=theme
   const parts=location.hash.slice(2).split('/')
-  const page=['training','matches','match','reviews','review','hero','heroes','settings'].includes(parts[0])?parts[0]:'home'
+  const routes=['training','matches','match','reviews','review','settings',...(theme==='project'?['archive']:['hero','heroes'])]
+  const page=routes.includes(parts[0])?parts[0]:'home'
   const detail=page==='hero'&&['build','lane'].includes(parts[2])?parts[2]:page==='reviews'&&parts[1]==='insights'?'insights':''
   const chapter=['training','matches','heroes','reviews'].includes(page)&&!parts[1]
   const opening=chapter&&['star','arena'].includes(theme)&&new URL(location.href).searchParams.get('homeEntry')===page&&
@@ -116,8 +120,13 @@ function supportsAvif(){
   const modules=WJ_MODULES
   function chunks(which,kind,chapter,opening=false){
     if(which==='settings')return modules.settings
-    if(which==='home')return []
+    if(which==='home'||which==='archive')return kind==='project'?(modules['project/home']||[]):[]
     const groups=[]
+    if(kind==='project'){
+      groups.push('project/workspace')
+      if(which==='training')groups.push('project/wallpaper','project/radar')
+      if(which==='reviews'&&!chapter)groups.push('project/contents')
+    }
     if(chapter&&['arena','star'].includes(kind)){
       groups.push('art/chapter')
       if(kind==='arena')groups.push('art/arena-opening')
@@ -132,6 +141,13 @@ function supportsAvif(){
     return [...new Set(groups.flatMap(key=>modules[key]||[]))]
   }
   function hints(){
+    if(theme==='project'){
+      style('project/project')
+      const plate=sceneURL(section)
+      if(plate)hint(plate,'image',{fetchPriority:'high'})
+      if(page==='home')hint('/src/project/logotype.svg','image')
+    }
+    if((page==='settings'&&projectAvailable())||(theme==='project'&&['training','matches'].includes(page)))style('project/settings')
     for(const script of chunks(section,theme,chapter,opening))hint(script,'script',{rel:'modulepreload'})
     if(chapter&&['arena','star'].includes(theme)&&!['settings','home'].includes(page)){
       style('art/chapter')
@@ -143,11 +159,11 @@ function supportsAvif(){
     if(art)font(theme==='star'?'noto-serif-star':'zcool-'+theme)
     if(page==='settings')style('settings')
     else{
-      style('art/home')
+      if(theme!=='project')style('art/home')
       if(theme==='star')style('art/star')
       if(page==='home'){
         if(theme==='arena'||theme==='dream')style('art/'+theme+'-home')
-      }else if(!opening){
+      }else if(!opening&&page!=='archive'){
         if(art)style(theme==='star'?'art/star-chapter':'art/'+theme+'-interior')
         if(['training','matches'].includes(section))style('performance/pages')
         else style('library/pages')

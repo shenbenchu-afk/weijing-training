@@ -5,6 +5,7 @@ import {imageRows} from './art/picture.js';
 import {connect} from './online.js';
 import { emblem } from './art/insignia.js';
 import { phone } from './mobile/viewport.js';
+import { projectAvailable, projectScreen, supportedTheme } from './project/device.js';
 import { el, icon, btn, link, themes, themeGroups, sections, tell } from './ui.js';
 import { readPreferences, savePreferences, preferenceKey } from './preferences.js';
 import { music, setTrack } from './audio.js';
@@ -12,9 +13,12 @@ import {managementClient,can,guest} from './management/api.js';
 
 window.wjBoot?.progress(18);
 const main = document.querySelector('#main'), header = document.querySelector('#header'), footer = document.querySelector('#footer');
-const family = { training:'training', matches:'matches', match:'matches', reviews:'reviews', review:'reviews', heroes:'heroes', hero:'heroes', settings:'settings', home:'home' };
+const family = { archive:'archive', training:'training', matches:'matches', match:'matches', reviews:'reviews', review:'reviews', heroes:'heroes', hero:'heroes', settings:'settings', home:'home' };
 let pref = readPreferences(), generation = 0, cleanups = [], dismissMenu, lastPath = '', beforeSettings = '/';
 let listPosition;
+const projectState = { revealed:false };
+let previewProject = new URL(location.href).searchParams.get('theme')==='project';
+const activeTheme = () => supportedTheme(pref.theme,previewProject);
 let refreshMusicButton = () => {};
 // Cross-tab notifications only ask the server for a fresh session. No
 // capabilities, cookies, key values or passwords travel through this channel.
@@ -38,7 +42,10 @@ async function prepareManagement(ctx){
     tell('权限已变化，请重新登录。');
     refreshSession({guestMode:true});
   }});
-  const [fresh]=await Promise.all([management.session(),loadStyle('/src/management/management.css')]);
+  const [fresh]=await Promise.all([
+    management.session(),loadStyle('/src/management/management.css'),
+    ctx.theme==='project' ? projectForms() : null
+  ]);
   const session=ctx.guestMode&&fresh.role==='admin'?guest:fresh;
   ctx.management=management;
   ctx.session=session;
@@ -66,7 +73,8 @@ function loadStyle(url, layer = 'page') {
       sheet.onload=resolve; sheet.onerror=() => { styles.delete(url); sheet.remove(); reject(new Error('样式未能加载')); };
       sheet.dataset.layer=layer;
       const firstInterior = layer==='page' ? document.head.querySelector('link[data-layer="interior"]') : null;
-      document.head.insertBefore(sheet,firstInterior || document.head.querySelector('link[data-layer="mobile"]'));
+      const project = layer==='project' ? null : document.head.querySelector('link[data-layer="project"]');
+      document.head.insertBefore(sheet,firstInterior || project || document.head.querySelector('link[data-layer="mobile"]'));
     }));
   }
   return styles.get(url);
@@ -85,14 +93,28 @@ function readRoute(hash = location.hash) {
     return {route,params,path,section:Object.hasOwn(family,route) ? family[route] : ''};
   } catch { return {route:'invalid',params:[],path:'/',section:''}; }
 }
-function themeInfo() { return themes.find(t => t.id===pref.theme); }
+function themeInfo() { return themes.find(t => t.id===activeTheme()); }
+const projectForms=()=>loadStyle('/src/project/settings.css','interior');
+function projectStyles() { return loadStyle('/src/project/project.css','project'); }
 function applyTheme() {
   const root = document.documentElement;
-  root.dataset.theme=pref.theme;
+  root.dataset.theme=activeTheme();
+  if (root.dataset.theme!=='project') projectState.revealed=false;
   root.dataset.motion=pref.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced':'full';
-  root.style.colorScheme=['dream','minimal-light'].includes(pref.theme) ? 'light':'dark';
+  root.style.colorScheme=['dream','minimal-light'].includes(activeTheme()) ? 'light':'dark';
   document.querySelector('meta[name="theme-color"]').content=themeInfo().color;
-  setTrack(pref.theme);
+  setTrack(activeTheme());
+}
+function refreshSettingsTheme(route) {
+  if (activeTheme()==='project') projectStyles().catch(()=>tell('主题样式未能加载'));
+  if (projectAvailable()) projectForms().catch(()=>tell('主题选项未能加载'));
+  const sheet=main.querySelector('.global-settings');
+  if (activeTheme()==='star') sheet?.style.setProperty('--star-wall','url("'+imageRows('phone-matches')[0].url+'")');
+  applyTheme();
+  headerNav(route);
+  for (const choice of main.querySelectorAll('.skin-choice')) {
+    choice.setAttribute('aria-pressed',String(choice.value===activeTheme()));
+  }
 }
 function commit(changes) {
   try { pref=savePreferences(changes); }
@@ -100,18 +122,27 @@ function commit(changes) {
   const route=readRoute();
   if (changes.theme && route.route==='settings' && main.dataset.path===route.path && !main.hasAttribute('aria-busy')) {
     // Recolour the open form in place so switching skins preserves unfinished edits.
-    applyTheme();
-    headerNav(route);
-    for (const choice of main.querySelectorAll('.skin-choice')) {
-      choice.setAttribute('aria-pressed',String(choice.value===pref.theme));
-    }
+    refreshSettingsTheme(route);
     return;
   }
   render();
 }
+function clearProjectPreview() {
+  const url=new URL(location.href);
+  if (url.searchParams.get('theme')!=='project') return false;
+  url.searchParams.delete('theme');
+  history.replaceState(history.state,'',url);
+  return true;
+}
 function changeTheme(id) {
   dismissMenu?.();
-  if (themes.some(t => t.id===id) && pref.theme !== id) commit({theme:id});
+  if (id==='project' && !projectAvailable()) return;
+  if (!themes.some(t=>t.id===id)) return;
+  if (previewProject) {
+    clearProjectPreview();
+    previewProject=false;
+  } else if (pref.theme===id) return;
+  commit({theme:id});
 }
 function openMenu(button, content) {
   const wasOpen = button.getAttribute('aria-expanded') === 'true';
@@ -148,7 +179,8 @@ function headerNav(ctx) {
   brand.setAttribute('aria-label','未境之事 · 返回首页');
   const region = el('span','region-id',icon('region',15),'英雄联盟国服');
   const nav = el('nav','section-nav'); nav.setAttribute('aria-label','业务导航');
-  if (ctx.route !== 'home') for(const [id,[name]] of Object.entries(sections)) {
+  if (ctx.route !== 'home' && ctx.route !== 'archive') for(const [id,[name]] of Object.entries(sections)) {
+    if (activeTheme()==='project' && id==='heroes') continue;
     const a=link('nav-link','#/'+id,name);
     if (phone.matches) a.insertAdjacentHTML('afterbegin',emblem('minimal',nav.childElementCount));
     if(ctx.section===id) a.setAttribute('aria-current','page');
@@ -180,8 +212,8 @@ function headerNav(ctx) {
           document.querySelector('.theme-trigger')?.focus();
         });
         b.dataset.previewSkin=t.id;
-        b.append(el('i','color-dot dot-'+t.id),el('span','',t.shortName || t.name),t.id===pref.theme ? icon('check',15) : '');
-        b.setAttribute('aria-pressed',String(t.id===pref.theme)); choices.append(b);
+        b.append(el('i','color-dot dot-'+t.id),el('span','',t.shortName || t.name),t.id===activeTheme() ? icon('check',15) : '');
+        b.setAttribute('aria-pressed',String(t.id===activeTheme())); choices.append(b);
       }
     }
     openMenu(switcher,menu);
@@ -209,10 +241,26 @@ function missing() {
   return el('section','missing-state',el('h1','','找不到这条记录'),el('p','','地址可能有误，或当前档案中没有这条记录。'),link('quiet-action','#/',icon('back',15),'返回首页'));
 }
 async function contents(ctx) {
-  if (!ctx.section || (['home','training','matches','heroes'].includes(ctx.route) && ctx.params.length) ||
+  if (!ctx.section || (['home','archive','training','matches','heroes'].includes(ctx.route) && ctx.params.length) ||
       (['match','review'].includes(ctx.route) && ctx.params.length!==1)) return missing();
+  if (ctx.theme==='project') {
+    if (ctx.route==='home' || ctx.route==='archive') {
+      const [{projectHome}]=await Promise.all([import('./project/home.js'),projectStyles()]);
+      return projectHome(ctx,projectState);
+    }
+    if (ctx.route!=='settings') {
+      const [{projectWorkspace}]=await Promise.all([import('./project/workspace.js'),projectStyles()]);
+      const {fragment,body,afterRender}=await projectWorkspace(ctx);
+      await renderBusiness(ctx,fragment,body,null,false);
+      afterRender?.();
+      return fragment;
+    }
+  }
   if (ctx.route==='settings') {
-    const [{renderSettings,sessionControls}] = await Promise.all([import('./settings.js'),loadStyle('/src/settings.css'),prepareManagement(ctx)]);
+    const [{renderSettings,sessionControls}] = await Promise.all([
+      import('./settings.js'),loadStyle('/src/settings.css'),prepareManagement(ctx),
+      projectAvailable()&&projectForms(),ctx.theme==='project'&&projectStyles()
+    ]);
     const heading=el('div','settings-mast',link('crumb-back','#'+beforeSettings,icon('back',15),'返回'),el('h1','','全局设置'),sessionControls(ctx));
     const settings=el('div','global-settings',heading,el('div','workspace-body',renderSettings(ctx)));
     // Only the mobile star mast uses the wallpaper. Keep the form mounted on rotation.
@@ -297,6 +345,11 @@ async function render({homeEntry=null,guestMode=false}={}) {
   for (const fn of cleanups) fn();
   cleanups=[];
   let current=readRoute();
+  const project = activeTheme()==='project';
+  if ((project && current.section==='heroes') || (current.route==='archive' && !project)) {
+    history.replaceState(history.state,'','#/');
+    current=readRoute();
+  }
   if (current.route==='settings' && current.params[0]==='catalog') {
     history.replaceState(history.state,'','#/settings');
     current=readRoute();
@@ -319,7 +372,7 @@ async function render({homeEntry=null,guestMode=false}={}) {
     previous.route==='hero' && previous.params[0]===current.params[0] && previous.params[1]==='build';
   const articleTab=route=>route.route==='hero' && (!route.params[1] || route.params[1]==='article');
   const sameNotes=!samePath && articleTab(current) && articleTab(previous) && current.params[0]===previous.params[0];
-  const sameDirectory=['arena','dream'].includes(pref.theme) && previous.route==='reviews' && current.route==='reviews' &&
+  const sameDirectory=['arena','dream'].includes(activeTheme()) && previous.route==='reviews' && current.route==='reviews' &&
     [previous,current].every(route=>!route.params.length || route.params.join('/')==='insights') && !homeEntry;
   const keepPosition=samePath || sameBuild || sameNotes || sameDirectory;
   const buildNav=sameBuild && ['lib-build-roles','lib-build-configs','lib-build-orders']
@@ -328,24 +381,27 @@ async function render({homeEntry=null,guestMode=false}={}) {
   lastPath=current.path;
   applyTheme();
   const ready=[];
-  const ctx={...current,theme:pref.theme,profile:{},account:null,accounts:[],pref,
+  const ctx={...current,theme:activeTheme(),profile:{},account:null,accounts:[],pref,
     waitFor(promise){ready.push(promise);},
-    guestMode,showOpening:homeEntry===current.route, enterFromHome,loadStyle,changeTheme,changePreferences:commit,missing,
+    guestMode,showOpening:!project&&homeEntry===current.route, enterFromHome,loadStyle,changeTheme,changePreferences:commit,missing,
     onCleanup(fn) {if(token===generation) cleanups.push(fn); else fn();}
   };
   document.body.dataset.route=ctx.route; document.body.dataset.section=ctx.section;
-  document.title='未境之事 · '+(sections[ctx.section]?.[0] || (ctx.route==='settings'?'全局设置':'首页'));
+  document.title='未境之事 · '+(sections[ctx.section]?.[0] || (ctx.route==='settings'?'全局设置':ctx.route==='archive'?'战斗档案':'首页'));
   headerNav(ctx); makeFooter(ctx);
   main.setAttribute('aria-busy','true');
-  if (!keepPosition) { main.replaceChildren(el('div','route-loading','读取中…')); window.scrollTo(0,0); }
+  if (!keepPosition) {
+    if (!(project && ['home','archive'].includes(current.route))) main.replaceChildren(el('div','route-loading','读取中…'));
+    window.scrollTo(0,0);
+  }
   try {
-    if(current.section!=='home'){
+    if(current.section!=='home' && current.section!=='archive'){
       // The account and the signed-in role are independent. Opening screens
       // request management data only if the user actually enters the panel.
       await Promise.all([
         connect(ctx,()=>token===generation&&render()),
         ((!ctx.showOpening || !['arena','star'].includes(ctx.theme)) && ['settings','training','matches'].includes(ctx.route))&&prepareManagement(ctx),
-        ctx.section!=='settings'&&loadStyle('/src/art/home.css')
+        ctx.section!=='settings'&&!project&&loadStyle('/src/art/home.css')
       ]);
       if(token!==generation)return;
       makeFooter(ctx);
@@ -356,7 +412,7 @@ async function render({homeEntry=null,guestMode=false}={}) {
     if(token!==generation) return;
     // When only the text changes, keep the decoded foreground in place.
     // A tab change shouldn't turn the lights off and fade the players back in.
-    if(sameDirectory || ((sameBuild || sameNotes) && pref.theme==='dream')){
+    if(sameDirectory || ((sameBuild || sameNotes) && ctx.theme==='dream')){
       for(const panel of page.querySelectorAll('.library-margin-art[data-art]')) {
         const old=main.querySelector('.library-margin-art[data-art="'+panel.dataset.art+'"]');
         if(old)panel.replaceWith(old);
@@ -387,12 +443,68 @@ async function render({homeEntry=null,guestMode=false}={}) {
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();});
 music.subscribe(()=>refreshMusicButton());
 window.addEventListener('hashchange',render);
-phone.addEventListener('change',()=>{
-  // Keep the settings form mounted when rotating a phone.
-  const current=readRoute();
-  if (current.route==='settings') {dismissMenu?.();headerNav(current);}
-  else render();
+// A skin choice ends the preview, including earlier entries in this tab.
+// Traversing entries with different queries does not always fire hashchange.
+window.addEventListener('popstate',()=>{
+  if (previewProject || !location.search || !clearProjectPreview()) return;
+  requestAnimationFrame(()=>{
+    if (readRoute().path!==lastPath) render();
+  });
 });
+let projectEnabled = projectAvailable(), phoneLayout=phone.matches, viewportFrame;
+async function updateProjectDisplay() {
+  const rotated=phoneLayout!==phone.matches, updated=projectEnabled!==projectAvailable();
+  if (!rotated && !updated) return;
+  projectEnabled=projectAvailable();
+  phoneLayout=phone.matches;
+  dismissMenu?.();
+  const route=readRoute();
+  if (route.route==='settings') {
+    // An in-flight render captured the previous theme. Rebuild it with the
+    // current screen, but never replace an already mounted form or dialog.
+    if (main.hasAttribute('aria-busy') || main.dataset.path!==route.path) return render();
+    refreshSettingsTheme(route);
+    if (!updated) return;
+    const picker=main.querySelector('.skin-groups');
+    if (!picker) return;
+    const {renderThemePicker}=await import('./settings.js');
+    if (!picker.isConnected) return;
+    const next=renderThemePicker(activeTheme(),changeTheme);
+    const focused=picker.contains(document.activeElement) && document.activeElement.id;
+    picker.replaceWith(next);
+    if (focused) {
+      const successor=document.getElementById(focused) || next.querySelector('[aria-pressed=true]');
+      successor?.focus({preventScroll:true});
+    }
+    return;
+  }
+  if (!rotated && !previewProject && pref.theme!=='project') return;
+  const planner=route.route==='matches' && document.querySelector('dialog.manage-dialog[open]');
+  if (planner) {
+    // The planner owns an unsaved selection and the current route's callbacks.
+    const mounted=generation, skin=document.documentElement.dataset.theme;
+    planner.addEventListener('close',()=>{
+      if (mounted===generation && skin!==activeTheme()) render();
+    },{once:true});
+    return;
+  }
+  render();
+}
+function viewportChanged(){
+  cancelAnimationFrame(viewportFrame);
+  viewportFrame=requestAnimationFrame(updateProjectDisplay);
+}
+if (projectScreen) {
+  phone.addEventListener('change',viewportChanged);
+  projectScreen.addEventListener('change',viewportChanged);
+} else {
+  // Keep the host site's own layout change handler on handhelds.
+  phone.addEventListener('change',()=>{
+    const current=readRoute();
+    if (current.route==='settings') {dismissMenu?.();headerNav(current);}
+    else render();
+  });
+}
 window.addEventListener('storage',e=>{if(preferenceKey(e)){pref=readPreferences();render();}});
 function visibility() { document.documentElement.dataset.hidden=String(document.hidden); }
 document.addEventListener('visibilitychange',visibility); visibility();
@@ -405,14 +517,14 @@ for(const event of ['pointerover','focusin']) document.addEventListener(event,e=
   if (!a || phone.matches || document.hidden || !navigator.onLine ||
       navigator.connection?.saveData || /(^|-)2g/.test(navigator.connection?.effectiveType))return;
   const alternate=a.dataset.previewSkin;
-  if(alternate===pref.theme)return;
+  if(alternate===activeTheme())return;
   const dest=alternate?readRoute():readRoute(a.getAttribute('href'));
   if(!dest.section || (!alternate && dest.path===readRoute().path))return;
-  const ctx={...dest,theme:alternate||pref.theme,showOpening:a.matches('.home-entry')};
+  const ctx={...dest,theme:alternate||activeTheme(),showOpening:a.matches('.home-entry')};
   hintTimer=setTimeout(()=>{
     if(document.hidden || !a.isConnected)return;
     approach(ctx);
-    if(!alternate||!navigator.connection?.effectiveType||navigator.connection.effectiveType==='4g')
+    if(ctx.theme!=='project' && (!alternate||!navigator.connection?.effectiveType||navigator.connection.effectiveType==='4g'))
       art.preloadScene(ctx).catch(()=>{});
   },alternate?300:160);
 });

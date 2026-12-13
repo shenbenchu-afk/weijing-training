@@ -1,0 +1,171 @@
+/* One dimmed surface over the photographic plate. The chart and its labels
+   remain live SVG, including the original series toggles and focus dialog. */
+[data-theme=project] .pj-radar.pf-root {
+  width:100%;min-width:0;
+  --glass-pad:clamp(18px,1.67vw,27px);
+}
+[data-theme=project] .pj-radar .dt-folio.pj-instrument {
+  isolation:isolate;position:relative;width:100%;margin:0;
+  border:1px solid #d9f1eb30;border-radius:5px;
+  background:linear-gradient(152deg,#142127da,#081015d4 49%,#081013ec);
+  box-shadow:0 12px 55px #0105083d;
+}
+[data-theme=project] .pj-radar .pj-instrument .dt-spread {display:block}
+[data-theme=project] .pj-radar .pj-instrument .dt-spread .dt-ability {
+  padding:calc(var(--glass-pad) - 6px) var(--glass-pad) var(--glass-pad);position:relative;
+}
+[data-theme=project] .pj-radar .dt-ability .dt-section-title {
+  position:relative;gap:10px;align-items:center;
+  padding-bottom:clamp(8px,2.4cqw,14px);border-bottom:1px solid #c6d9d334;
+}
+[data-theme=project] .pj-radar .dt-ability .dt-section-title::after {
+  content:"";position:absolute;bottom:-1px;left:0;width:34px;height:1px;
+  background:color-mix(in srgb,var(--hue) 64%,white);
+}
+[data-theme=project] .pj-radar .dt-ability .dt-section-title h2 {
+  display:flex;align-items:center;letter-spacing:.16em;
+  font:500 clamp(20px,4.95cqw,27px)/1.3 var(--pj-display);color:#fbfaf2;
+}
+[data-theme=project] .pj-radar-tools {display:flex;align-items:center;gap:4px;margin-right:-7px}
+[data-theme=project] .pj-radar.pf-root :is(.pj-radar-tools button,.pj-stats-close) {
+  position:relative;display:grid;place-items:center;
+  width:clamp(36px,8.7cqw,43px);height:clamp(36px,8.7cqw,43px);padding:0;margin:0;
+  color:#d7e4e2;background:none;border:1px solid transparent;border-radius:4px;
+}
+[data-theme=project] .pj-radar .pj-radar-tools svg {stroke-width:1.65}
+[data-theme=project] .pj-radar.pf-root :is(.pj-radar-tools button,.pj-stats-close):is(:hover,:focus-visible,[aria-expanded=true]) {
+  color:#fff;background:#d5e8eb16;border-color:#dfefed38;
+}
+[data-theme=project] .pj-radar .pj-filter-trigger.is-active::after {
+  content:"";position:absolute;right:3px;bottom:3px;width:5px;height:5px;border-radius:50%;
+  background:var(--pj-hot);
+}
+[data-theme=project] .pj-radar.dt-work .dt-ability button.dt-diagram:not(:disabled) {
+  --gauge-size:50.6%;
+  display:grid;position:relative;width:100%;overflow:clip;
+  margin:clamp(9px,2.9cqw,18px) auto;padding:5px 0;
+  background:radial-gradient(ellipse 40% 53%,#65c3b718,transparent);
+}
+[data-theme=project] .pj-radar .dt-ability .dt-diagram .dt-dial {
+  width:110%;max-width:none;justify-self:center;
+}
+[data-theme=project] .pj-radar .dt-ability .dt-dial .dt-dial-label {
+  font-size:clamp(12.5px,calc(24px - 2.25cqw),17px);font-weight:400;fill:#dae4e1;
+}
+[data-theme=project] .pj-radar .dt-ability .dt-dial .dt-dial-value {
+  font-size:clamp(13px,calc(25px - 2.1cqw),17px);font-weight:600;fill:#fffcf3;
+}
+[data-theme=project] .pj-radar .dt-ability .dt-grid-wash {fill:#162931a6}
+[data-theme=project] .pj-radar .dt-ability .dt-rings {stroke:#90b2b464}
+[data-theme=project] .pj-radar .dt-ability .dt-rim {stroke:#abc8c7bb}
+[data-theme=project] .pj-radar .dt-ability .dt-trace-self polygon {fill:#90e6df31;stroke:var(--pj-ice)}
+[data-theme=project] .pj-radar .dt-ability .dt-trace-self circle {fill:#f3fcff;stroke:var(--pj-ice)}
+[data-theme=project] .pj-radar .dt-ability .dt-keys {
+  margin:0;padding:10px 0 0;border-top:1px solid #c6d9d334;
+}
+[data-theme=project] .pj-radar .dt-ability .dt-keys legend {font-size:13px;color:#b6c8c7;font-weight:400}
+[data-theme=project] .pj-radar .dt-ability .dt-key-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 7px;
+}
+[data-theme=project] .pj-radar .dt-ability .dt-key {
+  font-size:clamp(14px,2.65cqw,16px);min-height:32px;gap:5px;color:#cbd8d7;
+}
+[data-theme=project] .pj-radar .dt-ability .dt-key:is(:has(:checked),:hover) {color:var(--series-color)}
+[data-theme=project] .pj-radar .dt-ability .dt-key input {border-color:#879e9e}
+[data-theme=project] .pj-radar .dt-ability .dt-key input:checked {border-color:var(--series-color)}
+@container dial-ink (max-width:438px) {
+  [data-theme=project] .pj-radar .dt-ability .dt-key-grid {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+  [data-theme=project] .pj-radar .dt-ability .dt-key {min-height:28px;gap:8px}
+}
+[data-theme=project] .pj-radar .dt-ability .dt-history-result {font-size:13px;color:var(--dt-muted)}
+/* Leave room for the wallpaper controls when browser chrome shortens the
+   viewport. A custom history range can still extend the page naturally. */
+@media(max-height:740px) {
+  [data-theme=project] .pj-radar .pj-instrument .dt-spread .dt-ability {padding-block:clamp(8px,10svh - 57px,15px)}
+  [data-theme=project] .pj-radar .dt-ability .dt-section-title {padding-bottom:5px}
+  [data-theme=project] .pj-radar.dt-work .dt-ability button.dt-diagram:not(:disabled) {
+    margin-block:4px;padding-block:4px;
+  }
+  [data-theme=project] .pj-radar .dt-ability .dt-keys {padding-top:5px}
+  [data-theme=project] .pj-radar .dt-ability .dt-key-grid {row-gap:3px}
+}
+@media(max-height:650px) {
+  [data-theme=project] .pj-radar .dt-ability .dt-key {min-height:24px}
+  [data-theme=project] .pj-radar .dt-ability .dt-diagram .dt-dial {width:104%}
+}
+/* Native popover and dialog keep their own keyboard and dismissal behavior. */
+[data-theme=project] .pj-radar :is(.pj-filter-panel,.pj-stats) {
+  color:var(--dt-ink);background:var(--pj-paper);
+  margin:0;padding:0;border:1px solid var(--pj-line);border-radius:5px;
+  box-shadow:0 20px 60px #01070b96;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#495f65 #121b21;
+}
+[data-theme=project] .pj-radar .pj-filter-panel {
+  position:fixed;inset:auto;width:300px;max-height:calc(100svh - 22px);
+  border-color:#4e6167;
+}
+[data-theme=project] .pj-radar .pj-filter-panel .dt-toolbar {
+  display:grid;grid-template-columns:1fr auto;gap:13px;padding:18px;border:0;
+}
+[data-theme=project] .pj-radar .pj-filter-panel .dt-count {grid-area:1/2}
+[data-theme=project] .pj-radar .pj-filter-panel .dt-filter-mount {grid-area:2/1/3/-1}
+[data-theme=project] .pj-radar .pj-filter-panel .dt-toolbar .pf-filters {display:grid;grid-template-columns:1fr;gap:12px}
+[data-theme=project] .pj-radar .pj-filter-panel .pf-choice {width:100%;justify-content:space-between}
+[data-theme=project] .pj-radar .pj-filter-panel .pf-choice select {width:175px;min-height:36px}
+[data-theme=project] .pj-radar .dt-no-matches {grid-column:1/-1;color:var(--pj-hot);font-size:13px}
+[data-theme=project] .pj-radar :is(.dt-ability,.dt-focus-legend)>.dt-no-matches {
+  margin:10px 0 0;padding:7px 10px;line-height:1.6;
+  background:#2c2224d6;border:0;border-left:2px solid var(--pj-hot);color:#ffcebb;
+}
+[data-theme=project] .pj-radar :is(.dt-ability,.dt-focus-legend):has(>.dt-no-matches:not([hidden]))>.dt-reason {display:none}
+[data-theme=project] .pj-radar .dt-no-matches .manage-text {margin-inline-start:5px;color:#b6f6f2}
+html[data-theme=project]:has(.pj-stats[open]) {overflow:hidden}
+[data-theme=project] .pj-radar .pj-stats {
+  position:fixed;inset:0;margin:auto;width:min(1400px,94vw);
+  max-height:91svh;overflow:auto;container:statistics / inline-size;
+}
+[data-theme=project] .pj-radar .pj-stats::backdrop {background:#040a0dce}
+[data-theme=project] .pj-radar .pj-stats-bar {
+  position:sticky;z-index:5;top:0;height:0;display:flex;justify-content:flex-end;pointer-events:none;
+}
+[data-theme=project] .pj-radar .pj-stats-bar .pj-stats-close {
+  pointer-events:auto;top:8px;right:8px;width:36px;height:36px;background:#1b2e33;border-color:#51676b;
+}
+[data-theme=project] .pj-radar .pj-stats-content {container:performance / inline-size}
+[data-theme=project] .pj-radar .pj-stats .dt-cover {
+  padding-right:56px;
+}
+[data-theme=project] .pj-radar .pj-stats .dt-toolbar {display:flex;flex-wrap:wrap;padding-right:56px}
+[data-theme=project] .pj-radar .pj-stats .dt-filter-mount {min-width:530px}
+[data-theme=project] .pj-radar .pj-stats-grid {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;
+}
+[data-theme=project] .pj-radar .pj-stats-grid :is(.dt-details,.dt-track) {
+  min-width:0;margin:0;padding:var(--pf-pad);border:0;
+}
+[data-theme=project] .pj-radar .pj-stats-grid .dt-track {position:sticky;top:0}
+[data-theme=project] .pj-radar .pj-stats-grid .dt-details {border-left:1px solid var(--pj-line)}
+[data-theme=project] .pj-radar .pj-stats-grid .dt-details .dt-section-title {padding-right:30px}
+[data-theme=project] .pj-radar .pj-stats .dt-table :is(th,td) {padding:8px}
+[data-theme=project] .pj-radar .pj-stats .dt-account {margin:0;padding-right:48px}
+[data-theme=project] .pj-radar .pj-stats .dt-method {padding-right:50px}
+@container statistics (max-width:1000px) {
+  [data-theme=project] .pj-radar .pj-stats .dt-table :is(th,td) {padding-inline:5px}
+  [data-theme=project] .pj-radar .pj-stats .dt-table .dt-cell-count {display:block}
+  [data-theme=project] .pj-radar .pj-stats .dt-table .dt-swatch {width:11px;margin-right:3px}
+  [data-theme=project] .pj-radar .pj-stats .dt-cover-info {grid-template-columns:176px minmax(0,1fr)}
+  [data-theme=project] .pj-radar .pj-stats .dt-stat dd strong {font-size:25px}
+  [data-theme=project] .pj-radar .pj-stats .dt-stat {padding-left:15px}
+  [data-theme=project] .pj-radar .pj-stats-grid .dt-details .dt-section-title small {font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-theme=project][data-motion=full] .pj-radar .pj-radar-tools button {transition:border-color .17s,color .17s,box-shadow .17s,background .17s}
+  html[data-theme=project][data-motion=full] .pj-radar :is(.pj-stats[open],.pj-filter-panel:popover-open) {animation:pj-read-panel .16s ease-out}
+  html[data-theme=project][data-motion=full] .pj-radar .dt-ability .dt-diagram::before {
+    animation:pj-calibrate .46s ease-out,pj-radar-breathe 5.8s ease-in-out .5s infinite;
+  }
+  html[data-theme=project][data-motion=full] .pj-wall:has(:is(dialog[open],.pj-wall-album:popover-open)) .pj-radar .dt-ability .dt-diagram::before {
+    animation-play-state:paused;
+  }
+}
+@keyframes pj-radar-breathe {0%,100%{opacity:.6}45%{opacity:1}}

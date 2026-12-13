@@ -21,7 +21,7 @@ const security=signature=>({
 // CSS keeps the cascade of the original page and theme entry points, with
 // their @imports inlined. Large diagram engines stay out of the entry bundle.
 const styles=[
-  'shell','mobile/mobile','settings','management/management','library/pages','library/previews',
+  'shell','mobile/mobile','project/project','project/settings','settings','management/management','library/pages','library/previews',
   'art/home','art/arena-home','art/dream-home','art/star','art/chapter','art/star-chapter',
   'art/arena-opening','art/arena-interior','art/dream-interior',
   'performance/pages','performance/training','performance/training-arena','performance/training-star-minimal','performance/record-sheets'
@@ -50,11 +50,12 @@ async function* inputs(folder){
 // Keep the original bitstreams, with immutable URLs for media range requests.
 async function music(files){
   const tracks={}
-  for(const name of ['arena','dream','star','minimal']){
-    const file=join(root,'public/assets/audio',name+'.mp3')
+  for(const name of ['arena','dream','star','minimal','project','projectVorbis']){
+    const filename=name==='projectVorbis'?'project.ogg':name+'.mp3'
+    const file=join(root,'public/assets/audio',filename)
     const bytes=await readFile(file)
     const hash=digest(bytes)
-    const url='/bundle/music/'+name+'-'+hash+'.mp3'
+    const url='/bundle/music/'+name+'-'+hash+filename.slice(-4)
     files.set(url,{file,hash,size:bytes.length})
     tracks[name]=url
   }
@@ -62,7 +63,7 @@ async function music(files){
 }
 async function assets(files){
   // Only these directories and the four vetted reading libraries are public.
-  const paths=['manifest.webmanifest','src/art/star-brass-joint.svg','src/art/star-escapement.svg',
+  const paths=['manifest.webmanifest','src/project/logotype.svg','src/art/star-brass-joint.svg','src/art/star-escapement.svg',
     ...['markdown-it.min.js','mermaid.min.js','purify.min.js','viz-standalone.js'].map(f=>'src/library/vendor/'+f)]
   for(const folder of ['public/assets','src/library/media','src/library/data']){
     for await(const p of inputs(folder))paths.push(p)

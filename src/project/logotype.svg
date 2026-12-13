@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 110">
+  <title>源计划 · A-01</title>
+  <!-- Custom, unembossed title lettering. The openings are part of the glyphs. -->
+  <g fill="#f7f4ea" fill-rule="evenodd">
+    <path d="M0 6h10l14 14V30L0 10ZM0 35h9l14 13v10L0 39ZM1 91l23-28v13L2 104H1Z"/>
+    <path d="M33 8h75l-5 6H42v48l-13 39H19l14-41ZM69 14h10l-6 11h28v43H81v30l-5 6H60l4-6h7V68H50V25h13ZM59 31v12h31v5H59v14h33V31ZM51 75h9L47 96h-9ZM87 75h9l13 21h-9Z"/>
+    <path d="M136 5h11l19 18h-12ZM130 36h26v52l23-13v7l-33 21V42h-16ZM169 36h27V4h10v32h32l-5 6h-27v58l-10 6V42h-27Z"/>
+    <path d="M259 31l23-3-2-23h10l2 22 35-5v6l-34 5 6 28 15-23h11l-22 33 13 20 13-8v9l-17 12-16-25-23 22h-14l32-30-9-37-23 3ZM298 5h10l12 12h-11ZM335 15h9v59h-9ZM355 4h10v92l-7 8h-23l5-6h15Z"/>
+    <circle cx="406" cy="55" r="5" fill="#ff7664"/>
+    <path d="M443 92l34-74h9l35 74h-10l-9-20h-40l-9 20ZM465 65h34l-17-38Z"/>
+    <path d="M535 52h33v6h-33ZM592 18h48v64l-11 10h-48V29ZM590 33v52h35l6-6V25h-34ZM659 29l16-11h9v74h-9V27l-16 11Z"/>
+  </g>
+</svg>

@@ -24,6 +24,7 @@ function registerMarks(skin) {
     group.append(svg('circle',{cx:214,cy:134,r:96,class:'dt-orbit'}));
   }
   const tip={
+    project:'M 0 -96 V -90 M -5 -93 H -3 M 3 -93 H 5',
     arena:'M -10 -87 L 0 -92 L 10 -87 M 0 -97 V -93',
     dream:'M -7 -90 Q -2 -90 0 -96 Q 2 -90 7 -90 Q 2 -90 0 -86 Q -2 -90 -7 -90 Z',
     star:'M 0 -99 L 2 -96 L 0 -93 L -2 -96 Z',

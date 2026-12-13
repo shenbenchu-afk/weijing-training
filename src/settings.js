@@ -35,16 +35,16 @@ function musicControls() {
   sync();
   return { panel, sync };
 }
-function appearance(ctx) {
+export function renderThemePicker(theme,changeTheme) {
   const picker = el('div','skin-groups');
   for (const group of themeGroups) {
     const grid = el('div','skin-grid');
     picker.append(el('section','skin-group',el('h3','skin-group-name',group.label),grid));
     for (const t of group.choices) {
-      const active = ctx.theme === t.id;
+      const active = theme === t.id;
       const swatch = el('span','skin-swatch swatch-' + t.id);
       swatch.setAttribute('aria-hidden','true');
-      const button = btn('skin-choice','',() => ctx.changeTheme(t.id));
+      const button = btn('skin-choice','',() => changeTheme(t.id));
       button.id = 'settings-theme-' + t.id;
       button.value = t.id;
       button.setAttribute('aria-pressed',String(active));
@@ -52,6 +52,10 @@ function appearance(ctx) {
       grid.append(button);
     }
   }
+  return picker;
+}
+function appearance(ctx) {
+  const picker=renderThemePicker(ctx.theme,ctx.changeTheme);
   const effects = document.createElement('input');
   effects.id = 'settings-motion';
   effects.type = 'checkbox';

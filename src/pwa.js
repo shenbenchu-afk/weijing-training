@@ -25,7 +25,7 @@ const hello=()=>navigator.serviceWorker.controller?.postMessage({type:'wj:hello'
 function resourceURLs(){
   return [...new Set(performance.getEntriesByType('resource').flatMap(entry=>{
     const url=new URL(entry.name)
-    if(url.origin!==location.origin||!/^\/(bundle|public\/assets|src)\//.test(url.pathname)||url.pathname.endsWith('.mp3'))return []
+    if(url.origin!==location.origin||!/^\/(bundle|public\/assets|src)\//.test(url.pathname)||url.pathname.startsWith('/bundle/music/'))return []
     return [url.pathname+url.search]
   }))]
 }
@@ -96,6 +96,11 @@ export function approach(ctx){
   const chapter=route===section&&!params.length
   const opening=!!showOpening&&chapter&&['arena','star'].includes(theme)
   const urls=[...boot.chunks(section,theme,chapter,opening)]
+  if(theme==='project'){
+    urls.push('/src/project/project.css')
+    if(['training','matches','settings'].includes(section))urls.push('/src/project/settings.css')
+    if(section==='home'||section==='archive')return prefetch(urls)
+  }
   if(section==='settings')urls.push('/src/settings.css','/src/management/management.css')
   else if(section==='home'){
     urls.push('/src/art/home.css')

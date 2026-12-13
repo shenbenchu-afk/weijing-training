@@ -1,0 +1,213 @@
+/* The stage has three long shots. Navigation sits on their negative space. */
+html[data-theme=project]:has(body[data-route=archive]) {scrollbar-gutter:auto}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) {background:#061014}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) #footer {display:none}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) #header {
+  position:absolute;inset:0 0 auto;pointer-events:none;
+  background:none;box-shadow:none;
+}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) .header-inner {
+  width:100%;max-width:none;display:flex;
+  padding:0 clamp(30px,4.2vw,108px);height:clamp(76px,11.5svh,128px);
+}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) .brand,
+[data-theme=project] body:is([data-route=home],[data-route=archive]) .shell-tools {pointer-events:auto}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) :is(.brand>span+span,.region-id,.tool-line) {display:none}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) .brand-sign {
+  width:clamp(30px,2.4vw,52px);color:#fffaf2;--mark-glint:#ff9483;
+  filter:drop-shadow(0 1px 6px #0008);
+}
+[data-theme=project] body[data-route=archive] .brand {display:none}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) .shell-tools {
+  gap:clamp(4px,.5vw,12px);color:white;
+}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) .shell-tools :is(.theme-trigger,.shell-icon) {
+  width:clamp(39px,3vw,50px);height:42px;font-size:0;gap:0;padding:0;
+  position:relative;color:#fffaf6;border:0;border-radius:50%;background:transparent;
+}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) .shell-tools :is(.theme-trigger,.shell-icon)>svg {
+  width:clamp(18px,1.35vw,25px);height:auto;stroke-width:1.55;
+  filter:drop-shadow(0 1px 4px #000d);
+}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) .shell-tools :is(.theme-trigger,.shell-icon):is(:hover,:focus-visible,[aria-expanded=true]) {
+  color:#fff;background:#10191b94;box-shadow:inset 0 0 0 1px #fff5;
+}
+[data-theme=project] body:is([data-route=home],[data-route=archive]) .theme-trigger svg:last-child {display:none}
+
+.pj-stage {
+  --film-type:#f8f6ed;--burn:#ff8066;
+  position:relative;isolation:isolate;overflow:hidden;user-select:none;
+  height:100svh;min-height:360px;
+  background:#071217;
+}
+.pj-scene {
+  position:absolute;z-index:-3;pointer-events:none;
+  width:max(100vw,177.69svh,640px);aspect-ratio:1672/941;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+}
+.pj-skyline[data-open=false] .pj-scene {left:68%;top:53%;transform:translate(-68%,-53%)}
+.pj-vault .pj-scene {top:52%;transform:translate(-50%,-52%)}
+.pj-paint,.pj-stage canvas {position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.pj-paint {object-fit:cover}
+.pj-skyline[data-open=false] .pj-clash {visibility:hidden}
+.pj-skyline[data-open=true]:not(.pj-cutting) .pj-overdrive {visibility:hidden}
+[data-motion=full] .pj-optics {will-change:transform}
+[data-motion=reduced] .pj-optics {display:none}
+.pj-stage::before {
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:
+    linear-gradient(#000d15a8,transparent 15% 84%,#040a1066),
+    radial-gradient(ellipse 54% 54% at 15% 48%,#030c10ac,transparent 78%);
+}
+.pj-skyline[data-open=true]::before {
+  background:
+    linear-gradient(#02080f98,transparent 20% 83%,#04091173),
+    radial-gradient(ellipse 22% 17% at 10% 16%,#140e0bd6,transparent),
+    radial-gradient(ellipse 33% 24% at 89% 84%,#020b15c8,transparent);
+}
+.pj-vault::before {
+  background:
+    linear-gradient(#01030e91,transparent 17% 69%,#0308158f),
+    radial-gradient(ellipse 39% 25% at 16% 80%,#0b090eb0,transparent),
+    radial-gradient(ellipse 39% 25% at 84% 80%,#050b14b0,transparent);
+}
+.pj-welcome {
+  position:absolute;inset:0;appearance:none;background:none;border:0;
+  color:var(--film-type);width:100%;height:100%;padding:0;cursor:pointer;text-align:left;
+}
+.pj-welcome:focus-visible {outline:1px solid #fffc;outline-offset:-10px}
+.pj-welcome[aria-hidden=true] {opacity:0;visibility:hidden;pointer-events:none}
+.pj-lockup {
+  display:block;position:absolute;left:7.2%;top:49.5%;transform:translateY(-50%);
+  width:clamp(365px,37.5vw,920px);
+  filter:drop-shadow(0 3px 15px #050c11ad);
+}
+.pj-logotype {display:block;width:100%;height:auto}
+.pj-lockup::before {
+  content:"";position:absolute;inset:0 0 auto;aspect-ratio:686/110;
+  background:url('./logotype.svg') center/contain no-repeat;
+  clip-path:polygon(0 32%,100% 32%,100% 38%,0 38%,0 59%,100% 59%,100% 68%,0 68%);
+  opacity:0;pointer-events:none;
+}
+.pj-prompt {
+  margin:clamp(30px,4.2vh,68px) 0 0 2px;
+  display:flex;gap:clamp(12px,1vw,25px);align-items:center;
+}
+.pj-message {
+  font:500 clamp(16px,1.22vw,28px)/1.6 var(--pj-display);
+  color:#f7f4ed;letter-spacing:.23em;text-shadow:0 1px 8px #000c;
+}
+.pj-click {display:flex;align-items:center;width:clamp(14px,1.14vw,22px)}
+.pj-click svg {width:100%;height:auto}
+.pj-press {stroke:var(--burn)}
+.pj-prompt::after {
+  --tail:clamp(52px,6.3vw,140px);
+  content:"";width:var(--tail);height:1px;
+  background:linear-gradient(90deg,#fff9,transparent);
+}
+.pj-welcome:active .pj-message {color:#ffc7b3}
+.pj-choices {position:absolute;inset:0;pointer-events:none}
+.pj-choices[aria-hidden=true] {visibility:hidden;opacity:0}
+.pj-zone {
+  position:absolute;inset:0;display:block;pointer-events:none;cursor:pointer;
+  --entry-light:#ffb976;
+}
+.pj-zone:focus-visible {outline:none}
+.pj-zone:focus-visible .pj-link {outline:2px solid var(--entry-light);outline-offset:9px}
+.pj-choices:not([aria-hidden=true]) .pj-zone::before {
+  content:"";position:absolute;inset:0;pointer-events:auto;
+}
+.pj-choices:not([aria-hidden=true]) .pj-link {pointer-events:auto}
+.pj-training::before {clip-path:polygon(0 0,var(--split,0 100%,52.15% 47.4%,100% 0),100% 0)}
+.pj-archive::before {clip-path:polygon(0 100%,var(--split,0 100%,52.15% 47.4%,100% 0),100% 100%)}
+.pj-archive,.pj-reviews {--entry-light:#97e5ed}
+.pj-matches {--entry-light:#ff8d8c}
+.pj-vault .pj-choices .pj-zone.pj-matches::before {right:50%}
+.pj-vault .pj-choices .pj-zone.pj-reviews::before {left:50%}
+.pj-link {
+  position:absolute;color:var(--film-type);isolation:isolate;
+  text-shadow:0 2px 15px #000a;
+}
+.pj-training .pj-link {top:clamp(70px,11.2%,285px);left:4.65%}
+.pj-archive .pj-link {bottom:9%;right:6.2%}
+.pj-plate {
+  position:relative;display:flex;align-items:center;gap:clamp(12px,1.6vw,50px);
+  padding-block:clamp(10px,1.1vw,26px);
+  font:500 clamp(26px,2.1vw,57px)/1.3 var(--pj-display);
+  letter-spacing:.18em;
+}
+.pj-plate::before,.pj-plate::after {
+  content:"";position:absolute;bottom:0;height:1px;left:0;right:0;
+  background:#f8fffa57;
+}
+.pj-plate::after {
+  height:2px;background:var(--entry-light);
+  transform-origin:left;transform:scaleX(.19);
+}
+.pj-tip {display:flex;align-items:center;width:clamp(35px,3vw,80px);color:var(--entry-light)}
+.pj-tip svg {width:100%;height:auto}
+.pj-zone:is(:hover,:focus-visible) .pj-plate::after {transform:scaleX(1)}
+.pj-zone:is(:hover,:focus-visible) .pj-tip {transform:translateX(16%)}
+.pj-zone:is(:hover,:focus-visible) .pj-label {color:#fff}
+.pj-zone:active .pj-plate {opacity:.82}
+.pj-back {
+  z-index:2;position:absolute;inset:0 auto auto clamp(30px,4.2vw,108px);
+  height:clamp(76px,11.5svh,128px);display:flex;align-items:center;gap:14px;
+  font:500 clamp(17px,1.25vw,26px)/1.4 var(--pj-display);
+  letter-spacing:.13em;text-shadow:0 1px 8px #000c;
+}
+.pj-back svg {color:var(--film-type)}
+.pj-back:hover svg {transform:translateX(-5px)}
+.pj-vault .pj-link {bottom:15.2%}
+.pj-matches .pj-link {left:9%}
+.pj-reviews .pj-link {right:9%}
+.pj-vault .pj-plate {font-size:clamp(27px,2.28vw,63px)}
+@media (max-aspect-ratio:7/5) {
+  .pj-lockup {left:6.1%;width:41%}
+  .pj-training .pj-link {top:clamp(70px,10%,180px);left:4.5%}
+  .pj-archive .pj-link {bottom:7.5%;right:5%}
+  .pj-plate {font-size:clamp(23px,2.35vw,44px)}
+  .pj-vault .pj-link {bottom:12%}
+  .pj-matches .pj-link {left:6%}
+  .pj-reviews .pj-link {right:6%}
+}
+@media (min-aspect-ratio:19/10) {
+  .pj-skyline[data-open=true] .pj-scene {top:20%;transform:translate(-50%,-20%)}
+}
+@media (min-aspect-ratio:19/9) {
+  .pj-vault .pj-scene {width:218svh;min-width:785px}
+  .pj-vault {background:linear-gradient(#040813bc,#01080dcf),url('/public/assets/project/twilight.webp') center/cover}
+  .pj-vault .pj-paint {mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent)}
+  .pj-lockup {width:35vw}
+}
+@media (max-height:570px) {
+  .pj-plate {font-size:clamp(23px,2vw,38px)}
+  .pj-training .pj-link {top:68px}
+  .pj-archive .pj-link {bottom:6%}
+}
+[data-motion=full] .pj-cutting .pj-clash {animation:pj-cut .35s cubic-bezier(.15,.74,.21,1) backwards}
+@keyframes pj-cut {
+  from {clip-path:polygon(0 98%,100% -2%,100% 2%,0 102%)}
+  to {clip-path:polygon(0 -100%,100% -100%,100% 200%,0 200%)}
+}
+[data-motion=full] .pj-lockup::before {animation:pj-glitch 10.4s linear 2.7s infinite}
+[data-motion=full] .pj-press {animation:pj-press 2.6s ease-in-out infinite}
+[data-motion=full] .pj-skyline[data-open=true] .pj-lockup::before,
+[data-motion=full] .pj-skyline[data-open=true] .pj-press {animation-play-state:paused}
+[data-motion=full] .pj-choices:not([aria-hidden=true]) .pj-link {animation:pj-sync .54s cubic-bezier(.16,.84,.21,1) backwards}
+[data-motion=full] .pj-choices:not([aria-hidden=true]) .pj-zone:nth-child(2) .pj-link {animation-delay:.075s}
+[data-motion=full] .pj-zone:is(:hover,:focus-visible) .pj-label {animation:pj-channel .22s steps(3,end)}
+[data-motion=full] :is(.pj-back svg,.pj-tip),[data-motion=full] .pj-plate::after {transition:transform .45s cubic-bezier(.12,.71,.38,1)}
+@keyframes pj-sync {
+  from {opacity:0;transform:translateY(12px);clip-path:inset(-32% 95% -30% -15%)}
+  to {opacity:1;transform:none;clip-path:inset(-32% -35% -30% -15%)}
+}
+@keyframes pj-glitch {
+  0%,1.4%,2.7%,100% {opacity:0;transform:none}
+  .45%,1% {opacity:.72;transform:translateX(-5px)}
+  2.1% {opacity:.82;transform:translateX(5px)}
+}
+@keyframes pj-press {
+  0%,52%,100% {opacity:.92;transform:translateY(0)}
+  74% {opacity:.32;transform:translateY(4px)}
+}

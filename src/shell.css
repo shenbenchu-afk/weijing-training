@@ -59,6 +59,7 @@ body[data-route=home] .header-inner,body[data-route=home] .footer-inner{padding-
 .theme-option .color-dot{width:25px;height:18px;border-radius:4px;border:1px solid #8c8c8c60}
 .dot-arena{background:linear-gradient(125deg,#151e2f 43%,#83e9d4 44% 58%,#344160 59%)}
 .dot-dream{background:radial-gradient(circle at bottom left,#ffeecd 45%,#efa5c0 48% 69%,#b45275 72%)}
+.dot-project{background:linear-gradient(148deg,#f09861 0 44%,#ffe1a7 45% 49%,#174757 50%)}
 .dot-star{background:radial-gradient(circle at 52% 50%,#99f4ff,#2581c5 20%,#d3aa6a 26%,#927355 34%,transparent 39%),linear-gradient(140deg,#162534,#344b59)}
 .dot-minimal-dark{background:linear-gradient(130deg,#15191c 57%,#404951 58%)}
 .dot-minimal-light{background:linear-gradient(130deg,#fffcf5 57%,#dce5e6 58%)}
