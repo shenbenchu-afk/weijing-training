@@ -95,7 +95,11 @@ test('identity, UTC second fallback, enrichment, ambiguity, concurrent dupes, fi
 test('empty pool, dynamic Markdown, article links and complete independent builds',async()=>{
   const env=await makeEnv(),req=await admin(env)
   assert.deepEqual((await ok(req('/api/accounts'))).accounts,[])
-  assert.deepEqual((await ok(req('/api/heroes'))).heroes.map(h=>h.id),['Sylas','Syndra','Viktor','Akali','Yone','Ahri','Galio','Azir'])
+  assert.deepEqual((await ok(req('/api/heroes'))).heroes.map(h=>h.id),['Sylas','Syndra','Viktor','Akali','Yone','Orianna','Galio','Azir'])
+  const orianna=await ok(req('/api/heroes/Orianna'))
+  assert.equal(orianna.name,'奥莉安娜')
+  assert.equal(orianna.skills.R.id,'Orianna-R')
+  assert.equal((await ok(req('/api/heroes/Ahri'))).name,'阿狸')
   const m=await ok(req('/api/matches','POST',game()))
   const base={account,section:'reviews',matchIds:[m.id],title:'测试',body:'$a+b$\n\n| 左 | 右 |\n|---|---|\n|1|2|\n\n~~~mermaid\nflowchart LR\nA --> B\n~~~'}
   const post=body=>req('/api/articles','POST',body)
@@ -108,6 +112,8 @@ test('empty pool, dynamic Markdown, article links and complete independent build
   assert.equal((await put({...base,revision:2,matchIds:['gone']})).status,409)
   assert.equal((await ok(req('/api/articles/'+art.id))).matches[0].id,m.id)
   await ok(post({...base,section:'heroes',champion:'Azir'}))
+  await ok(post({...base,section:'heroes',champion:'Orianna'}))
+  await ok(req('/api/articles?account=a1&section=matchups&champion=Ahri&view=lane'))
   await ok(post({...base,section:'matchups',champion:'Sylas',opponent:'Ahri'}))
   assert.equal((await req('/api/matches/'+m.id,'DELETE',{revision:1})).status,409)
   await ok(req('/api/articles/'+art.id,'DELETE',{revision:2}))

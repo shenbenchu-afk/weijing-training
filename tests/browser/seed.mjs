@@ -17,11 +17,11 @@ export async function seed(origin,password,n=25,readerTest=false) {
   const {secret}=await request('admin/mcp/keys',{name:'界面联调',scope:'sync'})
   const account='blue',profile={account,season:'2026',region:'HN1',displayName:'峡谷训练#CN1'}
   const ids=[]
-  const champions=['Sylas','Syndra','Viktor','Akali','Yone','Ahri','Galio','Azir']
+  const champions=['Sylas','Syndra','Viktor','Akali','Yone','Orianna','Galio','Azir']
   const teams=['blue','red'],roles=['上路','打野','中路','下路','辅助']
   for(let i=0;i<n;i++){
     const champion=champions[i%8],win=i%3!==1
-    const rest=['Malphite','LeeSin','Jinx','Braum','Gnar','Elise','Orianna','Ashe','Lux']
+    const rest=['Malphite','LeeSin','Jinx','Braum','Gnar','Elise','Ahri','Ashe','Lux']
     const participants=teams.flatMap(team=>roles.map(role=>{
       const isSelf=team==='blue'&&role==='中路'
       return {team,isSelf,role,champion:isSelf?champion:rest.shift(),name:isSelf?profile.displayName:role+team,

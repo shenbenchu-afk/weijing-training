@@ -389,7 +389,7 @@ async function buildContent(study,parts) {
 }
 async function hero(ctx) {
   const [id,section='article',...parts]=ctx.params;
-  if(!HERO_IDS.includes(id))return missing('/heroes','返回英雄池');
+  if(!HERO_IDS.includes(id) && !Object.hasOwn(await loadCatalog('heroes'),id))return missing('/heroes','返回英雄池');
   const study=await ctx.library.getStudy(ctx.account,id,section);
   if(!study)return missing('/heroes','返回英雄池');
   if(!['article','lane','build'].includes(section))return missing(heroPath(id),'返回英雄详情');

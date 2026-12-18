@@ -164,7 +164,7 @@ async function articles(env,method,aid,input){
     if(input.matchId){where.push('EXISTS(SELECT 1 FROM article_matches WHERE article_id=a.id AND match_id=?)');args.push(key(input.matchId))}
     if(input.q){where.push("instr(lower(title||' '||summary||' '||body),lower(?))>0");args.push(str(input.q,'q'))}
     if(input.view==='lane'){
-      check(input.section==='matchups'&&pool.includes(input.champion))
+      check(input.section==='matchups'&&Object.hasOwn(heroes,input.champion))
       const rows=await all(env,'SELECT id,title,opponent,'+matchupRole+' AS role FROM articles a WHERE '+
         where.join(' AND ')+' ORDER BY created_at DESC,id DESC LIMIT 101 OFFSET ?',...args,(p-1)*100)
       return {page:p,hasMore:rows.length>100,articles:rows.slice(0,100)}
@@ -278,7 +278,8 @@ export async function libraryRoute(env,method,path,input){
   if(table==='heroes'){
     const view=k=>({id:k,...heroes[k],icon:icon('champion',k),version,source})
     if(!ref)return {heroes:pool.map(view)}
-    check(pool.includes(ref),'英雄不在研究范围内。')
+    // Keep previous study links readable when the active pool changes.
+    check(Object.hasOwn(heroes,ref),'英雄不在研究范围内。')
     return view(ref)
   }
   const kind=ref??input.kind
